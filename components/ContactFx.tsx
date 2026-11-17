@@ -1,10 +1,10 @@
 "use client";
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { validateBooking } from "@/lib/booking";
+import { bookingWhatsappUrl } from "@/lib/whatsapp";
 
-/** Contact page — weekday day-picks + form validation → /thank-you/ (verbatim port). */
+/** Contact page — weekday day-picks + booking form → prefilled WhatsApp message. */
 export default function ContactFx() {
-  const router = useRouter();
   useEffect(() => {
     const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector(s) as T | null;
 
@@ -31,28 +31,89 @@ export default function ContactFx() {
         .join("");
     }
 
-    /* simple validation, then go to thank-you */
     const bf = $("#bf") as HTMLFormElement | null;
     if (!bf) return;
+    const sentp = $(".sentp") as HTMLElement | null;
+    const errsBox = $("#errs") as HTMLElement | null;
+
+    const mark = (el: HTMLElement | null, bad: boolean) => {
+      if (el) el.style.boxShadow = bad ? "inset 0 0 0 2px #C8452F" : "";
+    };
+    const clearMarks = () =>
+      ["#fn", "#fp", "#fc", "#days"].forEach((s) => mark($(s), false));
+
     const onSubmit = (e: Event) => {
       e.preventDefault();
-      let ok = true;
-      ["#fn", "#fp"].forEach((sel) => {
-        const i = $(sel) as HTMLInputElement | null;
-        if (!i) return;
-        const bad = !i.value.trim();
-        i.style.boxShadow = bad ? "inset 0 0 0 2px #C8452F" : "";
-        if (bad) ok = false;
-      });
-      const c = bf.querySelector(".consent input") as HTMLInputElement | null;
-      if (c) {
-        c.style.boxShadow = c.checked ? "" : "inset 0 0 0 2px #C8452F";
-        if (!c.checked) ok = false;
+      clearMarks();
+      const fd = new FormData(bf);
+      const str = (k: string) => String(fd.get(k) ?? "");
+      const checked = (name: string) =>
+        ((bf.querySelector(`input[name="${name}"]:checked`)?.closest("label") as HTMLElement | null)?.innerText ?? "").replace(/\s+/g, " ").trim();
+      const consentEl = bf.querySelector<HTMLInputElement>(".consent input");
+      const values = {
+        name: str("name"),
+        phone: str("phone"),
+        reason: str("reason"),
+        day: str("day"),
+        dayLabel: checked("day"),
+        slotLabel: checked("slot"),
+        msg: str("msg"),
+        consent: !!consentEl?.checked,
+      };
+      const errs = validateBooking(values);
+      const keys = Object.keys(errs) as (keyof typeof errs)[];
+      if (keys.length) {
+        mark($("#fn"), !!errs.name);
+        mark($("#fp"), !!errs.phone);
+        mark($("#days"), !!errs.day);
+        mark(consentEl ?? null, !!errs.consent);
+        if (errsBox) {
+          const FIELD: Record<keyof typeof errs, { id: string; label: string }> = {
+            name: { id: "fn", label: "Your name" },
+            phone: { id: "fp", label: "Mobile number" },
+            day: { id: "days", label: "Preferred day" },
+            consent: { id: "fc", label: "Consent" },
+          };
+          errsBox.innerHTML =
+            "<b>Please fix:</b><ul>" +
+            keys.map((k) => `<li><a href="#${FIELD[k].id}">${errs[k]}</a></li>`).join("") +
+            "</ul>";
+          errsBox.hidden = false;
+          errsBox.focus();
+        }
+        return;
       }
-      if (ok) router.push("/thank-you/");
+      if (errsBox) errsBox.hidden = true;
+      const url = bookingWhatsappUrl(values);
+      const coarse = matchMedia("(pointer: coarse)").matches;
+      if (coarse) {
+        window.location.href = url;
+      } else {
+        const w = window.open(url, "_blank", "noopener,noreferrer");
+        if (!w) window.location.href = url;
+      }
+      const again = $("#wa-again") as HTMLAnchorElement | null;
+      if (again) again.href = url;
+      if (sentp) {
+        bf.hidden = true;
+        sentp.hidden = false;
+        ($(".sentp-h") as HTMLElement | null)?.focus();
+      }
     };
+
+    const onEdit = () => {
+      if (!sentp) return;
+      sentp.hidden = true;
+      bf.hidden = false;
+      ($("#fn") as HTMLElement | null)?.focus();
+    };
+
     bf.addEventListener("submit", onSubmit);
-    return () => bf.removeEventListener("submit", onSubmit);
-  }, [router]);
+    $("#edit-details")?.addEventListener("click", onEdit);
+    return () => {
+      bf.removeEventListener("submit", onSubmit);
+      $("#edit-details")?.removeEventListener("click", onEdit);
+    };
+  }, []);
   return null;
 }

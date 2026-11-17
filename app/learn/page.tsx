@@ -77,7 +77,7 @@ export default function LearnPage() {
           <div><span className="kick" style={{ color: "var(--blush)" }}>Short videos</span><h2 className="h2">One minute, <em>one answer</em></h2></div>
         </div>
         <div className="wrap">
-          <VideoGallery items={VIDEOS} filters />
+          <VideoGallery items={VIDEOS} filters previewCount={5} />
           <div className="vsoc">
             <a className="btn b-cream" href={site.socials.youtube} target="_blank" rel="noopener"><Icon name="i-yt" />Watch on YouTube</a>
             <a className="btn b-ghost" href={site.socials.instagram} target="_blank" rel="noopener"><Icon name="i-ig" />Follow on Instagram</a>

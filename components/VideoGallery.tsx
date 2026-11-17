@@ -87,22 +87,29 @@ function VideoModal({
 /**
  * Video grid or horizontal rail with the modal player.
  * `filters` adds the topic chips used on the videos page.
+ * `previewCount` collapses the grid to N cards behind a load-more button;
+ * picking a topic filter expands the full matching set.
  */
 export default function VideoGallery({
   items,
   layout = "grid",
   filters = false,
+  previewCount,
 }: {
   items: SiteVideo[];
   layout?: "grid" | "rail";
   filters?: boolean;
+  previewCount?: number;
 }) {
   const [topic, setTopic] = useState<string>("all");
+  const [expanded, setExpanded] = useState(false);
   const [idx, setIdx] = useState<number | null>(null);
   const shown = useMemo(
     () => (topic === "all" ? items : items.filter((v) => v.topic === topic)),
     [items, topic],
   );
+  const collapsible = !!previewCount && shown.length > previewCount;
+  const visible = expanded || !previewCount ? shown : shown.slice(0, previewCount);
   return (
     <div className="vg">
       {filters && (
@@ -126,6 +133,7 @@ export default function VideoGallery({
               aria-pressed={topic === t}
               onClick={() => {
                 setTopic(t);
+                setExpanded(true);
                 setIdx(null);
               }}
             >
@@ -135,10 +143,21 @@ export default function VideoGallery({
         </div>
       )}
       <div className={layout === "rail" ? "vg-rail" : "vg-grid"}>
-        {shown.map((v, i) => (
+        {visible.map((v, i) => (
           <VideoCard key={v.slug} video={v} onPlay={() => setIdx(i)} />
         ))}
       </div>
+      {collapsible && (
+        <button
+          type="button"
+          className="vg-more"
+          onClick={() => setExpanded((e) => !e)}
+          aria-expanded={expanded}
+        >
+          {expanded ? "Show fewer" : `Show all ${shown.length} videos`}
+          <Icon name="i-chev" width={16} height={16} />
+        </button>
+      )}
       {idx !== null && shown[idx] && (
         <VideoModal items={shown} index={idx} onClose={() => setIdx(null)} onNav={setIdx} />
       )}

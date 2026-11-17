@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import Icon from "@/components/Icon";
+import VideoGallery from "@/components/VideoGallery";
 import type { RelItem, StripItem, TocItem } from "@/components/TreatmentPage";
 import { site } from "./site-config";
+import { videosFor } from "./videos";
 
 /**
  * Full copy for the nine non-surgical treatment pages (PCOS lives
@@ -49,8 +51,8 @@ const REV = (
       <img src="/images/halo-portrait.webp" alt="" />
       <div>
         <b>Medically reviewed by Dr. Riddhi D. Shah</b>
-        MBBS, DNB (OBGY), FMAS, DRM · Last reviewed {site.reviewed}. This page is for
-        general information and does not replace a consultation.
+        {site.qualifications}, MMC Reg. No. {site.registration}. Last reviewed {site.reviewed}.
+        This page is for general information and does not replace a consultation.
       </div>
     </div>
   </>
@@ -67,8 +69,20 @@ export const REVIEWED_BYLINE = (
   </>
 );
 
+/** Related videos shown above the FAQs on treatment pages that have any. */
+export function TreatmentVideos({ slug }: { slug: string }) {
+  const vids = videosFor(slug);
+  if (!vids.length) return null;
+  return (
+    <>
+      <h2 id="videos">Watch: short answers on this topic</h2>
+      <VideoGallery items={vids} layout="grid" />
+    </>
+  );
+}
+
 /** Renders one treatment page body from typed section data. */
-export function TreatmentBody({ d }: { d: TreatmentDef }) {
+export function TreatmentBody({ d, slug }: { d: TreatmentDef; slug?: string }) {
   return (
     <>
       <h2 id="what">{d.what.h}</h2>
@@ -126,6 +140,7 @@ export function TreatmentBody({ d }: { d: TreatmentDef }) {
         </div>
       </div>
 
+      {slug && <TreatmentVideos slug={slug} />}
       <h2 id="faq">Questions</h2>
       <div className="qa">
         {d.faqs.map((f, i) => (

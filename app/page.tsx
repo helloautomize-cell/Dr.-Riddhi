@@ -4,7 +4,9 @@ import { JsonLd, physicianClinicLd, webSiteLd, faqPageLd } from "@/lib/schema";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import HomeFx from "@/components/HomeFx";
+import VideoGallery from "@/components/VideoGallery";
 import { site } from "@/lib/site-config";
+import { HOME_VIDEOS } from "@/lib/videos";
 import { HOME_FAQS } from "@/lib/faqs";
 import "./home.css";
 
@@ -16,15 +18,6 @@ export const metadata: Metadata = pageMeta({
 });
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
-
-const STEPS = [
-  { img: "step-book", n: "01", tag: "2 minutes", h: "Book", p: "Call, WhatsApp or book online. You get a confirmed time." },
-  { img: "step-arrive", n: "02", tag: "Bring reports", h: "Arrive and register", p: "Come 10 minutes early with old reports and the date of your last period." },
-  { img: "step-consult", n: "03", tag: "Private room", h: "Consultation", p: "She listens to your whole story, examines you if needed and explains what she finds." },
-  { img: "step-tests", n: "04", tag: "Only if needed", h: "Tests if needed", p: "A scan or blood test only when it will change your plan." },
-  { img: "step-plan", n: "05", tag: "In writing", h: "Your plan", p: "A clear plan with options, costs and next steps before you leave." },
-  { img: "step-follow", n: "06", tag: "Stay in touch", h: "Follow-up", p: "Reports reviewed and a follow-up date, so nothing is left hanging." },
-];
 
 const wa = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent("Hello, I'd like to book a consultation with Dr. Riddhi.")}`;
 
@@ -62,7 +55,7 @@ export default function HomePage() {
                   <div className="ring r0"></div>
                   <div className="halo" id="halo"></div>
                   <div className="bloom" id="bloom"></div>
-                  <img className="pimg" id="pimg" src="/images/halo-portrait.webp" alt="Dr. Riddhi D. Shah, gynaecologist and laparoscopic surgeon in Borivali West, Mumbai" width={882} height={1259} fetchPriority="high" decoding="async" />
+                  <img className="pimg" id="pimg" src="/images/halo-portrait-orig.webp" alt="Dr. Riddhi D. Shah, gynaecologist and laparoscopic surgeon in Borivali West, Mumbai" width={882} height={1259} fetchPriority="high" decoding="async" />
                   <span className="star" style={{ right: "-2%", top: "22%", width: 34 }}><svg viewBox="0 0 40 40"><path d="M20 2l3.5 13L36 20l-12.5 5L20 38l-3.5-13L4 20l12.5-5z" fill="currentColor" /></svg></span>
                   <span className="star" style={{ left: "4%", top: "34%", width: 18, color: "var(--blush)" }}><svg viewBox="0 0 40 40" style={{ animationDelay: "-1.4s" }}><path d="M20 2l3.5 13L36 20l-12.5 5L20 38l-3.5-13L4 20l12.5-5z" fill="currentColor" /></svg></span>
                   <svg className="sprig" style={{ left: "-16%", bottom: "6%", width: 90 }} viewBox="0 0 110 160" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
@@ -77,11 +70,11 @@ export default function HomePage() {
               <div className="rcol" id="rcol">
                 <span className="kick rv" style={d(2)}>Your doctor</span>
                 <p className="docname rv" style={d(3)}>Dr. Riddhi <em>D. Shah</em></p>
-                <p className="docrole rv" style={d(3)}>MBBS · DNB (OBGY) · FMAS · DRM</p>
+                <p className="docrole rv" style={d(3)}>MBBS · DNB (OBGY) · Adv. Diploma, Kiel</p>
                 <div className="notes">
-                  <div className="note rv" style={d(4)}><i className="leader" style={{ "--w": "90px", "--dl": "1.5s" } as React.CSSProperties}></i><span className="yr">DNB · 2021</span><b>Obstetrics &amp; gynaecology</b><span>National Board, New Delhi</span></div>
-                  <div className="note rv" style={d(5)}><i className="leader" style={{ "--w": "60px", "--dl": "1.7s" } as React.CSSProperties}></i><span className="yr">FMAS · Fellowship</span><b>Keyhole surgery</b><span>Laparoscopy and hysteroscopy</span></div>
-                  <div className="note rv" style={d(6)}><i className="leader" style={{ "--w": "90px", "--dl": "1.9s" } as React.CSSProperties}></i><span className="yr">DRM · Kiel, Germany</span><b>Reproductive medicine</b><span>Diploma, 2023</span></div>
+                  <div className="note rv" style={d(4)}><i className="leader" style={{ "--w": "90px", "--dl": "1.5s" } as React.CSSProperties}></i><span className="yr">DNB · 2020</span><b>Obstetrics &amp; gynaecology</b><span>National Board, New Delhi</span></div>
+                  <div className="note rv" style={d(5)}><i className="leader" style={{ "--w": "60px", "--dl": "1.7s" } as React.CSSProperties}></i><span className="yr">2021-22 · Fellowship</span><b>Keyhole surgery</b><span>Womens Hospital, Khar</span></div>
+                  <div className="note rv" style={d(6)}><i className="leader" style={{ "--w": "90px", "--dl": "1.9s" } as React.CSSProperties}></i><span className="yr">2023 · Kiel, Germany</span><b>Reproductive medicine</b><span>Advanced Diploma, ART</span></div>
                 </div>
                 <span className="live rv" style={d(7)}><i className="dot js-dot"></i><span className="js-live">OPD status</span></span>
               </div>
@@ -189,7 +182,7 @@ export default function HomePage() {
               <div className="ph6"><img src="/images/surgery.webp" alt="" loading="lazy" decoding="async" /></div>
               <div className="tx6">
                 <span className="go" style={{ color: "var(--cream)" }}><Icon name="i-arrow" /></span>
-                <span className="k">Fellowship-trained · FMAS</span>
+                <span className="k">Fellowship-trained laparoscopic surgeon</span>
                 <h3>Keyhole surgery</h3>
                 <p>Laparoscopy and hysteroscopy for fibroids, cysts, endometriosis and hysterectomy.</p>
                 <div className="tg"><span>Laparoscopy</span><span>Hysteroscopy</span></div>
@@ -225,23 +218,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="sec steps" id="visit-steps">
-        <div className="wrap steps-head">
-          <div><span className="kick" style={{ color: "var(--blush)" }}>Your first visit</span><h2 className="h2">Six calm <em>steps</em></h2></div>
-          <p className="sub">From booking to follow-up, you always know what happens next.</p>
-        </div>
-        <div className="pinbox" id="pinbox">
-          <div className="track" id="track">
-            {STEPS.map((s) => (
-              <article className="sc" key={s.n}>
-                <div className="im"><img src={`/images/${s.img}.webp`} alt="" loading="lazy" decoding="async" /><span className="num">{s.n}</span><span className="tag">{s.tag}</span></div>
-                <div className="tx"><h3>{s.h}</h3><p>{s.p}</p></div>
-              </article>
-            ))}
-          </div>
-          <div className="wrap"><div className="prog"><i id="prog"></i></div></div>
-        </div>
-      </section>
 
       <section className="sec sx" id="surgery">
         <div className="wrap">
@@ -255,7 +231,7 @@ export default function HomePage() {
 
           <div className="sx-main">
             <div className="sx-photo sr"><img src="/images/surgery.webp" alt="Dr. Riddhi in surgical scrubs in an operating theatre" loading="lazy" decoding="async" />
-              <div className="chip"><span><b>FMAS, fellowship-trained</b><small>Minimal access surgery · laparoscopy and hysteroscopy</small></span><span className="ic"><Icon name="c-scope" /></span></div>
+              <div className="chip"><span><b>Fellowship-trained</b><small>Minimal access surgery · laparoscopy and hysteroscopy</small></span><span className="ic"><Icon name="c-scope" /></span></div>
             </div>
             <div className="cmpx sr" id="cmpx" data-m="key">
               <div className="seg" role="group" aria-label="Compare surgery types"><button aria-pressed="false" data-m="open">Open surgery</button><button aria-pressed="true" data-m="key">Keyhole surgery</button></div>
@@ -309,7 +285,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="ab-media">
             <div className="ab-frame sr"><img src="/images/about-walk.webp" alt="Dr. Riddhi D. Shah at the clinic" loading="lazy" decoding="async" /></div>
-            <div className="ab-name"><b>Dr. Riddhi D. Shah</b>{site.registration && <small>Registration {site.registration}</small>}</div>
+            <div className="ab-name"><b>Dr. Riddhi D. Shah</b><small>MMC Reg. No. {site.registration}</small></div>
           </div>
           <div>
             <span className="kick">Meet your doctor</span>
@@ -317,9 +293,9 @@ export default function HomePage() {
             <p className="sub">Dr. Riddhi is a gynaecologist and laparoscopic surgeon at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. Online, she answers the questions women often feel too shy to ask.</p>
             <ul className="tl">
               <li className="sr"><span className="y">2017</span><div><b>MBBS</b><span>Pravara Institute of Medical Sciences, Loni</span></div></li>
-              <li className="sr"><span className="y">2021</span><div><b>DNB, Obstetrics and Gynaecology</b><span>National Board of Examinations, New Delhi</span></div></li>
-              <li className="sr"><span className="y">2022</span><div><b>FMAS and laparoscopy fellowships</b><span>Minimal access surgery training</span></div></li>
-              <li className="sr"><span className="y">2023</span><div><b>DRM, Reproductive Medicine</b><span>University of Schleswig-Holstein, Kiel, Germany</span></div></li>
+              <li className="sr"><span className="y">2020</span><div><b>DNB, Obstetrics and Gynaecology</b><span>National Board of Examinations, New Delhi</span></div></li>
+              <li className="sr"><span className="y">2022</span><div><b>Laparoscopic surgery fellowship</b><span>Womens Hospital, Khar, and Pandit Hospital</span></div></li>
+              <li className="sr"><span className="y">2023</span><div><b>Adv. Diploma, ART and Reproductive Medicine</b><span>University Hospital Schleswig-Holstein, Kiel, Germany</span></div></li>
             </ul>
             <div className="awards">
               <div className="aw sr"><img src="/images/mogs-2020-award.jpg" alt="Receiving the paper award at MOGS 2020" loading="lazy" decoding="async" /><div><b>First prize, best paper in High Risk Obstetrics</b><small>48th Annual Conference, MOGS, Feb 2020</small></div></div>
@@ -334,14 +310,16 @@ export default function HomePage() {
           <div>
             <span className="kick" style={{ color: "var(--blush)" }}>Watch and learn</span>
             <h2 className="h2">Short answers to <em>real</em> questions</h2>
-            <p className="sub">Dr. Riddhi explains one topic at a time on Instagram and YouTube, in plain words.</p>
-            <div className="vtopics"><span>Fibroids</span><span>PCOS</span><span>Cancer screening</span><span>Irregular periods</span><span>HPV vaccine</span></div>
+            <p className="sub">Dr. Riddhi explains one topic at a time, in plain words. Watch them right here, or see all sixteen.</p>
             <div className="vbtns">
-              <a className="btn b-cream" href={site.socials.youtube} target="_blank" rel="noopener"><Icon name="i-yt" />Watch on YouTube</a>
-              <a className="btn b-ghost" href={site.socials.instagram} target="_blank" rel="noopener"><Icon name="i-ig" />Follow on Instagram</a>
+              <Link className="btn b-cream" href="/learn/">See all videos <span className="ar"><Icon name="i-arrow" width={16} height={16} /></span></Link>
+            </div>
+            <div className="vsoc">
+              <a href={site.socials.youtube} target="_blank" rel="noopener"><Icon name="i-yt" />YouTube</a>
+              <a href={site.socials.instagram} target="_blank" rel="noopener"><Icon name="i-ig" />Instagram</a>
             </div>
           </div>
-          <a className="vcover sr" href={site.socials.youtube} target="_blank" rel="noopener" aria-label="Watch Dr. Riddhi's videos on YouTube"><img src="/images/videos.webp" alt="" loading="lazy" decoding="async" /><span className="vplay"><Icon name="i-play" /></span></a>
+          <div className="sr"><VideoGallery items={HOME_VIDEOS} layout="rail" /></div>
         </div>
       </section>
 
@@ -375,7 +353,7 @@ export default function HomePage() {
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
             />
-            <div className="entr"><img src="/images/clinic-entrance.jpg" alt="Clinic entrance" loading="lazy" decoding="async" /><small>Look for this entrance</small></div>
+            <div className="entr pair"><div className="entr-pair"><img src="/images/clinic-entrance.jpg" alt="Clinic entrance" loading="lazy" decoding="async" /><img src="/images/waiting-area.webp" alt="Waiting area at Mumbai Gastro-Liver and Gynaec Centre, Borivali West" loading="lazy" decoding="async" /></div><small>Entrance and waiting area</small></div>
           </div>
           <div className="vcard sr">
             <span className="kick">Plan your visit</span>

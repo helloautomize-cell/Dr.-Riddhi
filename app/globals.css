@@ -127,6 +127,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .pin .lbl small{display:block;font-weight:500;opacity:.75}
 .entr{position:absolute;left:20px;bottom:20px;width:200px;border-radius:18px;overflow:hidden;background:#fff;padding:6px;box-shadow:0 20px 40px -20px rgba(59,27,29,.5);transform:rotate(-3deg);z-index:2}
 .entr img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.entr.pair{width:280px}
+.entr-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .entr small{display:block;font-size:11px;padding:6px 4px 2px;color:var(--ink-2)}
 .vcard{background:var(--cream);border-radius:28px;padding:clamp(24px,3vw,40px)}
 .vcard h2{font:400 clamp(36px,3.4vw,50px)/1.05 var(--serif);color:var(--brown);margin-top:14px}
@@ -327,3 +329,76 @@ button.chip-s[aria-pressed=true]{background:var(--brown);color:var(--cream);box-
 .qlinks svg{width:30px;height:30px;color:var(--pink);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media(max-width:900px){.nf .g{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.qlinks{grid-template-columns:minmax(0,1fr)}}
+
+/* ================= VIDEO GALLERY + MODAL PLAYER ================= */
+/* Flat cards in the site's brown/pink palette; used on home, learn,
+   treatment pages and keyhole surgery. Videos only load inside the modal. */
+.vg{display:flex;flex-direction:column;gap:26px;min-width:0}
+.vg-filters{display:flex;flex-wrap:wrap;gap:8px}
+.vg-filters .chip-s[aria-pressed=true]{background:var(--pink);color:#fff}
+.vg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,240px));gap:14px}
+.vg-rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;scrollbar-width:none;min-width:0}
+.vg-rail::-webkit-scrollbar{display:none}
+.vg-rail .vc{flex:0 0 min(210px,62vw);scroll-snap-align:start}
+.vc{display:block;width:100%;border:0;padding:0;border-radius:26px;overflow:hidden;background:var(--brown-ink);color:var(--cream);cursor:pointer;text-align:left;transition:transform .5s var(--ease)}
+.vc:hover{transform:translateY(-6px)}
+.vc-media{position:relative;display:block;aspect-ratio:9/16;overflow:hidden}
+.vc-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.vc:hover .vc-media img{transform:scale(1.04)}
+.vc-play{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:rgba(251,247,243,.92);color:var(--pink);display:grid;place-items:center}
+.vc-play .ico{width:16px;height:16px;margin-left:2px}
+.vc-tx{display:block;padding:14px 16px 16px;background:var(--brown-ink)}
+.vc-tx small{display:block;font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--blush)}
+.vc-tx b{display:block;font:400 21px/1.15 var(--serif);margin-top:7px}
+@media(max-width:560px){.vg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vc-tx b{font-size:18px}}
+.prose .vg-grid{margin:22px 0}
+
+/* overlay shell shared by the video player and certificate lightbox */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(46,20,22,.94);display:flex;padding:16px;overflow-y:auto}
+.ov-panel{position:relative;width:100%;max-width:min(430px,calc(74vh * .5625));margin:auto;flex:none}
+.ov-panel.wide{max-width:min(940px,100%)}
+.ov-x{position:absolute;right:0;top:-54px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,247,243,.12);color:var(--cream);cursor:pointer;font-size:17px;display:grid;place-items:center;z-index:2}
+.ov-x:hover{background:var(--pink)}
+.ov-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(251,247,243,.12);color:var(--cream);cursor:pointer;display:grid;place-items:center;z-index:2}
+.ov-nav:hover{background:var(--pink)}
+.ov-nav.prev{left:-62px}
+.ov-nav.next{right:-62px}
+.ov-nav .ico{width:20px;height:20px}
+@media(max-width:760px){.ov{padding:10px}.ov-panel.wide{max-width:100%}.ov-nav.prev{left:6px}.ov-nav.next{right:6px}.ov-x{top:-50px}}
+/* video modal body */
+.vm{display:flex;flex-direction:column;gap:12px}
+.vm-head{color:var(--cream)}
+.vm-head small{display:block;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--blush)}
+.vm-head b{display:block;font:400 24px/1.2 var(--serif);margin-top:6px}
+.vm-vid{display:block;width:100%;aspect-ratio:9/16;border-radius:20px;background:#000}
+/* certificate lightbox body */
+.clb{display:flex;flex-direction:column;gap:10px}
+.clb img{width:100%;max-height:76vh;object-fit:contain;border-radius:14px;background:#fff}
+.clb-cap{color:var(--cream);text-align:center;font-size:14px}
+
+/* ================= CERTIFICATES GRID (About) ================= */
+.cg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cg{position:relative;display:flex;flex-direction:column;border:0;padding:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;text-align:left;transition:transform .45s var(--ease),box-shadow .3s}
+.cg:hover{transform:translateY(-5px);box-shadow:inset 0 0 0 1px var(--blush),0 24px 44px -26px rgba(59,27,29,.4)}
+.cg img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 0}
+.cg .k{position:absolute;top:10px;left:10px;z-index:2;background:var(--pink-100);color:var(--brown);border-radius:999px;padding:6px 11px;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.cg-tx{flex:1;display:block;padding:12px 14px}
+.cg-tx b{display:block;font:500 13.5px/1.35 var(--sans);color:var(--brown)}
+.cg-tx small{display:block;margin-top:4px;font-size:12px;line-height:1.4;color:var(--ink-2)}
+.cg.feat{grid-column:span 2;background:var(--brown-deep);box-shadow:inset 0 0 0 1px rgba(251,247,243,.14)}
+.cg.feat img{aspect-ratio:8/3;object-position:50% 12%}
+.cg.feat .k{background:var(--pink);color:#fff}
+.cg.feat .cg-tx{padding:16px 20px}
+.cg.feat .cg-tx b{font:400 21px/1.25 var(--serif);color:var(--cream)}
+.cg.feat .cg-tx small{color:var(--blush);font-size:13px}
+.cg.feat:hover{box-shadow:inset 0 0 0 1px var(--blush),0 24px 44px -26px rgba(30,12,14,.55)}
+@media(max-width:640px){.cg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cg.feat .cg-tx b{font-size:18px}}
+
+/* ================= MISC ================= */
+.freg{display:block;margin-top:9px;font:600 13px/1.4 var(--sans);color:var(--blush)}
+.vsoc{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.vsoc a{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(251,247,243,.25);color:var(--cream);font:600 14px/1 var(--sans);text-decoration:none;transition:box-shadow .25s,transform .35s var(--ease)}
+.vsoc a:hover{box-shadow:inset 0 0 0 1px var(--cream);transform:translateY(-2px)}
+.vsoc .ico{width:17px;height:17px}
+.vg + .vsoc{justify-content:center;margin-top:4px}
+@media print{.ov{display:none!important}}

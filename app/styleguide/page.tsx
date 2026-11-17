@@ -242,7 +242,7 @@ export default function Styleguide() {
             <div className="y">
               <b>Do</b>
               Flat colour blocks · rounded rectangles (24 to 40px corners) and
-              circles · real photos or approved AI images · emergency line on
+              circles · real photos of the doctor and clinic · emergency line on
               every page · reviewer box on medical pages · CONFIRM tags for
               unverified facts
             </div>

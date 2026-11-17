@@ -9,3 +9,8 @@ desktop.ini
 .env
 .env.*
 !.env.example
+
+# dev/analysis artifacts, not site code
+audit/
+image-source/
+image-meta/

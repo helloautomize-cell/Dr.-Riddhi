@@ -92,12 +92,6 @@ export default function HomeFx() {
         gsap.to("#exFrame img", { scale: 1, ease: "none", scrollTrigger: { trigger: "#exFrame", start: "top 85%", end: "bottom top", scrub: true } });
         created.push(...gsap.getTweensOf(["#exFrame", "#exFrame img"]).map(stOf).filter(Boolean) as ScrollTrigger[]);
 
-        /* steps horizontal pin */
-        mm.add("(min-width:1024px)", () => {
-          const tr = $("#track") as HTMLElement;
-          const dist = () => tr.scrollWidth - innerWidth + 80;
-          gsap.to(tr, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: "#pinbox", start: "center center", end: () => "+=" + dist(), scrub: 0.6, pin: "#visit-steps", invalidateOnRefresh: true, onUpdate: (s) => { ($("#prog") as HTMLElement).style.width = s.progress * 100 + "%"; } } });
-        });
 
         /* parallax images */
         $$(".sx-photo img,.ab-frame img,.final-img img").forEach((im) => gsap.fromTo(im, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: im.parentElement!, start: "top bottom", end: "bottom top", scrub: true } }));

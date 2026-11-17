@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
-import { JsonLd, medicalWebPageLd, breadcrumbLd } from "@/lib/schema";
+import { JsonLd, medicalWebPageLd, breadcrumbLd, videoLd } from "@/lib/schema";
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import { DevOnly } from "@/components/Confirm";
+import VideoGallery, { VideoFeature } from "@/components/VideoGallery";
 import LearnFx from "@/components/LearnFx";
 import { site } from "@/lib/site-config";
+import { VIDEOS } from "@/lib/videos";
 import "./learn.css";
 
 export const metadata: Metadata = pageMeta({
@@ -17,15 +18,7 @@ export const metadata: Metadata = pageMeta({
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 
-const REELS = [
-  { img: "explain", pos: undefined, ic: "i-play", cat: "Fibroids", t: "Do all fibroids need surgery?" },
-  { img: "consult", pos: "30% 50%", ic: "i-play", cat: "PCOS", t: "Three PCOS myths" },
-  { col: "var(--pink)", big: "HPV", ic: "i-play", cat: "Screening", t: "Who should get the vaccine?", smallColor: "#fff" },
-  { img: "profile", pos: undefined, ic: "i-play", cat: "Periods", t: "When is a late period a worry?" },
-  { img: "about-walk", pos: "40% 50%", ic: "i-ig", cat: "Screening", t: "What a Pap smear feels like" },
-  { col: "var(--halo)", colColor: "var(--brown)", big: "45+", ic: "i-play", cat: "Menopause", t: "Hot flushes: what helps" },
-  { img: "surgery", pos: undefined, ic: "i-play", cat: "Surgery", t: "Keyhole surgery in 60 seconds" },
-] as const;
+const FEATURED = VIDEOS.find((v) => v.slug === "irregular-periods-ovulation")!;
 
 const ARTICLES = [
   { big: true, c: "PCOS", bg: "var(--brown)", col: "var(--blush)", ic: "c-ovary", t: "Five PCOS myths, and what is actually true", p: "No, PCOS does not always mean you cannot get pregnant. Here is what the condition really is, in plain words.", meta: "Dr. Riddhi D. Shah · 6 min read", href: "/learn/pcos-myths/" },
@@ -44,6 +37,7 @@ export default function LearnPage() {
         data={[
           medicalWebPageLd({ path: "/learn/", title: "Videos and articles on women's health | Dr. Riddhi D. Shah", description: "Short videos and plain-language articles by Dr. Riddhi D. Shah on periods, PCOS, pregnancy plans, screening, menopause and surgery." }),
           breadcrumbLd([{ label: "Home", path: "/" }, { label: "Videos and articles" }]),
+          ...VIDEOS.map(videoLd),
         ]}
       />
 
@@ -69,11 +63,11 @@ export default function LearnPage() {
                 <a className="btn b-line" href={site.socials.instagram} target="_blank" rel="noopener"><Icon name="i-ig" />Instagram</a>
               </div>
             </div>
-            <a className="feat rv" style={d(3)} href={site.socials.youtube} target="_blank" rel="noopener">
+            <VideoFeature video={FEATURED} className="feat rv" style={d(3)} label={`Play video: ${FEATURED.title}`}>
               <img src="/images/videos-wide.webp" alt="Dr. Riddhi explaining a topic to camera" />
-              <span className="len">Latest video</span>
-              <span className="pl"><span className="c"><Icon name="i-play" width={28} height={28} /></span><span><small>Watch</small><b>Is my period normal?</b></span></span>
-            </a>
+              <span className="len">{FEATURED.length}</span>
+              <span className="pl"><span className="c"><Icon name="i-play" width={28} height={28} /></span><span><small>Watch</small><b>{FEATURED.title}</b></span></span>
+            </VideoFeature>
           </div>
         </div>
       </section>
@@ -81,32 +75,14 @@ export default function LearnPage() {
       <section className="sec reels">
         <div className="wrap rhead">
           <div><span className="kick" style={{ color: "var(--blush)" }}>Short videos</span><h2 className="h2">One minute, <em>one answer</em></h2></div>
-          <div className="arrows">
-            <button id="rl" aria-label="Previous"><Icon name="i-arrow" style={{ transform: "scaleX(-1)" }} /></button>
-            <button id="rr" aria-label="Next"><Icon name="i-arrow" /></button>
+        </div>
+        <div className="wrap">
+          <VideoGallery items={VIDEOS} filters />
+          <div className="vsoc">
+            <a className="btn b-cream" href={site.socials.youtube} target="_blank" rel="noopener"><Icon name="i-yt" />Watch on YouTube</a>
+            <a className="btn b-ghost" href={site.socials.instagram} target="_blank" rel="noopener"><Icon name="i-ig" />Follow on Instagram</a>
           </div>
         </div>
-        <div className="rail" id="rail">
-          {REELS.map((r, i) =>
-            "col" in r && r.col ? (
-              <a className="reel col" href={site.socials.instagram} target="_blank" rel="noopener" key={i} style={{ background: r.col, color: (r as { colColor?: string }).colColor }}>
-                <span className="ic"><Icon name={r.ic} /></span>
-                <span className="big">{r.big}</span>
-                <span className="tx" style={{ position: "static", background: "none", padding: 0, color: (r as { colColor?: string }).colColor }}>
-                  <small style={(r as { smallColor?: string }).smallColor ? { color: (r as { smallColor?: string }).smallColor } : undefined}>{r.cat}</small>
-                  <b>{r.t}</b>
-                </span>
-              </a>
-            ) : (
-              <a className="reel" href={site.socials.instagram} target="_blank" rel="noopener" key={i}>
-                <img src={`/images/${(r as { img?: string }).img}.webp`} alt="" style={(r as { pos?: string }).pos ? { objectPosition: (r as { pos?: string }).pos } : undefined} />
-                <span className="ic"><Icon name={r.ic} /></span>
-                <span className="tx"><small>{r.cat}</small><b>{r.t}</b></span>
-              </a>
-            )
-          )}
-        </div>
-        <DevOnly><div className="wrap"><p style={{ fontSize: 13, color: "rgba(251,247,243,.55)", marginTop: 10 }}>Titles are samples.</p></div></DevOnly>
       </section>
 
       <section className="sec arts">

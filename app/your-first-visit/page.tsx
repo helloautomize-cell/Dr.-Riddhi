@@ -18,7 +18,7 @@ const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 
 const STEPS = [
   { t: "2 minutes", img: "step-book", n: "01", h: "Book", p: "Call, WhatsApp or use the booking form. Mention why you are coming so the clinic can suggest the best day." },
-  { t: "Bring reports", img: "step-arrive", n: "02", h: "Arrive and register", p: "Come 10 minutes early. The front desk takes your details and any old reports." },
+  { t: "Bring reports", img: "waiting-area", alt: "Waiting area at Mumbai Gastro-Liver and Gynaec Centre, Borivali West", n: "02", h: "Arrive and register", p: "Come 10 minutes early. The front desk takes your details and any old reports." },
   { t: "Private room", img: "step-consult", n: "03", h: "Consultation", p: "Dr. Riddhi hears your whole story. If an examination is needed, a female attendant is present and you can ask to stop at any time." },
   { t: "Only if needed", img: "step-tests", n: "04", h: "Tests if needed", p: "A scan or blood test only when it will change your plan. Many can be done the same day." },
   { t: "Explained clearly", img: "step-plan", n: "05", h: "Your plan", p: "Options are explained in plain words, with models or drawings, before anything starts." },
@@ -110,7 +110,7 @@ export default function FirstVisitPage() {
           <div className="g">
             <div className="vw" id="vw">
               {STEPS.map((s, i) => (
-                <img key={s.img} className={i === 0 ? "on" : undefined} src={`/images/${s.img}.webp`} alt="" />
+                <img key={s.img} className={i === 0 ? "on" : undefined} src={`/images/${s.img}.webp`} alt={"alt" in s ? s.alt : ""} />
               ))}
               <span className="n" id="vn">01</span>
               <span className="tg" id="vt">2 minutes</span>
@@ -118,7 +118,7 @@ export default function FirstVisitPage() {
             <ol id="steps">
               {STEPS.map((s, i) => (
                 <li key={s.n} className={i === 0 ? "on" : undefined} data-t={s.t}>
-                  <img className="mimg" src={`/images/${s.img}.webp`} alt="" loading="lazy" decoding="async" />
+                  <img className="mimg" src={`/images/${s.img}.webp`} alt={"alt" in s ? s.alt : ""} loading="lazy" decoding="async" />
                   <small>Step {s.n}</small><h3>{s.h}</h3><p>{s.p}</p>
                 </li>
               ))}

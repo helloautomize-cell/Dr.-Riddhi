@@ -34,7 +34,7 @@ const CORE_PAGES: LPage[] = [
   {
     path: "/about/",
     title: "About Dr. Riddhi",
-    desc: "Qualifications (MBBS, DNB OBGY, FMAS, DRM), training timeline, awards and research, and the areas she treats.",
+    desc: "Qualifications (MBBS, DNB OBGY, Adv. Diploma in ART and Reproductive Medicine), MMC registration, training timeline, certificates, awards and research, and the areas she treats.",
   },
   {
     path: "/treatments/",
@@ -155,6 +155,7 @@ ${SUMMARY}
 ## Practice facts
 
 - Doctor: ${site.doctor} — ${site.qualifications} — ${site.role}
+- Registration: Maharashtra Medical Council, Reg. No. ${site.registration}
 - Clinic: ${site.clinic} (${site.clinicShort})
 - Address: ${site.address}
 - Map: ${site.mapsUrl} (${site.geo.lat}, ${site.geo.lng})
@@ -166,7 +167,6 @@ ${SUMMARY}
 - Socials: Instagram ${site.socials.instagram} · YouTube ${site.socials.youtube}
 - Emergency: ${site.emergency.replace("Emergency? ", "")}
 - Content medically reviewed by ${site.doctor}; last reviewed ${site.reviewed}.
-- Some images on the site are AI-assisted.
 `,
     `## Home — ${url("/")}
 
@@ -177,7 +177,7 @@ Questions answered on the page:
 ${faqs(HOME_FAQS)}`,
     `## About — ${url("/about/")}
 
-${site.doctor}, ${site.qualifications}. Training: MBBS (Pravara Institute of Medical Sciences, Loni, 2017), DNB Obstetrics and Gynaecology (National Board of Examinations, New Delhi, 2021), FMAS and laparoscopy fellowships (2022), DRM Reproductive Medicine (University of Schleswig-Holstein, Kiel, Germany, 2023). First prize for best paper in High Risk Obstetrics, 48th Annual Conference of MOGS (February 2020), and first-author research in the Indian Journal of Obstetrics and Gynecology. She practises at ${site.clinic}, ${site.area}, Monday to Friday.`,
+${site.doctor}, ${site.qualifications}, MMC Reg. No. ${site.registration}. Training: MBBS (Pravara Institute of Medical Sciences, Loni, 2017); DNB residency at Dr Babasaheb Ambedkar Memorial Hospital, Central Railway, Byculla (2018-21); DNB Obstetrics and Gynaecology (National Board of Examinations, New Delhi, 2020); laparoscopic surgery fellowship at Womens Hospital, Khar (2021-22); Registrar at Dr Babasaheb Ambedkar Municipal General Hospital, Kandivali (2022); operative laparoscopy training at Pandit Hospital (2022); Advanced Diploma in ART and Reproductive Medicine (University Hospital Schleswig-Holstein, Kiel, Germany, 2023); Registrar at Cloudnine Hospital (2024-25). First prize for best paper in High Risk Obstetrics, 48th Annual Conference of MOGS (February 2020), and first-author research in the Indian Journal of Obstetrics and Gynecology. She practises at ${site.clinic}, ${site.area}, Monday to Friday.`,
     `## Treatments — ${url("/treatments/")}
 
 Hub page listing all areas of care, grouped as: periods and hormones; lumps and growths; pregnancy plans; screening and everyday care; later life; keyhole surgery.`,
@@ -201,7 +201,7 @@ ${items ? faqs(items) : "—"}`,
   parts.push(
     `## Keyhole surgery — ${url("/keyhole-surgery/")}
 
-Laparoscopy and hysteroscopy by a fellowship-trained (FMAS) surgeon. Covered on the page: which procedure and why, small openings shown to scale, the path from first talk to follow-up, and what she operates on — fibroid and ovarian cyst removal, endometriosis surgery, hysterectomy, diagnostic laparoscopy, and polyp or septum removal by hysteroscopy. Surgery is done at empanelled hospitals in and around Borivali.
+Laparoscopy and hysteroscopy by a fellowship-trained surgeon. Covered on the page: which procedure and why, small openings shown to scale, the path from first talk to follow-up, and what she operates on — fibroid and ovarian cyst removal, endometriosis surgery, hysterectomy, diagnostic laparoscopy, and polyp or septum removal by hysteroscopy. Surgery is done at empanelled hospitals in and around Borivali.
 
 Questions answered on the page:
 
@@ -211,7 +211,7 @@ ${faqs(KEYHOLE_FAQS)}`,
 Six steps: book (call, WhatsApp or online form), arrive 10 minutes early with old reports and your last period date, a private consultation with a female attendant during examination, tests only if they change the plan, a written plan with options and costs, and a follow-up date with WhatsApp for reports in between. The page also lists what to pack and how to reach the clinic.`,
     `## Learn — ${url("/learn/")}
 
-Short videos and plain-language articles by ${site.doctor}.`,
+Sixteen short self-hosted videos and plain-language articles by ${site.doctor}. Videos play on the page and cover periods, fertility, pregnancy, contraception, PCOS, fibroids and cancer screening.`,
   );
 
   for (const a of ARTICLE_LINKS) {

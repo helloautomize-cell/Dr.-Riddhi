@@ -1,19 +1,28 @@
 import { site } from "./site-config";
+import { videoPoster, videoSrc, type SiteVideo } from "./videos";
 
 export const CLINIC_ID = `${site.url}/#clinic`;
 export const SITE_ID = `${site.url}/#website`;
 export const DOCTOR_ID = `${site.url}/#physician`;
 
-/** Physician + MedicalClinic entity — the practice itself. */
+/** MMC registration as a schema.org PropertyValue. */
+const mmcIdentifier = {
+  "@type": "PropertyValue",
+  propertyID: "Maharashtra Medical Council Registration",
+  value: site.registration,
+};
+
+/** Physician + MedicalClinic entity: the practice itself. */
 export function physicianClinicLd() {
   return {
     "@context": "https://schema.org",
     "@type": ["Physician", "MedicalClinic"],
     "@id": CLINIC_ID,
-    name: `${site.doctor} — ${site.clinic}`,
+    name: `${site.doctor} - ${site.clinic}`,
     description: `${site.role} at ${site.clinic}, ${site.area}, ${site.city}. Periods, PCOS, pregnancy plans, menopause and keyhole surgery.`,
     url: `${site.url}/`,
-    image: `${site.url}/opengraph-image`,
+    image: `${site.url}/images/profile.webp`,
+    identifier: mmcIdentifier,
     telephone: site.phones[0].label,
     email: site.email,
     priceRange: "₹₹",
@@ -59,7 +68,8 @@ export function physicianClinicLd() {
       "@id": DOCTOR_ID,
       name: site.doctor,
       jobTitle: site.role,
-      alumniOf: "MBBS, DNB (OBGY), FMAS, DRM",
+      alumniOf: site.qualifications,
+      identifier: mmcIdentifier,
     },
   };
 }
@@ -134,7 +144,7 @@ export function articleLd({
     description,
     inLanguage: "en-IN",
     url: `${site.url}${path}`,
-    image: `${site.url}/opengraph-image`,
+    image: `${site.url}/images/profile.webp`,
     datePublished: site.reviewedIso,
     dateModified: site.reviewedIso,
     isPartOf: { "@id": SITE_ID },
@@ -145,6 +155,24 @@ export function articleLd({
       jobTitle: site.role,
     },
     publisher: { "@id": CLINIC_ID },
+  };
+}
+
+/** VideoObject for one hosted explainer video. */
+export function videoLd(v: SiteVideo) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": `${site.url}/learn/#video-${v.slug}`,
+    name: v.title,
+    description: `${v.title} A short explainer by ${site.doctor}, ${site.role} in ${site.area}, ${site.city}.`,
+    thumbnailUrl: `${site.url}${videoPoster(v)}`,
+    contentUrl: `${site.url}${videoSrc(v)}`,
+    uploadDate: "2026-11-17",
+    duration: v.durationIso,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": SITE_ID },
+    author: { "@id": DOCTOR_ID },
   };
 }
 

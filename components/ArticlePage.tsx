@@ -98,7 +98,7 @@ export default function ArticlePage({
           {children}
           <div className="revbox" style={{ marginTop: 36 }}>
             <img src="/images/halo-portrait.webp" alt="" />
-            <div><b>Written and reviewed by Dr. Riddhi D. Shah</b>MBBS, DNB (OBGY), FMAS, DRM · Last reviewed {site.reviewed}</div>
+            <div><b>Written and reviewed by Dr. Riddhi D. Shah</b>{site.qualifications}, MMC Reg. No. {site.registration}. Last reviewed {site.reviewed}</div>
           </div>
           <div className="sources">
             <b>Sources</b>

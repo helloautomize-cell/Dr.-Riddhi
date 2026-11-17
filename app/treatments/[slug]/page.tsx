@@ -5,8 +5,9 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import TreatmentPage from "@/components/TreatmentPage";
 import { GROUPS, TREATMENTS } from "@/lib/treatments";
-import { TREATMENT_PAGES, TreatmentBody, REVIEWED_BYLINE, PCOS_LEAD } from "@/lib/treatment-pages";
+import { TREATMENT_PAGES, TreatmentBody, TreatmentVideos, REVIEWED_BYLINE, PCOS_LEAD } from "@/lib/treatment-pages";
 import { PCOS_FAQS } from "@/lib/faqs";
+import { videosFor } from "@/lib/videos";
 import { site } from "@/lib/site-config";
 import "../treatment.css";
 
@@ -116,6 +117,7 @@ function PcosBody() {
         </div>
       </div>
 
+      <TreatmentVideos slug="pcos" />
       <h2 id="faq">Questions about PCOS</h2>
       <div className="qa">
         {PCOS_FAQS.map((f, i) => (
@@ -130,7 +132,8 @@ function PcosBody() {
         <img src="/images/halo-portrait.webp" alt="" />
         <div>
           <b>Medically reviewed by Dr. Riddhi D. Shah</b>
-          MBBS, DNB (OBGY), FMAS, DRM · Last reviewed {site.reviewed}. This page is for general information and does not replace a consultation.
+          {site.qualifications}, MMC Reg. No. {site.registration}. Last reviewed {site.reviewed}.
+          This page is for general information and does not replace a consultation.
         </div>
       </div>
     </>
@@ -180,6 +183,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             "PCOS care by Dr. Riddhi D. Shah, gynaecologist in Borivali West. What PCOS is, signs to look for, what happens at your visit and how to prepare.",
         }}
         faqs={PCOS_FAQS}
+        videos={videosFor("pcos")}
       >
         <PcosBody />
       </TreatmentPage>
@@ -213,8 +217,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       path={`/treatments/${slug}/`}
       meta={def.meta}
       faqs={def.faqs}
+      videos={videosFor(slug)}
     >
-      <TreatmentBody d={def} />
+      <TreatmentBody d={def} slug={slug} />
     </TreatmentPage>
   );
 }

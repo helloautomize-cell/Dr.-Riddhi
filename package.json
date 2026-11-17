@@ -6,7 +6,6 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "process-images": "node scripts/process-images.mjs",
     "launch-check": "node scripts/launch-check.mjs"
   },
   "dependencies": {

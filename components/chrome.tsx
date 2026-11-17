@@ -182,6 +182,7 @@ export function Footer() {
         <div className="fgrid">
           <div className="fbrand">
             <b>{site.doctor}</b>
+            <span className="freg">MMC Reg. No. {site.registration}</span>
             <p>
               {site.role}. {site.clinic}, {site.addressShort}
             </p>
@@ -269,7 +270,7 @@ export function MobileBar({ waTitle }: { waTitle?: string }) {
 /** Yellow "design preview" badge; shown only on dark/staging builds. */
 export function PreviewBadge() {
   if (site.indexable) return null;
-  return <span className="badge-pv">Design preview · AI images pending her approval</span>;
+  return <span className="badge-pv">Design preview · pending client approval</span>;
 }
 
 /** Breadcrumb trail. Last item is the current page (plain text). */

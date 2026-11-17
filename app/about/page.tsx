@@ -5,24 +5,44 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import { DevOnly } from "@/components/Confirm";
 import AboutFx from "@/components/AboutFx";
+import CertGallery, { type CertItem } from "@/components/CertGallery";
+import { VideoFeature } from "@/components/VideoGallery";
 import { site } from "@/lib/site-config";
+import { VIDEOS } from "@/lib/videos";
 import "./about.css";
 
 export const metadata: Metadata = pageMeta({
   path: "/about/",
   title: "About Dr. Riddhi D. Shah | Gynaecologist in Borivali West",
   description:
-    "Dr. Riddhi D. Shah, MBBS, DNB (OBGY), FMAS, DRM — gynaecologist and laparoscopic surgeon at Mumbai Gastro-Liver and Gynaec Centre, Borivali West.",
+    "Dr. Riddhi D. Shah, MBBS, DNB (OBGY), gynaecologist and laparoscopic surgeon at Mumbai Gastro-Liver and Gynaec Centre, Borivali West.",
 });
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
+
+const ABOUT_VIDEO = VIDEOS.find((v) => v.slug === "condom-mistakes")!;
+
+/** Certificates in the display order the clinic asked for. */
+const CERTS: CertItem[] = [
+  { file: "05-mbbs-pravara", caption: "MBBS, Pravara Institute of Medical Sciences, Loni", alt: "MBBS degree certificate, Pravara Institute of Medical Sciences", kind: "Degree" },
+  { file: "02-mmc-registration", caption: "MMC registration, 2017", alt: "Maharashtra Medical Council registration certificate, Reg. No. 2017/04/0844", kind: "Registration", feat: true, meta: `Reg. No. ${site.registration} · Maharashtra Medical Council` },
+  { file: "03-dnb-residency-byculla", caption: "DNB residency, Central Railway hospital, Byculla", alt: "DNB residency certificate, Dr Babasaheb Ambedkar Memorial Hospital, Byculla", kind: "Residency" },
+  { file: "01-nbems-dnb-obgy", caption: "DNB (OBGY), National Board of Examinations", alt: "DNB Obstetrics and Gynaecology certificate, National Board of Examinations", kind: "Degree" },
+  { file: "08-mmc-additional-qualification", caption: "MMC additional qualification", alt: "MMC additional qualification registration certificate", kind: "Registration" },
+  { file: "10-mogs-2020-paper", caption: "Paper presented, 48th MOGS conference, 2020", alt: "Certificate for paper presented at the 48th MOGS Annual Conference, 2020", kind: "Award" },
+  { file: "07-fellowship-womens-hospital", caption: "Laparoscopy fellowship, Womens Hospital, Khar", alt: "Clinical fellowship certificate in gynaecological laparoscopic surgery, Womens Hospital, Khar", kind: "Fellowship" },
+  { file: "04-registrar-bmc-kandivali", caption: "Registrar, OBGY, BMC hospital, Kandivali", alt: "Registrar certificate, Dr Babasaheb Ambedkar Municipal General Hospital, Kandivali", kind: "Experience" },
+  { file: "06-laparoscopy-training-pandit", caption: "Operative laparoscopy training, Pandit Hospital", alt: "Training certificate in operative laparoscopy, hysteroscopy and vaginal surgery, Pandit Hospital", kind: "Training" },
+  { file: "09-uksh-kiel-art-diploma", caption: "Adv. Diploma, ART and Reproductive Medicine, Kiel", alt: "Advanced Diploma in ART and Reproductive Medicine, University Hospital Schleswig-Holstein, Kiel", kind: "Diploma" },
+  { file: "11-registrar-cloudnine", caption: "Registrar, OBGY, Cloudnine Hospital", alt: "Registrar experience certificate, Cloudnine Hospital", kind: "Experience" },
+];
 
 export default function AboutPage() {
   return (
     <>
       <JsonLd
         data={[
-          medicalWebPageLd({ path: "/about/", title: "About Dr. Riddhi D. Shah | Gynaecologist in Borivali West", description: "Dr. Riddhi D. Shah, MBBS, DNB (OBGY), FMAS, DRM — gynaecologist and laparoscopic surgeon at Mumbai Gastro-Liver and Gynaec Centre, Borivali West." }),
+          medicalWebPageLd({ path: "/about/", title: "About Dr. Riddhi D. Shah | Gynaecologist in Borivali West", description: "Dr. Riddhi D. Shah, MBBS, DNB (OBGY), gynaecologist and laparoscopic surgeon at Mumbai Gastro-Liver and Gynaec Centre, Borivali West." }),
           breadcrumbLd([{ label: "Home", path: "/" }, { label: "About Dr. Riddhi" }]),
         ]}
       />
@@ -46,10 +66,8 @@ export default function AboutPage() {
                 West, and is known online for explaining women&apos;s health in plain words.
               </p>
               <div className="facts rv" style={d(6)}>
-                <div><span className="fi"><Icon name="i-cap" /></span><div><small>Qualifications</small><b>MBBS, DNB (OBGY), FMAS, DRM</b></div></div>
-                {site.registration && (
-                  <div><span className="fi"><Icon name="i-id" /></span><div><small>Registration</small><b>MMC {site.registration}</b></div></div>
-                )}
+                <div><span className="fi"><Icon name="i-cap" /></span><div><small>Qualifications</small><b>{site.qualifications}, Adv. Diploma (Kiel)</b></div></div>
+                <div><span className="fi"><Icon name="i-id" /></span><div><small>Registration</small><b>MMC Reg. No. {site.registration}</b></div></div>
                 <div><span className="fi"><Icon name="i-lang" /></span><div><small>Languages</small><b>{site.languages?.join(", ") ?? "English, Hindi, Gujarati, Marathi"}</b></div></div>
                 <div><span className="fi"><Icon name="i-pin" /></span><div><small>Clinic</small><b>MGLGC, Borivali West</b></div></div>
               </div>
@@ -66,7 +84,7 @@ export default function AboutPage() {
                 <svg className="t" viewBox="0 0 200 200">
                   <defs><path id="sp" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" /></defs>
                   <text fontFamily="Figtree" fontSize="15" fontWeight="600" letterSpacing="5.2" fill="currentColor">
-                    <textPath href="#sp">MBBS · DNB · FMAS · DRM GERMANY · </textPath>
+                    <textPath href="#sp">MBBS · DNB · ADV DIPLOMA · KIEL · </textPath>
                   </text>
                 </svg>
                 <span className="c"><Icon name="i-heart" /></span>
@@ -96,13 +114,44 @@ export default function AboutPage() {
             <h2 className="h2">Trained in Mumbai, <em>Germany</em> and the operating theatre</h2>
             <ol className="tl2" id="tl2">
               <span className="fill" id="tlfill"></span>
-              <li data-y="2017"><span className="y">2017</span><h3>MBBS</h3><p>Pravara Institute of Medical Sciences, Loni.</p></li>
-              <li data-y="2020" data-alt="1"><span className="y">2020</span><h3>First prize, best paper</h3><p>High Risk Obstetrics, 48th Annual Conference of MOGS, Mumbai.</p></li>
-              <li data-y="2021"><span className="y">2021</span><h3>DNB, Obstetrics and Gynaecology</h3><p>National Board of Examinations, New Delhi.</p></li>
-              <li data-y="2022"><span className="y">2022</span><h3>FMAS and laparoscopy fellowships</h3><p>Training in minimal access (keyhole) surgery.</p></li>
-              <li data-y="2023"><span className="y">2023</span><h3>DRM, Reproductive Medicine</h3><p>University of Schleswig-Holstein, Kiel, Germany.</p></li>
-              <li data-y="Now"><span className="y">Today</span><h3>Borivali West, Mumbai</h3><p>Gynaecologist and laparoscopic surgeon at Mumbai Gastro-Liver and Gynaec Centre, Monday to Friday.</p></li>
+              <li data-y="2017"><span className="y">2017</span><h3>MBBS</h3><p>Pravara Institute of Medical Sciences (Rural Medical College), Loni.</p></li>
+              <li data-y="2017"><span className="y">2017</span><h3>Registered with the MMC</h3><p>Maharashtra Medical Council, Reg. No. {site.registration}.</p></li>
+              <li data-y="2018-21"><span className="y">2018-21</span><h3>DNB residency</h3><p>Obstetrics and Gynaecology, Dr Babasaheb Ambedkar Memorial Hospital (Central Railway), Byculla, Mumbai. Included Covid ICU and ward duty.</p></li>
+              <li data-y="2020" data-alt="1"><span className="y">2020</span><h3>Paper at the 48th MOGS</h3><p>&ldquo;A rare case of vaginal delivery in a deep comatose state&rdquo;, Annual Conference, Mumbai.</p></li>
+              <li data-y="2020"><span className="y">2020</span><h3>DNB (OBGY)</h3><p>National Board of Examinations, New Delhi.</p></li>
+              <li data-y="2021-22"><span className="y">2021-22</span><h3>Laparoscopy fellowship</h3><p>Gynaecological laparoscopic surgery, Womens Hospital, Khar, Mumbai. Laparoscopic hysterectomy, myomectomy and hysteroscopy.</p></li>
+              <li data-y="2022"><span className="y">2022</span><h3>Registrar, OBGY</h3><p>Bharatratna Dr Babasaheb Ambedkar Municipal General Hospital, Kandivali.</p></li>
+              <li data-y="2022"><span className="y">2022</span><h3>Operative laparoscopy training</h3><p>Hysteroscopy and vaginal surgery, Pandit Hospital / Centre for Advanced Gynaecological Endoscopy.</p></li>
+              <li data-y="2023"><span className="y">2023</span><h3>Adv. Diploma, ART</h3><p>ART and Reproductive Medicine, University Hospital Schleswig-Holstein, Kiel, Germany.</p></li>
+              <li data-y="2024-25"><span className="y">2024-25</span><h3>Registrar, OBGY</h3><p>Cloudnine Hospital.</p></li>
+              <li data-y="Now"><span className="y">Today</span><h3>Borivali West, Mumbai</h3><p>Consultant gynaecologist and laparoscopic surgeon at Mumbai Gastro-Liver and Gynaec Centre, Monday to Friday.</p></li>
             </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec certs" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="cwrap">
+            <aside className="csum sr">
+              <span className="kick">Credentials</span>
+              <h2 className="h2">Certificates and <em>registrations</em></h2>
+              <p>
+                The full paper trail behind her practice, from the first degree to specialist
+                training. Tap any certificate to view it full size.
+              </p>
+              <ul className="csum-list">
+                <li><b>MBBS · DNB (OBGY)</b><span>Pravara Institute of Medical Sciences and the National Board of Examinations</span></li>
+                <li><b>MMC Reg. No. {site.registration}</b><span>Registered medical practitioner, Maharashtra Medical Council</span></li>
+                <li><b>Laparoscopy fellowship</b><span>Womens Hospital, Khar, with operative training at Pandit Hospital</span></li>
+                <li><b>Adv. Diploma, ART</b><span>University Hospital Schleswig-Holstein, Kiel, Germany</span></li>
+              </ul>
+              <div className="csum-foot">
+                <span className="n">11</span>
+                <div><b>documents on file</b><small>degrees, registrations, training and awards</small></div>
+              </div>
+            </aside>
+            <CertGallery items={CERTS} />
           </div>
         </div>
       </section>
@@ -130,7 +179,7 @@ export default function AboutPage() {
           <div className="g">
             <div className="card c1 sr"><div className="im"><img src="/images/mogs-2020-award.jpg" alt="Receiving the paper award at MOGS 2020" loading="lazy" decoding="async" /></div><div className="tx"><b>First prize, best paper in High Risk Obstetrics</b><small>48th Annual Conference, MOGS, February 2020</small></div></div>
             <div className="card c2 sr"><div className="im"><img src="/images/mogs-2020-presentation.jpg" alt="Presenting research at a conference" loading="lazy" decoding="async" /></div><div className="tx"><b>Published research, first author</b><small>Indian Journal of Obstetrics and Gynecology</small></div></div>
-            <div className="card c3 sr"><span className="big">4</span><div><b>Degrees and fellowships</b><small style={{ color: "rgba(255,255,255,.85)" }}>MBBS, DNB, FMAS and DRM, earned between 2017 and 2023.</small></div></div>
+            <div className="card c3 sr"><span className="big">4</span><div><b>Degrees and fellowships</b><small style={{ color: "rgba(255,255,255,.85)" }}>MBBS, DNB, laparoscopy fellowship and ART diploma, earned between 2017 and 2023.</small></div></div>
           </div>
         </div>
       </section>
@@ -152,10 +201,10 @@ export default function AboutPage() {
       <section className="sec online" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="box sr">
-            <a className="vid" href={site.socials.youtube} target="_blank" rel="noopener" aria-label="Watch Dr. Riddhi on YouTube">
+            <VideoFeature video={ABOUT_VIDEO} className="vid" label={`Play video: ${ABOUT_VIDEO.title}`}>
               <img src="/images/videos-wide.webp" alt="" loading="lazy" decoding="async" />
               <span className="pl"><Icon name="i-play" width={30} height={30} /></span>
-            </a>
+            </VideoFeature>
             <div className="tx">
               <span className="kick">Online</span>
               <h2 className="h2">The questions women feel <em>shy</em> to ask</h2>

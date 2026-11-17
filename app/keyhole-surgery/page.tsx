@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
-import { JsonLd, medicalWebPageLd, breadcrumbLd, faqPageLd } from "@/lib/schema";
+import { JsonLd, medicalWebPageLd, breadcrumbLd, faqPageLd, videoLd } from "@/lib/schema";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import KeyholeFx from "@/components/KeyholeFx";
+import VideoGallery from "@/components/VideoGallery";
 import { site } from "@/lib/site-config";
+import { videosFor } from "@/lib/videos";
 import { KEYHOLE_FAQS } from "@/lib/faqs";
 import "./keyhole.css";
 
@@ -25,6 +27,7 @@ export default function KeyholePage() {
           medicalWebPageLd({ path: "/keyhole-surgery/", title: "Keyhole surgery (laparoscopy and hysteroscopy) in Borivali | Dr. Riddhi D. Shah", description: "Laparoscopy and hysteroscopy by Dr. Riddhi D. Shah, fellowship-trained gynaecologist in Borivali West. How it works, what to expect and recovery." }),
           breadcrumbLd([{ label: "Home", path: "/" }, { label: "Keyhole surgery" }]),
           faqPageLd(KEYHOLE_FAQS),
+          ...videosFor("keyhole-surgery").map(videoLd),
         ]}
       />
 
@@ -53,7 +56,7 @@ export default function KeyholePage() {
               <div className="pts rv" style={d(6)}>
                 <div><b>5 to 10</b><small>mm, the usual size of each cut</small></div>
                 <div><b>0</b><small>cuts for hysteroscopy</small></div>
-                <div><b>FMAS</b><small>fellowship-trained</small></div>
+                <div><b>2021-22</b><small>laparoscopy fellowship, Khar</small></div>
               </div>
             </div>
             <div className="scopebox rv" style={d(3)} id="scope">
@@ -155,6 +158,15 @@ export default function KeyholePage() {
       </section>
 
       <section className="sec" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="shead">
+            <div><span className="kick">Watch</span><h2 className="h2">Before you <em>decide</em></h2></div>
+          </div>
+          <VideoGallery items={videosFor("keyhole-surgery")} layout="grid" />
+        </div>
+      </section>
+
+      <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap askg">
           <div className="askc sr">
             <span className="kick" style={{ color: "var(--blush)" }}>Before any operation</span>
@@ -182,7 +194,7 @@ export default function KeyholePage() {
             <div className="hosp">Surgery is done at empanelled hospitals in and around Borivali.</div>
             <div className="revbox" style={{ marginTop: 16 }}>
               <img src="/images/halo-portrait.webp" alt="" />
-              <div><b>Medically reviewed by Dr. Riddhi D. Shah</b>FMAS, fellowship-trained in laparoscopy and hysteroscopy · Last reviewed {site.reviewed}</div>
+              <div><b>Medically reviewed by Dr. Riddhi D. Shah</b>{site.qualifications}, MMC Reg. No. {site.registration}. Fellowship-trained in laparoscopy and hysteroscopy. Last reviewed {site.reviewed}</div>
             </div>
           </div>
         </div>

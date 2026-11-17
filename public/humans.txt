@@ -5,6 +5,6 @@ Contact: mglgc1111@gmail.com
 
 /* SITE */
 Standards: Next.js, TypeScript
-Content: Medically reviewed by Dr. Riddhi D. Shah, MBBS, DNB (OBGY), FMAS, DRM
+Content: Medically reviewed by Dr. Riddhi D. Shah, MBBS, DNB (OBGY), MMC Reg. No. 2017/04/0844
 Last reviewed: November 2026
 Machine-readable site info: /llms.txt and /llms-full.txt

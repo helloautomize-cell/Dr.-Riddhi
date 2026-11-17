@@ -3,8 +3,9 @@ import type { ReactNode } from "react";
 import Icon from "./Icon";
 import { BOOK_HREF } from "@/lib/nav";
 import { site } from "@/lib/site-config";
-import { JsonLd, medicalWebPageLd, breadcrumbLd, faqPageLd } from "@/lib/schema";
+import { JsonLd, medicalWebPageLd, breadcrumbLd, faqPageLd, videoLd } from "@/lib/schema";
 import type { FaqItem } from "@/lib/faqs";
+import type { SiteVideo } from "@/lib/videos";
 
 export interface StripItem {
   icon: string;
@@ -44,6 +45,7 @@ export default function TreatmentPage({
   path,
   meta,
   faqs,
+  videos,
 }: {
   groupLabel: string;
   name: string;
@@ -59,6 +61,8 @@ export default function TreatmentPage({
   path: string;
   meta: { title: string; description: string };
   faqs?: FaqItem[];
+  /** hosted videos embedded on this page; emitted as VideoObject JSON-LD */
+  videos?: SiteVideo[];
 }) {
   return (
     <>
@@ -71,6 +75,7 @@ export default function TreatmentPage({
             { label: name },
           ]),
           ...(faqs?.length ? [faqPageLd(faqs)] : []),
+          ...(videos ?? []).map(videoLd),
         ]}
       />
       <section className="sh">

@@ -61,15 +61,15 @@ export const site = {
 
   emergency: "Emergency? Call 108 or 112",
   footerFine:
-    "Information on this site is for education and does not replace a consultation. Some images are AI-assisted.",
+    "Information on this site is for education and does not replace a consultation.",
 
-  qualifications: "MBBS, DNB (OBGY), FMAS, DRM",
-  registration: null as string | null, // CONFIRM: MMC registration number
+  // FMAS stays off until the clinic confirms it; degrees below are certificate-verified.
+  qualifications: "MBBS, DNB (OBGY)",
+  registration: "2017/04/0844", // Maharashtra Medical Council
   languages: null as string[] | null, // CONFIRM: languages spoken
 } as const;
 
 export const TODO_CONFIRM = [
-  "MMC registration number",
   "WhatsApp number",
   "Landline still in use (022 4745 4296)?",
   "Languages spoken",

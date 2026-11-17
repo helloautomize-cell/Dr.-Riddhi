@@ -50,7 +50,7 @@ if (hits.length) {
 if (process.env.SITE_INDEXABLE === "0") {
   console.log("\n  FAIL — SITE_INDEXABLE=0 keeps the deploy dark (staging mode).");
   console.log("  Unset it or set it to 1 when the clinic has confirmed every");
-  console.log("  fact and approved all AI-assisted images in writing.\n");
+  console.log("  fact and approved the final site content in writing.\n");
   process.exit(1);
 }
 

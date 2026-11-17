@@ -50,6 +50,7 @@ export const LEGAL_PAGES: LegalPage[] = [
           </tbody>
         </table>
         <p style={{ marginTop: 16 }}>Please do not send detailed medical history through the website form. Medical records are created and kept at the clinic.</p>
+        <p>Appointment requests are sent by you through WhatsApp (operated by WhatsApp LLC, part of Meta) to the practice&apos;s WhatsApp number. The website itself does not store or email them.</p>
         <h2 id="p3">Why we use it</h2>
         <ul><li>To confirm, change or remind you about appointments.</li><li>To answer your questions.</li><li>To meet our legal duties as a medical practice.</li></ul>
         <h2 id="p4">Consent</h2>

@@ -38,10 +38,12 @@ export default function ContactPage() {
                 <span className="ln"><span style={{ "--d": 2 } as React.CSSProperties}><em>suits you</em></span></span>
               </h1>
               <p className="lead" style={{ fontSize: 16 }}>
-                Send this form and the clinic will call or WhatsApp you to confirm a time. Nothing is
-                booked until they confirm.
+                Fill this in and WhatsApp opens with your request written for you. Press Send there
+                and the clinic will confirm a time by WhatsApp or phone. Nothing is booked until
+                they confirm.
               </p>
               <form id="bf" noValidate>
+                <div className="errs full" id="errs" role="alert" tabIndex={-1} hidden></div>
                 <div className="fld"><label htmlFor="fn">Your name</label><input id="fn" name="name" autoComplete="name" required /></div>
                 <div className="fld"><label htmlFor="fp">Mobile number</label><input id="fp" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91" required /></div>
                 <div className="fld full">
@@ -70,12 +72,26 @@ export default function ContactPage() {
                   <label htmlFor="fm">Anything you want her to know <span style={{ fontWeight: 500, color: "var(--ink-2)" }}>(optional)</span></label>
                   <textarea id="fm" name="msg" placeholder="Please do not share detailed medical history here. You can tell her at the visit."></textarea>
                 </div>
-                <label className="consent full"><input type="checkbox" required /><span>I agree that the clinic may contact me on this number about my appointment, as described in the <Link href="/legal/privacy-policy/">privacy policy</Link>.</span></label>
+                <label className="consent full"><input id="fc" type="checkbox" required /><span>I agree that the clinic may contact me on this number about my appointment, as described in the <Link href="/legal/privacy-policy/">privacy policy</Link>.</span></label>
                 <div className="sendrow full">
-                  <button className="btn b-pink send" type="submit">Send booking request <span className="ar"><Icon name="i-arrow" className="fly" width={16} height={16} /></span></button>
-                  <small>Usually confirmed within working hours.</small>
+                  <button className="btn b-pink send" type="submit">Send on WhatsApp <span className="ar"><Icon name="i-wa" className="fly" width={16} height={16} /></span></button>
+                  <small>WhatsApp opens with your details written for you. Press Send in WhatsApp to finish.</small>
                 </div>
+                <noscript
+                  dangerouslySetInnerHTML={{
+                    __html: `<div class="sendrow full"><a class="btn b-pink send" href="https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(`Hello ${site.doctor}, I would like to request an appointment.`)}">Send on WhatsApp</a></div>`,
+                  }}
+                />
               </form>
+              <div className="sentp" role="status" aria-live="polite" hidden>
+                <h2 className="sentp-h" tabIndex={-1}>Your message is ready in WhatsApp</h2>
+                <p>Press Send in WhatsApp to request your appointment. {site.shortName}&apos;s team will confirm your time by WhatsApp or phone.</p>
+                <div className="sendrow">
+                  <a className="btn b-pink send" id="wa-again" href={`https://wa.me/${site.whatsappNumber}`} target="_blank" rel="noopener">Open WhatsApp again <span className="ar"><Icon name="i-wa" width={16} height={16} /></span></a>
+                  <button type="button" className="btn b-line" id="edit-details">Edit details</button>
+                </div>
+                <a className="sentp-call" href={`tel:+${site.whatsappNumber}`}>No WhatsApp? Call {site.phones[0].label}</a>
+              </div>
             </div>
             <div className="side2">
               <div className="sc2 rv" style={{ "--d": 3 } as React.CSSProperties}>

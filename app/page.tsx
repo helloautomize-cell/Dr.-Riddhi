@@ -315,8 +315,8 @@ export default function HomePage() {
               <Link className="btn b-cream" href="/learn/">See all videos <span className="ar"><Icon name="i-arrow" width={16} height={16} /></span></Link>
             </div>
             <div className="vsoc">
-              <a href={site.socials.youtube} target="_blank" rel="noopener"><Icon name="i-yt" />YouTube</a>
-              <a href={site.socials.instagram} target="_blank" rel="noopener"><Icon name="i-ig" />Instagram</a>
+              <a href={site.socials.youtube} target="_blank" rel="noopener"><Icon name="i-yt" />Know more on YouTube</a>
+              <a href={site.socials.instagram} target="_blank" rel="noopener"><Icon name="i-ig" />Connect with us on Instagram</a>
             </div>
           </div>
           <div className="sr"><VideoGallery items={HOME_VIDEOS} layout="rail" /></div>

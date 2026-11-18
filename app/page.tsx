@@ -95,7 +95,7 @@ export default function HomePage() {
           <div className="st-side"><span className="kick">A note from the doctor</span><div className="chips"><span>Periods</span><span>PCOS</span><span>Cysts</span><span>Pap smear</span><span>Menopause</span></div></div>
           <div>
             <p className="st-text" id="stText">{"Heavy periods, PCOS, a cyst on a scan, a missed cycle. Most gynae problems are".split(" ").map((w, i) => <span className="w" key={i}>{w} </span>)}<span className="w"><em>common</em>, </span>{"treatable and nothing to feel shy about. You deserve a doctor who listens first, explains everything clearly and never rushes you.".split(" ").map((w, i) => <span className="w" key={i}>{w} </span>)}</p>
-            <div className="sig"><img src="/images/halo-portrait.webp" alt="" /><span><b>Dr. Riddhi D. Shah</b><small>Gynaecologist and laparoscopic surgeon</small></span></div>
+            <div className="sig"><img src="/images/doctor-avatar.webp" alt="" /><span><b>Dr. Riddhi D. Shah</b><small>Gynaecologist and laparoscopic surgeon</small></span></div>
           </div>
         </div>
       </section>
@@ -329,7 +329,7 @@ export default function HomePage() {
             <span className="kick">Common questions</span>
             <h2 className="h2">Ask <em>anything</em></h2>
             <p className="sub">General answers to help you prepare. For advice about you, book a visit.</p>
-            <div className="reviewed"><img src="/images/halo-portrait.webp" alt="" /><span>Medically reviewed by <b style={{ color: "var(--brown)" }}>Dr. Riddhi D. Shah</b><br />Last reviewed {site.reviewed}</span></div>
+            <div className="reviewed"><img src="/images/doctor-avatar.webp" alt="" /><span>Medically reviewed by <b style={{ color: "var(--brown)" }}>Dr. Riddhi D. Shah</b><br />Last reviewed {site.reviewed}</span></div>
           </div>
           <div className="qa">
             {HOME_FAQS.map((f, i) => (

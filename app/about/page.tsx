@@ -104,7 +104,7 @@ export default function AboutPage() {
         <div className="wrap g">
           <div className="media">
             <div className="fr" id="pfr">
-              <img src="/images/about-walk.webp" alt="Dr. Riddhi walking through the clinic corridor" loading="lazy" decoding="async" />
+              <img src="/images/about-walk.webp" alt="Dr. Riddhi D. Shah in a white coat at her clinic" loading="lazy" decoding="async" />
               <img className="alt" src="/images/mogs-2020-award.jpg" alt="" loading="lazy" decoding="async" />
               <span className="yr" id="pyr">2017</span>
             </div>

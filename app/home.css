@@ -234,7 +234,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
 @keyframes bub{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
 /* t6 image */
 .t6 .ph6{width:52%;flex:none;position:relative;overflow:hidden}
-.t6 .ph6 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;transition:transform 1.2s var(--ease)}
+.t6 .ph6 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:15% 30%;transition:transform 1.2s var(--ease)}
 .t6:hover .ph6 img{transform:scale(1.05)}
 .t6 .tx6{padding:30px;display:flex;flex-direction:column;flex:1}
 .t6 .tx6 .k{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--blush)}
@@ -266,7 +266,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
 .pr .n{font:400 44px/1 var(--serif);color:var(--pink)}
 .pr b{display:block;font-size:19px;color:var(--brown)}
 .pr p{font-size:15px;color:var(--ink-2);margin-top:4px}
-@media(max-width:1000px){.explain .wrap{grid-template-columns:minmax(0,1fr)}.ex-chip{left:12px}.ex-stamp{right:8px;width:96px;height:96px}}
+@media(max-width:1000px){.explain .wrap{grid-template-columns:minmax(0,1fr)}.ex-frame{clip-path:inset(6% 6% 6% 6% round 32px)}.ex-frame img{transform:scale(1.12)}.ex-chip{position:relative;left:auto;bottom:auto;margin:-52px 14px 0;padding:14px 18px;max-width:340px}.ex-chip b{font-size:22px}.ex-chip span{font-size:12.5px}.ex-stamp{right:8px;top:-20px;width:88px;height:88px}}
 
 
 /* ===== SURGERY · redesign ===== */
@@ -277,7 +277,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
 .sx-head .cta{margin-top:24px}
 .sx-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .sx-photo{position:relative;border-radius:30px;overflow:hidden;min-height:560px}
-.sx-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 25%}
+.sx-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:15% 25%}
 .sx-photo .chip{position:absolute;left:18px;bottom:18px;right:18px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--cream);color:var(--brown);border-radius:20px;padding:16px 18px}
 .sx-photo .chip b{display:block;font:400 24px/1.1 var(--serif)}
 .sx-photo .chip small{font-size:12.5px;color:var(--ink-2)}
@@ -328,7 +328,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
 .about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,90px);align-items:start}
 .ab-media{position:sticky;top:100px}
 .ab-frame{border-radius:32px;overflow:hidden;aspect-ratio:4/5}
-.ab-frame img{width:100%;height:100%;object-fit:cover;object-position:35% 30%}
+.ab-frame img{width:100%;height:100%;object-fit:cover;object-position:30% 30%}
 .ab-name{position:absolute;right:-18px;bottom:30px;background:var(--cream);border-radius:20px;padding:16px 20px;box-shadow:0 20px 40px -24px rgba(59,27,29,.4)}
 .ab-name b{display:block;font:400 26px/1.1 var(--serif);color:var(--brown)}
 .ab-name small{font-size:13px;color:var(--ink-2)}

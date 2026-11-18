@@ -116,7 +116,7 @@ export default function TreatmentPage({
                 </a>
               </div>
               <div className="byline rv" style={{ "--d": 6 } as React.CSSProperties}>
-                <img src="/images/halo-portrait.webp" alt="" />
+                <img src="/images/doctor-avatar.webp" alt="" />
                 <span>{byline}</span>
               </div>
             </div>

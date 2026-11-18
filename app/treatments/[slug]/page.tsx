@@ -129,7 +129,7 @@ function PcosBody() {
       </div>
 
       <div className="revbox">
-        <img src="/images/halo-portrait.webp" alt="" />
+        <img src="/images/doctor-avatar.webp" alt="" />
         <div>
           <b>Medically reviewed by Dr. Riddhi D. Shah</b>
           {site.qualifications}, MMC Reg. No. {site.registration}. Last reviewed {site.reviewed}.

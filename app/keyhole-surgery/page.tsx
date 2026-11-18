@@ -193,7 +193,7 @@ export default function KeyholePage() {
             </div>
             <div className="hosp">Surgery is done at empanelled hospitals in and around Borivali.</div>
             <div className="revbox" style={{ marginTop: 16 }}>
-              <img src="/images/halo-portrait.webp" alt="" />
+              <img src="/images/doctor-avatar.webp" alt="" />
               <div><b>Medically reviewed by Dr. Riddhi D. Shah</b>{site.qualifications}, MMC Reg. No. {site.registration}. Fellowship-trained in laparoscopy and hysteroscopy. Last reviewed {site.reviewed}</div>
             </div>
           </div>

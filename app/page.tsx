@@ -70,10 +70,10 @@ export default function HomePage() {
               <div className="rcol" id="rcol">
                 <span className="kick rv" style={d(2)}>Your doctor</span>
                 <p className="docname rv" style={d(3)}>Dr. Riddhi <em>D. Shah</em></p>
-                <p className="docrole rv" style={d(3)}>MBBS · DNB (OBGY) · Adv. Diploma, Kiel</p>
+                <p className="docrole rv" style={d(3)}>MBBS · DNB (OBGY) · FMAS · Adv. Diploma, Kiel</p>
                 <div className="notes">
                   <div className="note rv" style={d(4)}><i className="leader" style={{ "--w": "90px", "--dl": "1.5s" } as React.CSSProperties}></i><span className="yr">DNB · 2020</span><b>Obstetrics &amp; gynaecology</b><span>National Board, New Delhi</span></div>
-                  <div className="note rv" style={d(5)}><i className="leader" style={{ "--w": "60px", "--dl": "1.7s" } as React.CSSProperties}></i><span className="yr">2021-22 · Fellowship</span><b>Keyhole surgery</b><span>Womens Hospital, Khar</span></div>
+                  <div className="note rv" style={d(5)}><i className="leader" style={{ "--w": "60px", "--dl": "1.7s" } as React.CSSProperties}></i><span className="yr">2021-22 · Fellowship</span><b>FMAS, keyhole surgery</b><span>Womens Hospital, Khar</span></div>
                   <div className="note rv" style={d(6)}><i className="leader" style={{ "--w": "90px", "--dl": "1.9s" } as React.CSSProperties}></i><span className="yr">2023 · Kiel, Germany</span><b>Reproductive medicine</b><span>Advanced Diploma, ART</span></div>
                 </div>
                 <span className="live rv" style={d(7)}><i className="dot js-dot"></i><span className="js-live">OPD status</span></span>
@@ -294,7 +294,7 @@ export default function HomePage() {
             <ul className="tl">
               <li className="sr"><span className="y">2017</span><div><b>MBBS</b><span>Pravara Institute of Medical Sciences, Loni</span></div></li>
               <li className="sr"><span className="y">2020</span><div><b>DNB, Obstetrics and Gynaecology</b><span>National Board of Examinations, New Delhi</span></div></li>
-              <li className="sr"><span className="y">2022</span><div><b>Laparoscopic surgery fellowship</b><span>Womens Hospital, Khar, and Pandit Hospital</span></div></li>
+              <li className="sr"><span className="y">2022</span><div><b>FMAS · laparoscopic surgery fellowship</b><span>Womens Hospital, Khar, and Pandit Hospital</span></div></li>
               <li className="sr"><span className="y">2023</span><div><b>Adv. Diploma, ART and Reproductive Medicine</b><span>University Hospital Schleswig-Holstein, Kiel, Germany</span></div></li>
             </ul>
             <div className="awards">

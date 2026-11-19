@@ -66,8 +66,10 @@ export const site = {
   footerFine:
     "Information on this site is for education and does not replace a consultation.",
 
-  // FMAS stays off until the clinic confirms it; degrees below are certificate-verified.
-  qualifications: "MBBS, DNB (OBGY)",
+  // Doctor-confirmed qualification set; full version used on the About card.
+  qualifications: "MBBS, DNB (OBGY), FMAS",
+  qualificationsFull:
+    "MBBS, DNB (OBGY), FMAS, Adv. Diploma in ART and Reproductive Medicine (Kiel, Germany)",
   registration: "2017/04/0844", // Maharashtra Medical Council
   languages: null as string[] | null, // CONFIRM: languages spoken
 } as const;

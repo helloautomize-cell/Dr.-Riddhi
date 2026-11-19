@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMeta({
   path: "/about/",
   title: "About Dr. Riddhi D. Shah | Gynaecologist in Borivali West",
   description:
-    "Dr. Riddhi D. Shah, MBBS, DNB (OBGY), gynaecologist and laparoscopic surgeon at Mumbai Gastro-Liver and Gynaec Centre, Borivali West.",
+    "Dr. Riddhi D. Shah, MBBS, DNB (OBGY), FMAS, gynaecologist and laparoscopic surgeon at Mumbai Gastro-Liver and Gynaec Centre, Borivali West.",
 });
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
@@ -30,7 +30,7 @@ const CERTS: CertItem[] = [
   { file: "01-nbems-dnb-obgy", caption: "DNB (OBGY), National Board of Examinations", alt: "DNB Obstetrics and Gynaecology certificate, National Board of Examinations", kind: "Degree" },
   { file: "08-mmc-additional-qualification", caption: "MMC additional qualification", alt: "MMC additional qualification registration certificate", kind: "Registration" },
   { file: "10-mogs-2020-paper", caption: "Paper presented, 48th MOGS conference, 2020", alt: "Certificate for paper presented at the 48th MOGS Annual Conference, 2020", kind: "Award" },
-  { file: "07-fellowship-womens-hospital", caption: "Laparoscopy fellowship, Womens Hospital, Khar", alt: "Clinical fellowship certificate in gynaecological laparoscopic surgery, Womens Hospital, Khar", kind: "Fellowship" },
+  { file: "07-fellowship-womens-hospital", caption: "FMAS, laparoscopy fellowship, Womens Hospital, Khar", alt: "Clinical fellowship certificate in gynaecological laparoscopic surgery, Womens Hospital, Khar", kind: "Fellowship" },
   { file: "04-registrar-bmc-kandivali", caption: "Registrar, OBGY, BMC hospital, Kandivali", alt: "Registrar certificate, Dr Babasaheb Ambedkar Municipal General Hospital, Kandivali", kind: "Experience" },
   { file: "06-laparoscopy-training-pandit", caption: "Operative laparoscopy training, Pandit Hospital", alt: "Training certificate in operative laparoscopy, hysteroscopy and vaginal surgery, Pandit Hospital", kind: "Training" },
   { file: "09-uksh-kiel-art-diploma", caption: "Adv. Diploma, ART and Reproductive Medicine, Kiel", alt: "Advanced Diploma in ART and Reproductive Medicine, University Hospital Schleswig-Holstein, Kiel", kind: "Diploma" },
@@ -42,7 +42,7 @@ export default function AboutPage() {
     <>
       <JsonLd
         data={[
-          medicalWebPageLd({ path: "/about/", title: "About Dr. Riddhi D. Shah | Gynaecologist in Borivali West", description: "Dr. Riddhi D. Shah, MBBS, DNB (OBGY), gynaecologist and laparoscopic surgeon at Mumbai Gastro-Liver and Gynaec Centre, Borivali West." }),
+          medicalWebPageLd({ path: "/about/", title: "About Dr. Riddhi D. Shah | Gynaecologist in Borivali West", description: "Dr. Riddhi D. Shah, MBBS, DNB (OBGY), FMAS, gynaecologist and laparoscopic surgeon at Mumbai Gastro-Liver and Gynaec Centre, Borivali West." }),
           breadcrumbLd([{ label: "Home", path: "/" }, { label: "About Dr. Riddhi" }]),
         ]}
       />
@@ -66,7 +66,7 @@ export default function AboutPage() {
                 West, and is known online for explaining women&apos;s health in plain words.
               </p>
               <div className="facts rv" style={d(6)}>
-                <div><span className="fi"><Icon name="i-cap" /></span><div><small>Qualifications</small><b>{site.qualifications}, Adv. Diploma (Kiel)</b></div></div>
+                <div><span className="fi"><Icon name="i-cap" /></span><div><small>Qualifications</small><b>{site.qualificationsFull}</b></div></div>
                 <div><span className="fi"><Icon name="i-id" /></span><div><small>Registration</small><b>MMC Reg. No. {site.registration}</b></div></div>
                 <div><span className="fi"><Icon name="i-lang" /></span><div><small>Languages</small><b>{site.languages?.join(", ") ?? "English, Hindi, Gujarati, Marathi"}</b></div></div>
                 <div><span className="fi"><Icon name="i-pin" /></span><div><small>Clinic</small><b>MGLGC, Borivali West</b></div></div>
@@ -84,7 +84,7 @@ export default function AboutPage() {
                 <svg className="t" viewBox="0 0 200 200">
                   <defs><path id="sp" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" /></defs>
                   <text fontFamily="Figtree" fontSize="15" fontWeight="600" letterSpacing="5.2" fill="currentColor">
-                    <textPath href="#sp">MBBS · DNB · ADV DIPLOMA · KIEL · </textPath>
+                    <textPath href="#sp">MBBS · DNB · FMAS · ADV DIPLOMA · KIEL · </textPath>
                   </text>
                 </svg>
                 <span className="c"><Icon name="i-heart" /></span>
@@ -119,7 +119,7 @@ export default function AboutPage() {
               <li data-y="2018-21"><span className="y">2018-21</span><h3>DNB residency</h3><p>Obstetrics and Gynaecology, Dr Babasaheb Ambedkar Memorial Hospital (Central Railway), Byculla, Mumbai. Included Covid ICU and ward duty.</p></li>
               <li data-y="2020" data-alt="1"><span className="y">2020</span><h3>Paper at the 48th MOGS</h3><p>&ldquo;A rare case of vaginal delivery in a deep comatose state&rdquo;, Annual Conference, Mumbai.</p></li>
               <li data-y="2020"><span className="y">2020</span><h3>DNB (OBGY)</h3><p>National Board of Examinations, New Delhi.</p></li>
-              <li data-y="2021-22"><span className="y">2021-22</span><h3>Laparoscopy fellowship</h3><p>Gynaecological laparoscopic surgery, Womens Hospital, Khar, Mumbai. Laparoscopic hysterectomy, myomectomy and hysteroscopy.</p></li>
+              <li data-y="2021-22"><span className="y">2021-22</span><h3>FMAS, laparoscopy fellowship</h3><p>Fellowship in Minimal Access Surgery — gynaecological laparoscopic surgery, Womens Hospital, Khar, Mumbai. Laparoscopic hysterectomy, myomectomy and hysteroscopy.</p></li>
               <li data-y="2022"><span className="y">2022</span><h3>Registrar, OBGY</h3><p>Bharatratna Dr Babasaheb Ambedkar Municipal General Hospital, Kandivali.</p></li>
               <li data-y="2022"><span className="y">2022</span><h3>Operative laparoscopy training</h3><p>Hysteroscopy and vaginal surgery, Pandit Hospital / Centre for Advanced Gynaecological Endoscopy.</p></li>
               <li data-y="2023"><span className="y">2023</span><h3>Adv. Diploma, ART</h3><p>ART and Reproductive Medicine, University Hospital Schleswig-Holstein, Kiel, Germany.</p></li>
@@ -143,7 +143,7 @@ export default function AboutPage() {
               <ul className="csum-list">
                 <li><b>MBBS · DNB (OBGY)</b><span>Pravara Institute of Medical Sciences and the National Board of Examinations</span></li>
                 <li><b>MMC Reg. No. {site.registration}</b><span>Registered medical practitioner, Maharashtra Medical Council</span></li>
-                <li><b>Laparoscopy fellowship</b><span>Womens Hospital, Khar, with operative training at Pandit Hospital</span></li>
+                <li><b>FMAS, laparoscopy fellowship</b><span>Womens Hospital, Khar, with operative training at Pandit Hospital</span></li>
                 <li><b>Adv. Diploma, ART</b><span>University Hospital Schleswig-Holstein, Kiel, Germany</span></li>
               </ul>
               <div className="csum-foot">
@@ -179,7 +179,7 @@ export default function AboutPage() {
           <div className="g">
             <div className="card c1 sr"><div className="im"><img src="/images/mogs-2020-award.jpg" alt="Receiving the paper award at MOGS 2020" loading="lazy" decoding="async" /></div><div className="tx"><b>First prize, best paper in High Risk Obstetrics</b><small>48th Annual Conference, MOGS, February 2020</small></div></div>
             <div className="card c2 sr"><div className="im"><img src="/images/mogs-2020-presentation.jpg" alt="Presenting research at a conference" loading="lazy" decoding="async" /></div><div className="tx"><b>Published research, first author</b><small>Indian Journal of Obstetrics and Gynecology</small></div></div>
-            <div className="card c3 sr"><span className="big">4</span><div><b>Degrees and fellowships</b><small style={{ color: "rgba(255,255,255,.85)" }}>MBBS, DNB, laparoscopy fellowship and ART diploma, earned between 2017 and 2023.</small></div></div>
+            <div className="card c3 sr"><span className="big">4</span><div><b>Degrees and fellowships</b><small style={{ color: "rgba(255,255,255,.85)" }}>MBBS, DNB, FMAS and the ART diploma, earned between 2017 and 2023.</small></div></div>
           </div>
         </div>
       </section>

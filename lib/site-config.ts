@@ -34,13 +34,14 @@ export const site = {
   city: "Mumbai",
   pincode: "400092",
   geo: { lat: 19.21765, lng: 72.85177 },
-  mapsUrl: "https://maps.google.com/?q=19.21765,72.85177",
+  mapsUrl: "https://maps.app.goo.gl/xi31GTXiCpaQ9U7p7",
 
   phones: [
     { label: "+91 91521 26119", href: "tel:+919152126119" },
     { label: "+91 98339 93119", href: "tel:+919833993119" },
   ],
-  whatsappNumber: "919152126119", // CONFIRM: which number is on WhatsApp
+  whatsappNumber: "918369491369",
+  whatsappLabel: "+91 83694 91369",
   email: "mglgc1111@gmail.com",
 
   // OPD hours used by the live open/closed pill (IST, minutes from midnight)
@@ -70,7 +71,6 @@ export const site = {
 } as const;
 
 export const TODO_CONFIRM = [
-  "WhatsApp number",
   "Landline still in use (022 4745 4296)?",
   "Languages spoken",
   "Fees and payment methods",

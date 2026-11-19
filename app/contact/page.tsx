@@ -90,7 +90,7 @@ export default function ContactPage() {
                   <a className="btn b-pink send" id="wa-again" href={`https://wa.me/${site.whatsappNumber}`} target="_blank" rel="noopener">Open WhatsApp again <span className="ar"><Icon name="i-wa" width={16} height={16} /></span></a>
                   <button type="button" className="btn b-line" id="edit-details">Edit details</button>
                 </div>
-                <a className="sentp-call" href={`tel:+${site.whatsappNumber}`}>No WhatsApp? Call {site.phones[0].label}</a>
+                <a className="sentp-call" href={`tel:+${site.whatsappNumber}`}>No WhatsApp? Call {site.whatsappLabel}</a>
               </div>
             </div>
             <div className="side2">

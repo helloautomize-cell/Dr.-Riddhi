@@ -365,7 +365,7 @@ export default function HomePage() {
               <a href={`mailto:${site.email}`}><span className="ci"><Icon name="i-mail" /></span><span>{site.email}<small>Appointments and reports</small></span></a>
             </div>
             <div className="emerg"><Icon name="i-alert" />Medical emergency? Call 108 or 112.</div>
-            <div className="vbtn"><a className="btn b-pink" href={site.mapsUrl} target="_blank" rel="noopener">Get directions <span className="ar"><Icon name="i-arrow" width={16} height={16} /></span></a><a className="btn b-line" href={site.mapsUrl} target="_blank" rel="noopener"><Icon name="i-star" />Reviews on Google</a></div>
+            <div className="vbtn"><a className="btn b-pink" href={site.mapsUrl} target="_blank" rel="noopener">Get directions <span className="ar"><Icon name="i-arrow" width={16} height={16} /></span></a><a className="btn b-line" href={site.reviewsUrl} target="_blank" rel="noopener"><span className="stars" aria-hidden="true">★★★★★</span>Reviews on Google</a></div>
           </div>
         </div>
       </section>

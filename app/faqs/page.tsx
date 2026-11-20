@@ -84,7 +84,7 @@ export default function FaqsPage() {
           </div>
           <div className="revbox" style={{ marginTop: 14 }}>
             <img src="/images/doctor-avatar.webp" alt="" />
-            <div><b>Medically reviewed by Dr. Riddhi D. Shah</b>Last reviewed {site.reviewed}</div>
+            <div><b>Written and medically reviewed by Dr. Riddhi D. Shah</b>Last reviewed {site.reviewed}</div>
           </div>
         </div>
       </div>

@@ -3,7 +3,6 @@ import { pageMeta } from "@/lib/meta";
 import { JsonLd, medicalWebPageLd, breadcrumbLd } from "@/lib/schema";
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import { DevOnly } from "@/components/Confirm";
 import AboutFx from "@/components/AboutFx";
 import CertGallery, { type CertItem } from "@/components/CertGallery";
 import { VideoFeature } from "@/components/VideoGallery";
@@ -61,9 +60,9 @@ export default function AboutPage() {
                 <span className="ln"><span style={d(3)}><em>Shah</em></span></span>
               </h1>
               <p className="lead rv" style={d(5)}>
-                She looks after women at every stage, from a first period problem to planning a
-                pregnancy, menopause and keyhole surgery. She practises at {site.clinic} in Borivali
-                West, and is known online for explaining women&apos;s health in plain words.
+                I look after women at every stage, from a first period problem to planning a
+                pregnancy, menopause and keyhole surgery. I practise at {site.clinic} in Borivali
+                West, and online I explain women&apos;s health in plain words.
               </p>
               <div className="facts rv" style={d(6)}>
                 <div><span className="fi"><Icon name="i-cap" /></span><div><small>Qualifications</small><b>{site.qualifications}</b></div></div>
@@ -137,7 +136,7 @@ export default function AboutPage() {
               <span className="kick">Credentials</span>
               <h2 className="h2">Certificates and <em>registrations</em></h2>
               <p>
-                The full paper trail behind her practice, from the first degree to specialist
+                The full paper trail behind my practice, from the first degree to specialist
                 training. Tap any certificate to view it full size.
               </p>
               <ul className="csum-list">
@@ -158,13 +157,13 @@ export default function AboutPage() {
 
       <section className="sec how">
         <div className="wrap">
-          <span className="kick" style={{ color: "var(--blush)" }}>How she works</span>
+          <span className="kick" style={{ color: "var(--blush)" }}>How I work</span>
           <h2 className="h2">Four things you can <em>expect</em></h2>
           <p className="sub">These are the habits patients notice first. They hold for a routine check-up and for surgery alike.</p>
           <div className="pr" data-stagger>
-            <div className="c sr"><span className="n">01</span><h3>She hears it all</h3><p>Your whole story first, without rushing to a prescription.</p><svg className="il" viewBox="0 0 64 64"><path d="M14 14h36v24H28l-10 9v-9h-4z" /><path d="M22 24h20M22 30h12" /></svg></div>
-            <div className="c sr"><span className="n">02</span><h3>She shows, not just tells</h3><p>Models and simple drawings, so the plan makes sense to you.</p><svg className="il" viewBox="0 0 64 64"><path d="M14 18c5 0 8 2.5 9 7.5 1.4 5.4 1.2 11.6 4.4 16v10h9.2v-10c3.2-4.4 3-10.6 4.4-16 1-5 4-7.5 9-7.5" /><circle cx="12" cy="20" r="3" /><circle cx="52" cy="20" r="3" /></svg></div>
-            <div className="c sr"><span className="n">03</span><h3>Tests only when needed</h3><p>Every test is chosen after she examines you, so nothing is repeated or wasted.</p><svg className="il" viewBox="0 0 64 64"><rect x="16" y="10" width="32" height="44" rx="6" /><path d="M24 22h16M24 30h16M24 38h9" /><path d="m36 42 4 4 8-9" /></svg></div>
+            <div className="c sr"><span className="n">01</span><h3>I hear it all</h3><p>Your whole story first, without rushing to a prescription.</p><svg className="il" viewBox="0 0 64 64"><path d="M14 14h36v24H28l-10 9v-9h-4z" /><path d="M22 24h20M22 30h12" /></svg></div>
+            <div className="c sr"><span className="n">02</span><h3>I show, not just tell</h3><p>Models and simple drawings, so the plan makes sense to you.</p><svg className="il" viewBox="0 0 64 64"><path d="M14 18c5 0 8 2.5 9 7.5 1.4 5.4 1.2 11.6 4.4 16v10h9.2v-10c3.2-4.4 3-10.6 4.4-16 1-5 4-7.5 9-7.5" /><circle cx="12" cy="20" r="3" /><circle cx="52" cy="20" r="3" /></svg></div>
+            <div className="c sr"><span className="n">03</span><h3>Tests only when needed</h3><p>Every test is chosen after I examine you, so nothing is repeated or wasted.</p><svg className="il" viewBox="0 0 64 64"><rect x="16" y="10" width="32" height="44" rx="6" /><path d="M24 22h16M24 30h16M24 38h9" /><path d="m36 42 4 4 8-9" /></svg></div>
             <div className="c sr"><span className="n">04</span><h3>The smallest cut that works</h3><p>When surgery is needed, keyhole options are discussed first.</p><svg className="il" viewBox="0 0 64 64"><circle cx="32" cy="34" r="20" /><circle cx="32" cy="31" r="2.6" /><circle cx="23" cy="42" r="2" /><circle cx="41" cy="42" r="2" /><path d="M32 28V6" /></svg></div>
           </div>
         </div>
@@ -187,7 +186,7 @@ export default function AboutPage() {
       <section className="sec tr2" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="shead">
-            <div><span className="kick">What she treats</span><h2 className="h2">Areas of <em>care</em></h2></div>
+            <div><span className="kick">What I treat</span><h2 className="h2">Areas of <em>care</em></h2></div>
             <Link className="btn b-line" href="/treatments/">All treatments <span className="ar" style={{ background: "var(--pink-100)" }}><Icon name="i-arrow" width={16} height={16} /></span></Link>
           </div>
           <div className="grp sr"><h3><small>Periods and hormones</small>Cycle care</h3><div className="chips" data-stagger><span className="chip-s">Heavy periods</span><span className="chip-s">Irregular periods</span><span className="chip-s">Painful periods</span><span className="chip-s">PCOS</span><span className="chip-s">Endometriosis</span><span className="chip-s">Hormone problems</span></div></div>
@@ -208,10 +207,7 @@ export default function AboutPage() {
             <div className="tx">
               <span className="kick">Online</span>
               <h2 className="h2">The questions women feel <em>shy</em> to ask</h2>
-              <p className="sub">On YouTube and Instagram she answers one question at a time, in plain words.</p>
-              <DevOnly>
-                <div className="stats" />
-              </DevOnly>
+              <p className="sub">On YouTube and Instagram I answer one question at a time, in plain words.</p>
               <div className="cta">
                 <Link className="btn b-brown" href="/learn/">Videos and articles</Link>
                 <a className="btn b-line" href={site.socials.instagram} target="_blank" rel="noopener"><Icon name="i-ig" />Instagram</a>

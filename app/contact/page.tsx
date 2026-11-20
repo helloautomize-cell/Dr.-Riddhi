@@ -3,7 +3,6 @@ import { pageMeta } from "@/lib/meta";
 import { JsonLd, medicalWebPageLd, breadcrumbLd } from "@/lib/schema";
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import { DevOnly } from "@/components/Confirm";
 import ContactFx from "@/components/ContactFx";
 import { site } from "@/lib/site-config";
 import "./contact.css";
@@ -69,8 +68,8 @@ export default function ContactPage() {
                   </div>
                 </div>
                 <div className="fld full">
-                  <label htmlFor="fm">Anything you want her to know <span style={{ fontWeight: 500, color: "var(--ink-2)" }}>(optional)</span></label>
-                  <textarea id="fm" name="msg" placeholder="Please do not share detailed medical history here. You can tell her at the visit."></textarea>
+                  <label htmlFor="fm">Anything you want me to know <span style={{ fontWeight: 500, color: "var(--ink-2)" }}>(optional)</span></label>
+                  <textarea id="fm" name="msg" placeholder="Please do not share detailed medical history here. You can tell me at the visit."></textarea>
                 </div>
                 <label className="consent full"><input id="fc" type="checkbox" required /><span>I agree that the clinic may contact me on this number about my appointment, as described in the <Link href="/legal/privacy-policy/">privacy policy</Link>.</span></label>
                 <div className="sendrow full">
@@ -104,12 +103,6 @@ export default function ContactPage() {
                       <span>{p.label}<small>Mobile</small></span>
                     </a>
                   ))}
-                  <DevOnly>
-                    <a href="tel:+912247454296">
-                      <span className="ci"><Icon name="i-phone" /></span>
-                      <span>022 4745 4296<small>Landline</small></span>
-                    </a>
-                  </DevOnly>
                   <a href={`mailto:${site.email}`}>
                     <span className="ci"><Icon name="i-mail" /></span>
                     <span>{site.email}<small>Reports and general questions</small></span>
@@ -137,17 +130,15 @@ export default function ContactPage() {
       <section className="sec visit" id="visit">
         <div className="wrap">
           <div className="mapc sr">
-            <svg className="map" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="600" height="520" fill="#FBF7F3" />
-              <g fill="#F1E7DF"><rect x="30" y="40" width="160" height="120" rx="18" /><rect x="220" y="40" width="130" height="120" rx="18" /><rect x="390" y="30" width="190" height="140" rx="18" /><rect x="30" y="300" width="150" height="190" rx="18" /><rect x="400" y="300" width="180" height="190" rx="18" /></g>
-              <rect x="0" y="200" width="600" height="56" fill="#fff" /><rect x="300" y="0" width="50" height="520" fill="#fff" />
-              <path d="M0 228H600" stroke="#E6D8CF" strokeWidth="2" strokeDasharray="10 10" />
-              <path d="M40 330C120 300 200 260 300 245" stroke="#B93A69" strokeWidth="4" fill="none" strokeDasharray="2 12" strokeLinecap="round" />
-              <text x="60" y="110" fontFamily="Figtree" fontWeight="600" fontSize="14" fill="#6B5A62">Vijay Sales</text>
-              <text x="16" y="222" fontFamily="Figtree" fontWeight="700" fontSize="12" letterSpacing="3" fill="#5E2A2C">S.V. ROAD</text>
-              <text x="332" y="470" fontFamily="Figtree" fontWeight="700" fontSize="12" letterSpacing="3" fill="#5E2A2C" transform="rotate(-90 332 470)">DATTANI NAGAR</text>
-            </svg>
-            <div className="pin"><div className="p"><span></span></div><div className="lbl">Swastik Building<small>A-wing, 3rd floor</small></div></div>
+            <iframe
+              className="map"
+              title="Map: Mumbai Gastro-Liver and Gynaec Centre, Borivali West"
+              src={`https://maps.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=17&hl=en&output=embed`}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
+            />
             <div className="entr"><img src="/images/clinic-entrance.jpg" alt="Clinic entrance" loading="lazy" decoding="async" /><small>Look for this entrance</small></div>
           </div>
           <div className="vcard sr">

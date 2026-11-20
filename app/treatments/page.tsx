@@ -9,7 +9,7 @@ import "./treatments.css";
 
 export const metadata: Metadata = pageMeta({
   path: "/treatments/",
-  title: "What she treats | Dr. Riddhi D. Shah, Borivali West",
+  title: "Conditions treated | Dr. Riddhi D. Shah, Borivali West",
   description:
     "The 13 areas of women's health Dr. Riddhi D. Shah treats in Borivali West: periods, PCOS, fibroids, pregnancy plans, screening, menopause and keyhole surgery.",
 });
@@ -20,7 +20,7 @@ export default function TreatmentsHub() {
     <>
       <JsonLd
         data={[
-          medicalWebPageLd({ path: "/treatments/", title: "What she treats | Dr. Riddhi D. Shah, Borivali West", description: "The 13 areas of women's health Dr. Riddhi D. Shah treats in Borivali West: periods, PCOS, fibroids, pregnancy plans, screening, menopause and keyhole surgery." }),
+          medicalWebPageLd({ path: "/treatments/", title: "Conditions treated | Dr. Riddhi D. Shah, Borivali West", description: "The 13 areas of women's health Dr. Riddhi D. Shah treats in Borivali West: periods, PCOS, fibroids, pregnancy plans, screening, menopause and keyhole surgery." }),
           breadcrumbLd([{ label: "Home", path: "/" }, { label: "Treatments" }]),
         ]}
       />
@@ -34,13 +34,13 @@ export default function TreatmentsHub() {
           </nav>
           <div className="g">
             <div>
-              <span className="kick rv" style={{ "--d": 1 } as React.CSSProperties}>What she treats</span>
+              <span className="kick rv" style={{ "--d": 1 } as React.CSSProperties}>What I treat</span>
               <h1 className="h1i" style={{ marginTop: 20 }}>
                 <span className="ln"><span style={{ "--d": 1 } as React.CSSProperties}>Care for every</span></span>
                 <span className="ln"><span style={{ "--d": 2 } as React.CSSProperties}><em>stage of life</em></span></span>
               </h1>
               <p className="lead rv" style={{ "--d": 4 } as React.CSSProperties}>
-                Dr. Riddhi decides the right tests and treatment for you after she examines you. Find your
+                I decide the right tests and treatment for you after I examine you. Find your
                 concern below, or tell the clinic what is bothering you and you will be booked with the
                 right time for it.
               </p>

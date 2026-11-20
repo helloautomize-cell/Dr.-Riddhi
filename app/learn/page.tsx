@@ -54,7 +54,7 @@ export default function LearnPage() {
                 <span className="ln"><span style={d(2)}><em>no jargon</em></span></span>
               </h1>
               <p className="lead rv" style={d(4)}>
-                Dr. Riddhi explains one question at a time, in short videos and simple articles. Use
+                I explain one question at a time, in short videos and simple articles. Use
                 them to understand your body and prepare for your visit. They do not replace a
                 consultation.
               </p>

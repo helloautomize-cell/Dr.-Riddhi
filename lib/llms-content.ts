@@ -126,6 +126,26 @@ Practice details: ${site.addressShort}. Open ${site.opd.label} (IST). Call or Wh
     .map((p) => p.label)
     .join(" / ")} to book. Full page content in one file: ${url("/llms-full.txt")}
 
+## Key facts
+
+- Doctor: ${site.doctor}, ${site.role} (${site.qualifications}); Maharashtra Medical Council Reg. No. ${site.registration}
+- Practice: ${site.clinic}, ${site.area}, ${site.city}
+- Cares for: period problems, PCOS and PCOD, endometriosis, fibroids and ovarian cysts, planning a pregnancy and fertility checks for couples, Pap smear and HPV vaccination, vaginal infections, menopause, and keyhole surgery (laparoscopy and hysteroscopy)
+- Training: DNB (Obstetrics and Gynaecology), FMAS (minimal access surgery), Advanced Diploma in ART and Reproductive Medicine (Kiel, Germany)
+- Languages: ${(site.languages ?? []).join(", ")}
+- Patients come from: Borivali, Kandivali, Dahisar, Malad, Goregaon, Mira Road and Bhayandar
+- Consultation fee: shared at the time of booking
+- Directions (Google Business Profile): ${site.mapsUrl}
+
+## Words patients use (English, Hindi, Marathi, Gujarati)
+
+- PCOS: PCOD, "cyst in the ovary"
+- Periods: mahina, MC, paali (Marathi)
+- White discharge: safed paani
+- Fibroid: gaanth, rasoli (Hindi)
+- Keyhole surgery: laparoscopy, "doorbeen se operation" (Hindi)
+- Menopause: periods band hona, rajonivritti (Hindi)
+
 ## Visit and practice
 
 ${links(CORE_PAGES)}
@@ -142,6 +162,15 @@ ${links(ARTICLE_LINKS)}
 
 - [llms-full.txt](${url("/llms-full.txt")}): The complete site content — practice facts, every page's text and all FAQs — in one file.
 ${links(LEGAL_LINKS)}
+
+## Profiles
+
+- Google Business Profile: ${site.mapsUrl}
+- Instagram: ${site.socials.instagram}
+- YouTube: ${site.socials.youtube}
+- Medical register (NMC): https://www.nmc.org.in/information-desk/indian-medical-register/
+
+Website powered by Automize Media Labs (https://www.automizemedialabs.com/)
 `;
 }
 
@@ -166,7 +195,7 @@ ${SUMMARY}
 - Book online: ${url("/contact/")}#book
 - Socials: Instagram ${site.socials.instagram} · YouTube ${site.socials.youtube}
 - Emergency: ${site.emergency.replace("Emergency? ", "")}
-- Content medically reviewed by ${site.doctor}; last reviewed ${site.reviewed}.
+- Content written and medically reviewed by ${site.doctor}; last reviewed ${site.reviewed}.
 `,
     `## Home — ${url("/")}
 

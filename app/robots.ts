@@ -2,26 +2,40 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site-config";
 
 const AI_CRAWLERS = [
+  "Googlebot",
+  "Googlebot-Image",
+  "Google-Extended",
+  "Bingbot",
+  "Applebot",
+  "Applebot-Extended",
+  "DuckDuckBot",
+  "DuckAssistBot",
   "GPTBot",
   "ChatGPT-User",
   "OAI-SearchBot",
   "ClaudeBot",
+  "Claude-SearchBot",
   "Claude-User",
   "anthropic-ai",
   "PerplexityBot",
   "Perplexity-User",
-  "Google-Extended",
-  "Applebot-Extended",
-  "CCBot",
-  "cohere-ai",
-  "Diffbot",
+  "Meta-ExternalAgent",
+  "Meta-ExternalFetcher",
   "FacebookBot",
-  "meta-externalagent",
-  "Bytespider",
+  "facebookexternalhit",
+  "WhatsApp",
+  "LinkedInBot",
+  "Twitterbot",
   "Amazonbot",
+  "MistralAI-User",
+  "cohere-ai",
+  "YouBot",
+  "CCBot",
+  "Diffbot",
+  "Bytespider",
 ];
 
-const PRIVATE_PATHS = ["/thank-you", "/styleguide", "/api/"];
+const PRIVATE_PATHS = ["/thank-you", "/api/"];
 
 export default function robots(): MetadataRoute.Robots {
   if (!site.indexable) {

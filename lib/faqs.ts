@@ -50,7 +50,7 @@ export const FAQS: FaqGroup[] = [
     icon: "c-shield",
     items: [
       { q: "Is the HPV vaccine only for teenagers?", a: "It works best at a younger age, but adults can also benefit. Ask at your visit whether it suits you." },
-      { q: "Does a Pap smear hurt?", a: "Most women feel mild pressure for a minute. Telling the doctor if you feel uncomfortable helps her go slower." },
+      { q: "Does a Pap smear hurt?", a: "Most women feel mild pressure for a minute. Tell me if you feel uncomfortable and I will go slower." },
     ],
   },
   {
@@ -58,7 +58,7 @@ export const FAQS: FaqGroup[] = [
     label: "Surgery",
     icon: "c-lap",
     items: [
-      { q: "Does every fibroid or cyst need surgery?", a: "No. Many only need watching. Whether treatment is needed depends on size, symptoms and your plans, which she will explain after examining you." },
+      { q: "Does every fibroid or cyst need surgery?", a: "No. Many only need watching. Whether treatment is needed depends on size, symptoms and your plans, which I will explain after examining you." },
       { q: "Where is surgery done?", a: "At an empanelled hospital with an operating theatre and anaesthesia team. The clinic helps with the admission steps." },
       { q: "Will I be awake during hysteroscopy?", a: "It depends on the procedure. Some short checks are done with mild pain relief, others under anaesthesia. You will know beforehand." },
     ],
@@ -75,12 +75,12 @@ export const HOME_FAQS: FaqItem[] = [
   { q: "Can I talk about something embarrassing?", a: "Yes. Nothing you bring up is unusual for a gynaecologist. The consultation room is private, and you can ask for a female attendant during any examination." },
   { q: "Do I need to come on a certain day of my cycle?", a: "For most visits, no. For some scans or tests a specific day helps. When you book, mention why you are coming and the clinic will tell you the best day." },
   { q: "What should I bring?", a: "Old reports and scans, a list of medicines you take, and the date your last period started." },
-  { q: "Does every fibroid or cyst need surgery?", a: "No. Many only need watching. Whether treatment is needed depends on size, symptoms and your plans, which she will explain after examining you." },
+  { q: "Does every fibroid or cyst need surgery?", a: "No. Many only need watching. Whether treatment is needed depends on size, symptoms and your plans, which I will explain after examining you." },
   { q: "Is the HPV vaccine only for teenagers?", a: "It works best at a younger age, but adults can also benefit. Ask at your visit whether it suits you." },
 ];
 
 export const KEYHOLE_FAQS: FaqItem[] = [
-  { q: "Is keyhole surgery always possible?", a: "Not always. It depends on the size of a fibroid or cyst, earlier surgeries and your health. If open surgery is safer for you, she will explain why before you decide." },
+  { q: "Is keyhole surgery always possible?", a: "Not always. It depends on the size of a fibroid or cyst, earlier surgeries and your health. If open surgery is safer for you, I will explain why before you decide." },
   { q: "Will there be scars?", a: "There are small marks where the cuts were made. They usually fade over months. Hysteroscopy leaves no scar because there is no cut." },
   { q: "Where is the surgery done?", a: "At an empanelled hospital with an operating theatre and anaesthesia team. The clinic will tell you which hospital and help with the admission steps." },
   { q: "Is it covered by insurance?", a: "Most health policies cover planned gynae surgery. The hospital desk can check your policy and the paperwork before the date is fixed." },
@@ -88,7 +88,7 @@ export const KEYHOLE_FAQS: FaqItem[] = [
 
 export const PCOS_FAQS: FaqItem[] = [
   { q: "Can PCOS be cured?", a: "PCOS is a long-term condition, so it is managed rather than cured. With the right plan, most women keep their periods regular and their symptoms under control. The plan changes as your life and goals change." },
-  { q: "Can I get pregnant if I have PCOS?", a: "Many women with PCOS get pregnant, some naturally and some with help to release an egg. Tell Dr. Riddhi if you are planning a pregnancy, so the tests and treatment are chosen with that in mind." },
+  { q: "Can I get pregnant if I have PCOS?", a: "Many women with PCOS get pregnant, some naturally and some with help to release an egg. Tell me if you are planning a pregnancy, so the tests and treatment are chosen with that in mind." },
   { q: "Do I have to lose weight?", a: "Not everyone with PCOS is overweight. If you are, even a small loss of weight can make periods more regular. You will get practical advice that fits your routine, not a strict diet." },
   { q: "Is an ultrasound always needed?", a: "Not always. PCOS can often be identified from your periods and blood tests. An ultrasound is advised only if it will change your plan." },
 ];

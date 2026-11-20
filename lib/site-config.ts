@@ -39,7 +39,7 @@ export const site = {
     "https://www.google.com/maps/place/Dr+Riddhi+D.Shah+-infertility+specialist+%26+Laparoscopic-Gynaecologist+in+Borivali/@19.2173326,72.851708,17z/data=!4m8!3m7!1s0x3be7b72678758c5b:0x1a9fb465a8d0859f!8m2!3d19.2173326!4d72.851708!9m1!1b1!16s%2Fg%2F11zy8rnw8r",
 
   phones: [
-    { label: "+91 91521 26119", href: "tel:+919152126119" },
+    { label: "+91 83694 91369", href: "tel:+918369491369" },
     { label: "+91 98339 93119", href: "tel:+919833993119" },
   ],
   whatsappNumber: "918369491369",

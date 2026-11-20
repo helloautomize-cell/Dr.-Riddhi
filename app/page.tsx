@@ -70,7 +70,7 @@ export default function HomePage() {
               <div className="rcol" id="rcol">
                 <span className="kick rv" style={d(2)}>Your doctor</span>
                 <p className="docname rv" style={d(3)}>Dr. Riddhi <em>D. Shah</em></p>
-                <p className="docrole rv" style={d(3)}>MBBS · DNB (OBGY) · FMAS · Adv. Diploma, Kiel</p>
+                <p className="docrole rv" style={d(3)}>{site.qualificationsShort}</p>
                 <div className="notes">
                   <div className="note rv" style={d(4)}><i className="leader" style={{ "--w": "90px", "--dl": "1.5s" } as React.CSSProperties}></i><span className="yr">DNB · 2020</span><b>Obstetrics &amp; gynaecology</b><span>National Board, New Delhi</span></div>
                   <div className="note rv" style={d(5)}><i className="leader" style={{ "--w": "60px", "--dl": "1.7s" } as React.CSSProperties}></i><span className="yr">2021-22 · Fellowship</span><b>FMAS, keyhole surgery</b><span>Womens Hospital, Khar</span></div>

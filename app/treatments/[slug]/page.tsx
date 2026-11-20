@@ -57,7 +57,7 @@ const PcosArt = (
 
 const REVIEWED = (
   <>
-    Medically reviewed by <b>Dr. Riddhi D. Shah</b> · Last reviewed {site.reviewed}
+    Written and medically reviewed by <b>Dr. Riddhi D. Shah</b> · Last reviewed {site.reviewed}
   </>
 );
 
@@ -90,7 +90,7 @@ function PcosBody() {
         <li><span className="bar"><i style={{ transitionDelay: ".5s" }}></i></span><b>Tests if needed</b><span>Blood tests for hormones and sugar, and an ultrasound.</span></li>
         <li><span className="bar"><i style={{ transitionDelay: ".75s" }}></i></span><b>Your plan</b><span>Lifestyle steps, medicines if needed, and when to come back.</span></li>
       </ol>
-      <p style={{ marginTop: 22 }}>Dr. Riddhi decides the right tests and treatment for you after examining you. If you want to get pregnant soon, the plan is built around that.</p>
+      <p style={{ marginTop: 22 }}>I decide the right tests and treatment for you after examining you. If you want to get pregnant soon, the plan is built around that.</p>
 
       <h2 id="prep">How to prepare</h2>
       <p>Tick these off before you come. Nothing is saved; it is just for you.</p>
@@ -131,7 +131,7 @@ function PcosBody() {
       <div className="revbox">
         <img src="/images/doctor-avatar.webp" alt="" />
         <div>
-          <b>Medically reviewed by Dr. Riddhi D. Shah</b>
+          <b>Written and medically reviewed by Dr. Riddhi D. Shah</b>
           {site.qualifications}, MMC Reg. No. {site.registration}. Last reviewed {site.reviewed}.
           This page is for general information and does not replace a consultation.
         </div>

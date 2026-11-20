@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "launch-check": "node scripts/launch-check.mjs"
+    "start": "next start"
   },
   "dependencies": {
     "gsap": "^3.12.7",

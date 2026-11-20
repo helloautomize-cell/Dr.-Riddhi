@@ -103,8 +103,8 @@ export default function HomePage() {
       <section className="sec" id="care">
         <div className="wrap">
           <div className="care-head">
-            <div><span className="kick">What she treats</span><h2 className="h2">Care for <em>every</em> stage</h2></div>
-            <p className="sub">Dr. Riddhi decides the right tests and treatment for you after she examines you. These are the areas she looks after.</p>
+            <div><span className="kick">What I treat</span><h2 className="h2">Care for <em>every</em> stage</h2></div>
+            <p className="sub">I decide the right tests and treatment for you after I examine you. These are the areas I look after.</p>
           </div>
           <div className="bento">
             <Link className="bt t1" href="/treatments/pcos/">
@@ -207,8 +207,8 @@ export default function HomePage() {
             <div className="ex-stamp" aria-hidden="true"><svg className="r" viewBox="0 0 120 120"><defs><path id="exp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs><text><textPath href="#exp">LISTEN · EXAMINE · EXPLAIN · </textPath></text></svg><Icon name="i-chat" width={30} height={30} /></div>
           </div>
           <div>
-            <span className="kick">How she works</span>
-            <h2 className="h2">She explains <em>before</em> she treats</h2>
+            <span className="kick">How I work</span>
+            <h2 className="h2">I explain <em>before</em> I treat</h2>
             <ol className="pr">
               <li className="sr"><span className="n">01</span><div><b>Your whole story, first</b><p>Time to talk through symptoms, history and worries without being rushed.</p></div></li>
               <li className="sr"><span className="n">02</span><div><b>What is happening, made clear</b><p>Findings and options explained in plain words, with models and diagrams.</p></div></li>
@@ -224,7 +224,7 @@ export default function HomePage() {
           <div className="sx-head">
             <div><span className="kick" style={{ color: "var(--blush)" }}>Keyhole surgery</span><h2 className="h2">Smaller cuts. <em>Same</em> care.</h2></div>
             <div>
-              <p className="sub">With laparoscopy, many gynae operations are done through a few tiny cuts instead of one long one. Hysteroscopy needs no cut at all. Dr. Riddhi is fellowship-trained in both, and explains every option before you decide.</p>
+              <p className="sub">With laparoscopy, many gynae operations are done through a few tiny cuts instead of one long one. Hysteroscopy needs no cut at all. I am fellowship-trained in both, and I explain every option before you decide.</p>
               <div className="cta"><Link className="btn b-pink" href="/keyhole-surgery/">Ask about surgery <span className="ar"><Icon name="i-arrow" width={16} height={16} /></span></Link></div>
             </div>
           </div>
@@ -244,11 +244,11 @@ export default function HomePage() {
                 </svg>
                 <div className="facts">
                   <div><small>Cut</small><b data-open="One longer cut" data-key="Three or four tiny cuts">Three or four tiny cuts</b></div>
-                  <div><small>How she sees</small><b data-open="Directly, through the opening" data-key="A camera on a screen">A camera on a screen</b></div>
+                  <div><small>How I see</small><b data-open="Directly, through the opening" data-key="A camera on a screen">A camera on a screen</b></div>
                   <div><small>Recovery</small><b data-open="Often a longer stay" data-key="Often a shorter stay">Often a shorter stay</b></div>
                 </div>
               </div>
-              <p className="note2">Every case is different. Whether surgery is needed, and which type suits you, is decided after she examines you.</p>
+              <p className="note2">Every case is different. Whether surgery is needed, and which type suits you, is decided after I examine you.</p>
             </div>
           </div>
 
@@ -277,7 +277,7 @@ export default function HomePage() {
             <div className="pc sr"><span className="n">03</span><b>Hysterectomy</b><span>Laparoscopic or vaginal, when it is truly the right option.</span></div>
             <div className="pc sr"><span className="n">04</span><b>Diagnostic and operative hysteroscopy</b><span>Looking inside the womb and treating what is found.</span></div>
           </div>
-          <p className="fine">Surgery, when needed, is done at an empanelled hospital. She explains the plan, the stay and the recovery before you decide.</p>
+          <p className="fine">Surgery, when needed, is done at an empanelled hospital. I explain the plan, the stay and the recovery before you decide.</p>
         </div>
       </section>
 
@@ -290,7 +290,7 @@ export default function HomePage() {
           <div>
             <span className="kick">Meet your doctor</span>
             <h2 className="h2">Trained in Mumbai, <em>Germany</em> and the operating theatre</h2>
-            <p className="sub">Dr. Riddhi is a gynaecologist and laparoscopic surgeon at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. Online, she answers the questions women often feel too shy to ask.</p>
+            <p className="sub">I am Dr. Riddhi D. Shah, a gynaecologist and laparoscopic surgeon at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. Online, I answer the questions women often feel too shy to ask.</p>
             <ul className="tl">
               <li className="sr"><span className="y">2017</span><div><b>MBBS</b><span>Pravara Institute of Medical Sciences, Loni</span></div></li>
               <li className="sr"><span className="y">2020</span><div><b>DNB, Obstetrics and Gynaecology</b><span>National Board of Examinations, New Delhi</span></div></li>
@@ -310,7 +310,7 @@ export default function HomePage() {
           <div>
             <span className="kick" style={{ color: "var(--blush)" }}>Watch and learn</span>
             <h2 className="h2">Short answers to <em>real</em> questions</h2>
-            <p className="sub">Dr. Riddhi explains one topic at a time, in plain words. Watch them right here, or see all sixteen.</p>
+            <p className="sub">I explain one topic at a time, in plain words. Watch them right here, or see all sixteen.</p>
             <div className="vbtns">
               <Link className="btn b-cream" href="/learn/">See all videos <span className="ar"><Icon name="i-arrow" width={16} height={16} /></span></Link>
             </div>
@@ -329,7 +329,7 @@ export default function HomePage() {
             <span className="kick">Common questions</span>
             <h2 className="h2">Ask <em>anything</em></h2>
             <p className="sub">General answers to help you prepare. For advice about you, book a visit.</p>
-            <div className="reviewed"><img src="/images/doctor-avatar.webp" alt="" /><span>Medically reviewed by <b style={{ color: "var(--brown)" }}>Dr. Riddhi D. Shah</b><br />Last reviewed {site.reviewed}</span></div>
+            <div className="reviewed"><img src="/images/doctor-avatar.webp" alt="" /><span>Written and medically reviewed by <b style={{ color: "var(--brown)" }}>Dr. Riddhi D. Shah</b><br />Last reviewed {site.reviewed}</span></div>
           </div>
           <div className="qa">
             {HOME_FAQS.map((f, i) => (

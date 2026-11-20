@@ -10,7 +10,6 @@ import { videosFor } from "./videos";
  * inline in the route file as the approved sample). Every page renders
  * through the same approved template sections:
  * what → signs → visit → prep → after → urgent → faqs → reviewer box.
- * Facts that need clinic sign-off were marked with a Confirm chip.
  */
 
 export interface SignItem {
@@ -50,7 +49,7 @@ const REV = (
     <div className="revbox">
       <img src="/images/doctor-avatar.webp" alt="" />
       <div>
-        <b>Medically reviewed by Dr. Riddhi D. Shah</b>
+        <b>Written and medically reviewed by Dr. Riddhi D. Shah</b>
         {site.qualifications}, MMC Reg. No. {site.registration}. Last reviewed {site.reviewed}.
         This page is for general information and does not replace a consultation.
       </div>
@@ -61,11 +60,11 @@ const REV = (
 /** PCOS page lead — the page lives inline in app/treatments/[slug]/page.tsx
  *  (approved sample), so its lead is shared from here for llms-full.txt. */
 export const PCOS_LEAD =
-  "PCOS (polycystic ovary syndrome) is a common hormone condition that can cause irregular periods, acne, extra hair growth and trouble getting pregnant. At your visit Dr. Riddhi listens to your symptoms, examines you, and chooses only the tests you need. Then she explains a plan that fits your life and your plans for pregnancy.";
+  "PCOS (polycystic ovary syndrome) is a common hormone condition that can cause irregular periods, acne, extra hair growth and trouble getting pregnant. At your visit I listen to your symptoms, examine you, and choose only the tests you need. Then I explain a plan that fits your life and your plans for pregnancy.";
 
 export const REVIEWED_BYLINE = (
   <>
-    Medically reviewed by <b>Dr. Riddhi D. Shah</b> · Last reviewed {site.reviewed}
+    Written and medically reviewed by <b>Dr. Riddhi D. Shah</b> · Last reviewed {site.reviewed}
   </>
 );
 
@@ -178,7 +177,7 @@ export const TREATMENT_PAGES: Record<string, TreatmentDef> = {
       description: "Care for heavy, irregular or painful periods by Dr. Riddhi D. Shah, gynaecologist in Borivali West. What is normal, what is not, and what happens at your visit.",
     },
     h1: ["Period problems,", <em key="e">taken seriously</em>],
-    lead: "Heavy bleeding, cycles that come and go, pain that stops your day. Period problems are common and usually treatable once the cause is found. At your visit Dr. Riddhi listens to your history, examines you, and explains what your periods are telling you.",
+    lead: "Heavy bleeding, cycles that come and go, pain that stops your day. Period problems are common and usually treatable once the cause is found. At your visit I listen to your history, examine you, and explain what your periods are telling you.",
     ctaLabel: "Book a consultation",
     artLabel: "Period problems",
     strip: [
@@ -193,7 +192,7 @@ export const TREATMENT_PAGES: Record<string, TreatmentDef> = {
       short: "A normal cycle is roughly 21 to 35 days, with bleeding that settles in under a week and does not stop your life. Anything far outside that, or new for you, is worth a check.",
       paras: [
         "Periods that are very heavy, very painful, irregular or absent can have many causes: hormones, PCOS, thyroid changes, fibroids, adenomyosis or endometriosis. Some are simple to treat, some need watching, and a few need surgery.",
-        "The pattern matters more than any single period. That is why the first thing Dr. Riddhi asks about is your cycle history, not just your last period.",
+        "The pattern matters more than any single period. That is why the first thing I ask about is your cycle history, not just your last period.",
       ],
     },
     signs: {
@@ -215,7 +214,7 @@ export const TREATMENT_PAGES: Record<string, TreatmentDef> = {
         { b: "Tests if needed", s: "Blood tests, thyroid check or an ultrasound, as indicated." },
         { b: "Your plan", s: "What is causing it, the options, and when to review." },
       ],
-      after: "Treatment ranges from simple medicines taken during your period, to hormone options, to procedures for fibroids or polyps when that is the cause. Dr. Riddhi explains each option before you choose.",
+      after: "Treatment ranges from simple medicines taken during your period, to hormone options, to procedures for fibroids or polyps when that is the cause. I explain each option before you choose.",
     },
     prep: {
       intro: "Tick these off before you come. Nothing is saved; it is just for you.",
@@ -299,7 +298,7 @@ export const TREATMENT_PAGES: Record<string, TreatmentDef> = {
         "Whether you are trying to conceive, now or later",
       ],
     },
-    after: "Endometriosis is followed over time. If medicine is chosen, the plan is reviewed within a few months. If surgery is needed, Dr. Riddhi explains what laparoscopy involves, what it can and cannot do, and what recovery looks like.",
+    after: "Endometriosis is followed over time. If medicine is chosen, the plan is reviewed within a few months. If surgery is needed, I explain what laparoscopy involves, what it can and cannot do, and what recovery looks like.",
     urgent: EMERG([
       "Sudden, severe tummy pain (a cyst can twist or rupture)",
       "Pain with vomiting or fainting",
@@ -307,7 +306,7 @@ export const TREATMENT_PAGES: Record<string, TreatmentDef> = {
     ]),
     faqs: [
       { q: "Can endometriosis be cured?", a: "There is no permanent cure, but symptoms can be controlled well with medicines, surgery, or both. Many women get long, comfortable stretches with the right plan." },
-      { q: "Will I be able to get pregnant?", a: "Many women with endometriosis conceive, some naturally and some after treatment. Tell Dr. Riddhi about your plans early, because it changes which options are chosen." },
+      { q: "Will I be able to get pregnant?", a: "Many women with endometriosis conceive, some naturally and some after treatment. Tell me about your plans early, because it changes which options are chosen." },
       { q: "Is surgery always needed?", a: "No. Surgery is considered when pain stays despite medicines, when a cyst is large or growing, or when it may help fertility. It is never the automatic first step." },
       { q: "Why did it take so long to be found?", a: "Because its signs overlap with ordinary period pain and it does not always show on a scan. A careful history is often the biggest clue, which is why the first visit focuses on your story." },
     ],

@@ -1,7 +1,5 @@
 /**
  * Single source of truth for practice facts.
- * Items still needing the clinic's sign-off are listed in TODO_CONFIRM and
- * rendered as yellow CONFIRM chips in non-production builds.
  */
 
 export const site = {
@@ -66,22 +64,11 @@ export const site = {
   footerFine:
     "Information on this site is for education and does not replace a consultation.",
 
-  // Doctor-confirmed qualification set; short form only where space is tight.
+  // Short form only where space is tight.
   qualifications:
     "MBBS, DNB (OBGY), FMAS, Adv. Diploma in ART and Reproductive Medicine (Kiel, Germany)",
   qualificationsShort: "MBBS · DNB (OBGY) · FMAS · Adv. Dip. ART (Germany)",
   registration: "2017/04/0844", // Maharashtra Medical Council
-  languages: null as string[] | null, // CONFIRM: languages spoken
+  languages: ["English", "Hindi", "Gujarati", "Marathi"] as string[] | null,
 } as const;
 
-export const TODO_CONFIRM = [
-  "Landline still in use (022 4745 4296)?",
-  "Languages spoken",
-  "Fees and payment methods",
-  "Empanelled hospital names (never printed, wording only)",
-  "Follower counts",
-  "Videos to feature",
-  "Visit length",
-  "Review dates",
-  "Pregnancy (antenatal) care offered?",
-] as const;

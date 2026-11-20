@@ -45,8 +45,8 @@ export default function KeyholePage() {
               </h1>
               <p className="lead rv" style={d(4)}>
                 Many gynae operations can be done through a few small cuts, or with no cut at all.
-                Dr. Riddhi is fellowship-trained in both laparoscopy and hysteroscopy. Whether you
-                need surgery, and which kind, is decided only after she examines you, and every step
+                I am fellowship-trained in both laparoscopy and hysteroscopy. Whether you
+                need surgery, and which kind, is decided only after I examine you, and every step
                 is explained before you agree.
               </p>
               <div className="cta rv" style={d(5)}>
@@ -72,7 +72,7 @@ export default function KeyholePage() {
         <div className="wrap">
           <div className="shead">
             <div><span className="kick">Two ways in</span><h2 className="h2">Which one, and <em>why</em></h2></div>
-            <p className="sub" style={{ margin: 0 }}>Both use a thin camera that shows the inside on a screen, so she can see clearly without a large opening.</p>
+            <p className="sub" style={{ margin: 0 }}>Both use a thin camera that shows the inside on a screen, so I can see clearly without a large opening.</p>
           </div>
           <div className="ways">
             <a className="way l sr" href="#procedures">
@@ -111,7 +111,7 @@ export default function KeyholePage() {
           <div>
             <span className="kick">Size of the cut</span>
             <h2 className="h2">Small openings, <em>shown to scale</em></h2>
-            <p className="sub">A smaller cut often means less pain after surgery and a quicker return to daily life. She will tell you what to expect for your own operation.</p>
+            <p className="sub">A smaller cut often means less pain after surgery and a quicker return to daily life. I will tell you what to expect for your own operation.</p>
           </div>
           <div className="ruler io" id="ruler">
             <div className="r"><div className="lb"><span>Open surgery</span><small>one cut, often 10 to 15 cm</small></div><div className="track"><span className="cut" style={{ "--w": "84%" } as React.CSSProperties}></span></div></div>
@@ -130,7 +130,7 @@ export default function KeyholePage() {
             <span className="pg"></span>
             <div><span className="ph2">Before</span><h3>Decide together</h3><ul><li><Icon name="i-check" />Scan and tests reviewed</li><li><Icon name="i-check" />Options, including no surgery</li><li><Icon name="i-check" />Written consent</li></ul></div>
             <div><span className="ph2">Getting ready</span><h3>Fitness check</h3><ul><li><Icon name="i-check" />Blood tests and anaesthesia check</li><li><Icon name="i-check" />Fasting and medicine advice</li><li><Icon name="i-check" />Hospital and date fixed</li></ul></div>
-            <div><span className="ph2">Surgery day</span><h3>At the hospital</h3><ul><li><Icon name="i-check" />Done by Dr. Riddhi herself</li><li><Icon name="i-check" />Family updated after</li><li><Icon name="i-check" />Many go home in a day or two</li></ul></div>
+            <div><span className="ph2">Surgery day</span><h3>At the hospital</h3><ul><li><Icon name="i-check" />Done by me, personally</li><li><Icon name="i-check" />Family updated after</li><li><Icon name="i-check" />Many go home in a day or two</li></ul></div>
             <div><span className="ph2">After</span><h3>Recovery</h3><ul><li><Icon name="i-check" />Clear advice on rest and work</li><li><Icon name="i-check" />Follow-up visit for stitches and reports</li><li><Icon name="i-check" />WhatsApp for worries in between</li></ul></div>
           </div>
         </div>
@@ -138,7 +138,7 @@ export default function KeyholePage() {
 
       <section className="sec" id="procedures" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="shead"><div><span className="kick">Procedures</span><h2 className="h2">What she <em>operates</em> on</h2></div></div>
+          <div className="shead"><div><span className="kick">Procedures</span><h2 className="h2">What I <em>operate</em> on</h2></div></div>
           <div className="pgrid" data-stagger>
             {[
               { ic: "c-ovary", how: "Laparoscopy", b: "Ovarian cyst removal", p: "Removing the cyst while saving healthy ovary where possible." },
@@ -194,7 +194,7 @@ export default function KeyholePage() {
             <div className="hosp">Surgery is done at empanelled hospitals in and around Borivali.</div>
             <div className="revbox" style={{ marginTop: 16 }}>
               <img src="/images/doctor-avatar.webp" alt="" />
-              <div><b>Medically reviewed by Dr. Riddhi D. Shah</b>{site.qualifications}, MMC Reg. No. {site.registration}. Fellowship-trained in laparoscopy and hysteroscopy. Last reviewed {site.reviewed}</div>
+              <div><b>Written and medically reviewed by Dr. Riddhi D. Shah</b>{site.qualifications}, MMC Reg. No. {site.registration}. Fellowship-trained in laparoscopy and hysteroscopy. Last reviewed {site.reviewed}</div>
             </div>
           </div>
         </div>

@@ -216,7 +216,6 @@ export function Footer() {
               <li><Link href="/learn/">Videos and articles</Link></li>
               <li><Link href="/faqs/">Questions</Link></li>
               <li><Link href="/about/">About Dr. Riddhi</Link></li>
-              <li><Link href="/styleguide/">Style guide</Link></li>
             </ul>
           </div>
           <div>
@@ -239,6 +238,10 @@ export function Footer() {
         <div className="fine2">
           <span>
             © 2026 {site.doctor} · {site.footerFine}
+            {" · "}Powered by{" "}
+            <a href="https://www.automizemedialabs.com/" target="_blank" rel="noopener nofollow">
+              Automize Media Labs
+            </a>
           </span>
           <span style={{ color: "var(--blush)" }}>Emergency: call 108 or 112</span>
         </div>

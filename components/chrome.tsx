@@ -39,6 +39,15 @@ export function Top({ active, dark = false }: { active?: string; dark?: boolean 
             <Icon id="i-phone" />
             {site.phones[0].label}
           </span>
+          <span className="hs">
+            <Link
+              href="/answers/"
+              style={{ display: "inline-flex", alignItems: "center", gap: 8, textDecoration: "none", color: "var(--blush)", fontWeight: 600 }}
+            >
+              <Icon id="i-doc" />
+              Answers to common questions
+            </Link>
+          </span>
           <span className="em">{site.emergency}</span>
           <span className="soc hs">
             <a href={site.socials.instagram} target="_blank" rel="noopener" aria-label="Instagram">

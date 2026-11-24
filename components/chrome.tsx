@@ -135,6 +135,7 @@ export function MenuSheet({ active }: { active?: string }) {
             </Link>
           ),
         )}
+        <Link href="/answers/">Answers</Link>
         <Link href="/faqs/">Questions</Link>
       </nav>
     </div>
@@ -214,6 +215,7 @@ export function Footer() {
               <li><Link href="/your-first-visit/">Your first visit</Link></li>
               <li><Link href={BOOK_HREF}>Book a consultation</Link></li>
               <li><Link href="/learn/">Videos and articles</Link></li>
+              <li><Link href="/answers/">Answers</Link></li>
               <li><Link href="/faqs/">Questions</Link></li>
               <li><Link href="/about/">About Dr. Riddhi</Link></li>
             </ul>

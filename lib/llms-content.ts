@@ -2,6 +2,7 @@ import { site } from "./site-config";
 import { TREATMENTS } from "./treatments";
 import { TREATMENT_PAGES, PCOS_LEAD } from "./treatment-pages";
 import { LEGAL_PAGES } from "./legal-content";
+import { getAnswers } from "./answers";
 import {
   ARTICLE_FAQS,
   FAQS,
@@ -62,6 +63,11 @@ const CORE_PAGES: LPage[] = [
     desc: "Short videos and plain-language articles on periods, PCOS, pregnancy plans, screening, menopause and surgery.",
   },
   {
+    path: "/answers/",
+    title: "Answers — common gynaecology questions",
+    desc: "Thirty in-depth answers to the questions women ask most: periods, PCOS, fibroids, ovarian cysts, fertility, screening, menopause and keyhole surgery.",
+  },
+  {
     path: "/faqs/",
     title: "Common questions",
     desc: "Answers about visits, periods and PCOS, pregnancy plans, screening and surgery.",
@@ -99,6 +105,9 @@ const ARTICLE_LINKS: LPage[] = [
     desc: "The first two weeks after laparoscopy: pain, walking, stitches, food, work and warning signs.",
   },
 ];
+
+const answerLinks = (): LPage[] =>
+  getAnswers().map((a) => ({ path: a.path, title: a.h1, desc: a.description }));
 
 const LEGAL_LINKS: LPage[] = LEGAL_PAGES.map((p) => ({
   path: `/legal/${p.slug}/`,
@@ -157,6 +166,10 @@ ${links(TREATMENT_LINKS)}
 ## Articles
 
 ${links(ARTICLE_LINKS)}
+
+## Answers
+
+${links(answerLinks())}
 
 ## Optional
 
@@ -252,6 +265,24 @@ Sixteen short self-hosted videos and plain-language articles by ${site.doctor}. 
 ${a.desc}
 
 ${items ? `Questions answered in the article:\n\n${faqs(items)}` : ""}`.trimEnd(),
+    );
+  }
+
+  parts.push(
+    `## Answers — ${url("/answers/")}
+
+In-depth answers by ${site.doctor} to the questions women ask most, each with a quick answer, tests, treatment options, when to seek urgent care and references.`,
+  );
+
+  for (const a of getAnswers()) {
+    parts.push(
+      `### ${a.h1} — ${url(a.path)}
+
+${a.quick.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")}
+
+Questions answered on the page:
+
+${faqs(a.faqs)}`,
     );
   }
 

@@ -55,7 +55,7 @@ export default async function OgImage() {
             </div>
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: 25, color: "#6B5A62" }}>
-            <div>Mon–Fri · 10 am–12 pm, 4–6 pm</div>
+            <div>Mon–Fri · Borivali West · Kandivali West</div>
             <div>Emergency: call 108 or 112</div>
           </div>
         </div>

@@ -168,7 +168,7 @@ Recurrent yeast or bacterial infections are not a sign of cancer. However, persi
 
 ## Consult Dr. Riddhi
 
-If infections keep coming back, try to come in while you have symptoms and before starting a new cream. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West, in a private consultation room. You can [book a visit for recurring infections](/contact/#book).
+If infections keep coming back, try to come in while you have symptoms and before starting a new cream. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West, in a private consultation room. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a visit for recurring infections](/contact/#book).
 
 ## Related reading
 

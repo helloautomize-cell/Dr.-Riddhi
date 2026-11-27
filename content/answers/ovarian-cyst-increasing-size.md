@@ -156,7 +156,7 @@ Most benign cysts removed completely do not come back. Endometriomas can recur, 
 
 ## Consult Dr. Riddhi
 
-If your ovarian cyst has grown on a repeat scan, bring both reports and images to your visit. Dr. Riddhi D. Shah, a fellowship-trained laparoscopic gynaecologist, sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. You can [book a surgical opinion](/contact/#book).
+If your ovarian cyst has grown on a repeat scan, bring both reports and images to your visit. Dr. Riddhi D. Shah, a fellowship-trained laparoscopic gynaecologist, sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a surgical opinion](/contact/#book).
 
 ## Related reading
 

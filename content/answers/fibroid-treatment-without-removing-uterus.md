@@ -140,7 +140,7 @@ Most health insurance policies cover myomectomy as a planned procedure, subject 
 
 ## Consult Dr. Riddhi
 
-If you want to keep your uterus and treat your fibroids, bring your scan images and reports. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West, and operates at empanelled hospitals in and around Borivali. You can [book a consultation to review your fibroid scan](/contact/#book).
+If you want to keep your uterus and treat your fibroids, bring your scan images and reports. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West, and operates at empanelled hospitals in and around Borivali. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a consultation to review your fibroid scan](/contact/#book).
 
 ## Related reading
 

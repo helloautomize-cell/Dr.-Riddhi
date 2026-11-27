@@ -6,6 +6,7 @@ import Icon from "@/components/Icon";
 import HomeFx from "@/components/HomeFx";
 import VideoGallery from "@/components/VideoGallery";
 import { site } from "@/lib/site-config";
+import { MAIN_LOCATION } from "@/lib/locations";
 import { HOME_VIDEOS } from "@/lib/videos";
 import { HOME_FAQS } from "@/lib/faqs";
 import "./home.css";
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMeta({
   path: "/",
   title: "Dr. Riddhi D. Shah | Gynaecologist and laparoscopic surgeon, Borivali West",
   description:
-    "Periods, PCOS, pregnancy plans, menopause and keyhole surgery at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. Every concern heard, every option explained.",
+    "Periods, PCOS, pregnancy plans, menopause and keyhole surgery at Mumbai Gastro-Liver and Gynaec Centre, Borivali West — also consulting in Kandivali West. Every concern heard, every option explained.",
 });
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
@@ -25,7 +26,7 @@ const wa = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent("Hell
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={[physicianClinicLd(), webSiteLd(), faqPageLd(HOME_FAQS)]} />
+      <JsonLd data={[...physicianClinicLd(), webSiteLd(), faqPageLd(HOME_FAQS)]} />
       <header className="hero">
         <div className="hero-pin" id="heroPin">
           <div className="wrap">
@@ -76,7 +77,7 @@ export default function HomePage() {
                   <div className="note rv" style={d(5)}><i className="leader" style={{ "--w": "60px", "--dl": "1.7s" } as React.CSSProperties}></i><span className="yr">2021-22 · Fellowship</span><b>FMAS, keyhole surgery</b><span>Womens Hospital, Khar</span></div>
                   <div className="note rv" style={d(6)}><i className="leader" style={{ "--w": "90px", "--dl": "1.9s" } as React.CSSProperties}></i><span className="yr">2023 · Kiel, Germany</span><b>Reproductive medicine</b><span>Advanced Diploma, ART</span></div>
                 </div>
-                <span className="live rv" style={d(7)}><i className="dot js-dot"></i><span className="js-live">OPD status</span></span>
+                <span className="live rv" style={d(7)}><i className="dot js-dot"></i><span className="js-live">Mon to Fri · 3 locations</span></span>
               </div>
             </div>
           </div>
@@ -348,7 +349,7 @@ export default function HomePage() {
             <iframe
               className="map"
               title="Map — Mumbai Gastro-Liver and Gynaec Centre, Borivali West"
-              src={`https://maps.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=17&hl=en&output=embed`}
+              src={MAIN_LOCATION.embedUrl}
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
@@ -359,6 +360,7 @@ export default function HomePage() {
             <span className="kick">Plan your visit</span>
             <h2>Mumbai Gastro-Liver and <em>Gynaec</em> Centre</h2>
             <p className="addr">A-301/302, Swastik Building, S.V. Road, next to Vijay Sales, Dattani Nagar, Borivali West, Mumbai 400092</p>
+            <p className="alsoloc">Also consulting at <Link href="/your-first-visit/#locations">KHMS · Kandivali West</Link> and <Link href="/your-first-visit/#locations">GSM · Borivali West</Link></p>
             <div className="week" id="week"></div>
             <div className="ct">
               <a href={site.phones[0].href}><span className="ci"><Icon name="i-phone" /></span><span>{site.phones[0].label} · {site.phones[1].label}<small>Call or WhatsApp</small></span></a>

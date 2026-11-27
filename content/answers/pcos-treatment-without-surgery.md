@@ -139,7 +139,7 @@ Yes. Symptoms often return when treatment stops, because the underlying hormonal
 
 ## Consult Dr. Riddhi
 
-If PCOS has made your periods irregular, a plan can start from the first visit. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, S.V. Road, Borivali West. You can [book a PCOS consultation](/contact/#book) or WhatsApp {phone}.
+If PCOS has made your periods irregular, a plan can start from the first visit. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, S.V. Road, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a PCOS consultation](/contact/#book) or WhatsApp {phone}.
 
 ## Related reading
 

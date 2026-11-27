@@ -4,6 +4,7 @@ import { JsonLd, medicalWebPageLd, breadcrumbLd } from "@/lib/schema";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import VisitFx from "@/components/VisitFx";
+import LocationsSwitcher from "@/components/LocationsSwitcher";
 import { site } from "@/lib/site-config";
 import "./visit.css";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = pageMeta({
   path: "/your-first-visit/",
   title: "Your first visit | Dr. Riddhi D. Shah, Gynaecologist in Borivali West",
   description:
-    "What happens at your first gynaecology visit with Dr. Riddhi D. Shah in Borivali West: booking, what to bring, timings and how to reach the clinic.",
+    "What happens at your first gynaecology visit with Dr. Riddhi D. Shah in Borivali West and Kandivali West: booking, what to bring, timings and how to reach each location.",
 });
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
@@ -58,7 +59,7 @@ export default function FirstVisitPage() {
     <>
       <JsonLd
         data={[
-          medicalWebPageLd({ path: "/your-first-visit/", title: "Your first visit | Dr. Riddhi D. Shah, Gynaecologist in Borivali West", description: "What happens at your first gynaecology visit with Dr. Riddhi D. Shah in Borivali West: booking, what to bring, timings and how to reach the clinic." }),
+          medicalWebPageLd({ path: "/your-first-visit/", title: "Your first visit | Dr. Riddhi D. Shah, Gynaecologist in Borivali West", description: "What happens at your first gynaecology visit with Dr. Riddhi D. Shah in Borivali West and Kandivali West: booking, what to bring, timings and how to reach each location." }),
           breadcrumbLd([{ label: "Home", path: "/" }, { label: "Your first visit" }]),
         ]}
       />
@@ -81,7 +82,7 @@ export default function FirstVisitPage() {
               </p>
               <div className="cta rv" style={d(5)}>
                 <Link className="btn b-pink" href="/contact/#book">Book a consultation <span className="ar"><Icon name="i-arrow" width={16} height={16} /></span></Link>
-                <span className="live"><span className="dot js-dot"></span><span className="js-live">Opens today at 10 am</span></span>
+                <span className="live"><span className="dot js-dot"></span><span className="js-live">Mon to Fri · 3 locations</span></span>
               </div>
               <div className="legend rv" style={d(6)}>
                 <span><i style={{ background: "#B93A69" }}></i>Arrive and register</span>
@@ -148,12 +149,19 @@ export default function FirstVisitPage() {
         </div>
       </section>
 
-      <section className="sec reach">
-        <div className="wrap gg">
+      <section className="sec reach" id="locations">
+        <div className="wrap">
+          <div className="locblock sr">
+            <span className="kick">Consultation locations</span>
+            <h2 className="h2" style={{ fontSize: "clamp(34px,3.6vw,54px)" }}>Find her <em>near you</em></h2>
+            <LocationsSwitcher name="locpick-visit" />
+          </div>
+        </div>
+        <div className="wrap gg" style={{ marginTop: "clamp(36px,4vw,56px)" }}>
           <MapArt />
           <div className="how3">
             <div className="vcard" style={{ padding: 24 }}>
-              <span className="kick">Getting here</span>
+              <span className="kick">Main clinic · getting here</span>
               <h2 style={{ fontSize: "clamp(30px,3vw,42px)" }}>Next to <em>Vijay Sales</em>, S.V. Road</h2>
               <p className="addr">A-301/302, Swastik Building, Dattani Nagar, Borivali West, Mumbai 400092</p>
               <div className="week" id="week"></div>

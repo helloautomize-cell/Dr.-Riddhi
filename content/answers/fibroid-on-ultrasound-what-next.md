@@ -156,7 +156,7 @@ No. A fibroid is a solid growth of the womb muscle. A cyst is a fluid-filled sac
 
 ## Consult Dr. Riddhi
 
-If your ultrasound shows a fibroid, bring the full report and scan images to your visit. Dr. Riddhi D. Shah, a fellowship-trained laparoscopic gynaecologist, sees patients at Mumbai Gastro-Liver and Gynaec Centre, S.V. Road, Borivali West. You can [book a fibroid consultation](/contact/#book) or call {phone}.
+If your ultrasound shows a fibroid, bring the full report and scan images to your visit. Dr. Riddhi D. Shah, a fellowship-trained laparoscopic gynaecologist, sees patients at Mumbai Gastro-Liver and Gynaec Centre, S.V. Road, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a fibroid consultation](/contact/#book) or call {phone}.
 
 ## Related reading
 

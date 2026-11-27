@@ -147,7 +147,7 @@ Yes, for some women. Spicy food, hot drinks, alcohol and caffeine are common tri
 
 ## Consult Dr. Riddhi
 
-If hot flashes or night sweats are affecting your sleep or work, a consultation can help you choose the right treatment. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre in Borivali West, Monday to Friday. You can [book a consultation for menopause symptoms](/contact/#book).
+If hot flashes or night sweats are affecting your sleep or work, a consultation can help you choose the right treatment. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre in Borivali West, Monday to Friday. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a consultation for menopause symptoms](/contact/#book).
 
 ## Related reading
 

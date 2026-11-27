@@ -176,7 +176,7 @@ Yes, if the procedure is under general anaesthesia or sedation. You are usually 
 
 ## Consult Dr. Riddhi
 
-If you have been advised laparoscopy or hysteroscopy, bring your scans and reports so the right procedure can be explained. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, S.V. Road, Borivali West. You can [book a consultation to discuss the procedure](/contact/#book).
+If you have been advised laparoscopy or hysteroscopy, bring your scans and reports so the right procedure can be explained. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, S.V. Road, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a consultation to discuss the procedure](/contact/#book).
 
 ## Related reading
 

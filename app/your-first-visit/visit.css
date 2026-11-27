@@ -69,3 +69,6 @@ body.on-load .clock .seg{stroke-dashoffset:0}
 .fees .c b{display:block;font:400 30px/1.1 var(--serif);color:var(--brown);margin-top:10px}
 .fees .c p{font-size:14.5px;color:var(--ink-2);margin-top:8px}
 @media(max-width:900px){.fees{grid-template-columns:minmax(0,1fr)}}
+/* locations block inside reach */
+.locblock{max-width:820px}
+.locblock .h2{margin-top:14px}

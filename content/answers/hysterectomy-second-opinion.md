@@ -153,7 +153,7 @@ You can, and it is often helpful. Most doctors are comfortable with second opini
 
 ## Consult Dr. Riddhi
 
-If you have been advised a hysterectomy and want to understand your options, bring all your reports. Dr. Riddhi D. Shah, a fellowship-trained laparoscopic gynaecologist, sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. You can [book a second-opinion consultation](/contact/#book).
+If you have been advised a hysterectomy and want to understand your options, bring all your reports. Dr. Riddhi D. Shah, a fellowship-trained laparoscopic gynaecologist, sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a second-opinion consultation](/contact/#book).
 
 ## Related reading
 

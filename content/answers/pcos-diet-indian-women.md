@@ -156,7 +156,7 @@ Many women manage with guidance from their gynaecologist. A dietitian is helpful
 
 ## Consult Dr. Riddhi
 
-If you have PCOS and want a plan that fits your routine, bring a note of what you eat on a typical day. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre in Borivali West. You can [book a visit to plan your PCOS care](/contact/#book).
+If you have PCOS and want a plan that fits your routine, bring a note of what you eat on a typical day. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre in Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a visit to plan your PCOS care](/contact/#book).
 
 ## Related reading
 

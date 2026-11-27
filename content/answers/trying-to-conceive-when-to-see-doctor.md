@@ -145,7 +145,7 @@ The first round of tests can usually be completed within one or two menstrual cy
 
 ## Consult Dr. Riddhi
 
-If you have been trying for a baby for a while, come together as a couple with any previous reports. Dr. Riddhi D. Shah, who holds an Advanced Diploma in ART and Reproductive Medicine from Kiel, Germany, sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. You can [book a fertility check for both partners](/contact/#book).
+If you have been trying for a baby for a while, come together as a couple with any previous reports. Dr. Riddhi D. Shah, who holds an Advanced Diploma in ART and Reproductive Medicine from Kiel, Germany, sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a fertility check for both partners](/contact/#book).
 
 ## Related reading
 

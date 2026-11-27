@@ -146,7 +146,7 @@ Common side effects are pain, redness or swelling at the injection site, mild fe
 
 ## Consult Dr. Riddhi
 
-If you are considering the HPV vaccine as an adult, a short consultation helps decide whether it suits you and which vaccine to choose. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. You can [book an HPV vaccine consultation](/contact/#book).
+If you are considering the HPV vaccine as an adult, a short consultation helps decide whether it suits you and which vaccine to choose. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book an HPV vaccine consultation](/contact/#book).
 
 ## Related reading
 

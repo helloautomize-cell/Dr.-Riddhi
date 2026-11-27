@@ -4,14 +4,16 @@ import { JsonLd, medicalWebPageLd, breadcrumbLd } from "@/lib/schema";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import ContactFx from "@/components/ContactFx";
+import LocationsSwitcher from "@/components/LocationsSwitcher";
 import { site } from "@/lib/site-config";
+import { LOCATIONS, MAIN_LOCATION, hoursLabel } from "@/lib/locations";
 import "./contact.css";
 
 export const metadata: Metadata = pageMeta({
   path: "/contact/",
   title: "Book a consultation | Dr. Riddhi D. Shah, Borivali West",
   description:
-    "Book a gynaecology consultation with Dr. Riddhi D. Shah in Borivali West, Mumbai. Call, WhatsApp or send the booking form. Mon to Fri.",
+    "Book a gynaecology consultation with Dr. Riddhi D. Shah — three locations in Borivali West and Kandivali West, Mumbai. Call, WhatsApp or send the booking form. Mon to Fri.",
 });
 
 export default function ContactPage() {
@@ -19,7 +21,7 @@ export default function ContactPage() {
     <>
       <JsonLd
         data={[
-          medicalWebPageLd({ path: "/contact/", title: "Book a consultation | Dr. Riddhi D. Shah, Borivali West", description: "Book a gynaecology consultation with Dr. Riddhi D. Shah in Borivali West, Mumbai. Call, WhatsApp or send the booking form. Mon to Fri." }),
+          medicalWebPageLd({ path: "/contact/", title: "Book a consultation | Dr. Riddhi D. Shah, Borivali West", description: "Book a gynaecology consultation with Dr. Riddhi D. Shah — three locations in Borivali West and Kandivali West, Mumbai. Call, WhatsApp or send the booking form. Mon to Fri." }),
           breadcrumbLd([{ label: "Home", path: "/" }, { label: "Contact and book" }]),
         ]}
       />
@@ -59,12 +61,22 @@ export default function ContactPage() {
                     <option>Other</option>
                   </select>
                 </div>
+                <div className="fld full">
+                  <label htmlFor="fl">Preferred location</label>
+                  <select id="fl" name="location" defaultValue="main">
+                    {LOCATIONS.map((l) => (
+                      <option key={l.id} value={l.id}>
+                        {l.id === "main" ? `${l.short} main clinic · ${l.area}` : `${l.short} · ${l.area}`}
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 <div className="fld full"><label>Preferred day</label><div className="pick" id="days"></div></div>
                 <div className="fld full">
                   <label>Preferred time</label>
-                  <div className="pick two">
-                    <label><input type="radio" name="slot" value="am" defaultChecked /><span>Morning<small>10 am to 12 pm</small></span></label>
-                    <label><input type="radio" name="slot" value="pm" /><span>Evening<small>4 pm to 6 pm</small></span></label>
+                  <div className="pick two" id="slots">
+                    <label><input type="radio" name="slot" value="600-720" defaultChecked /><span>10 am to 12 pm<small>Morning</small></span></label>
+                    <label><input type="radio" name="slot" value="960-1080" /><span>4 pm to 6 pm<small>Evening</small></span></label>
                   </div>
                 </div>
                 <div className="fld full">
@@ -94,7 +106,7 @@ export default function ContactPage() {
             </div>
             <div className="side2">
               <div className="sc2 rv" style={{ "--d": 3 } as React.CSSProperties}>
-                <span className="live"><span className="dot js-dot"></span><span className="js-live">Opens today at 10 am</span></span>
+                <span className="live"><span className="dot js-dot"></span><span className="js-live">Mon to Fri · 3 locations</span></span>
                 <h2>Prefer to call?</h2>
                 <div className="rows">
                   {site.phones.map((p) => (
@@ -107,9 +119,15 @@ export default function ContactPage() {
                     <span className="ci"><Icon name="i-mail" /></span>
                     <span>{site.email}<small>Reports and general questions</small></span>
                   </a>
+                  {LOCATIONS.map((l) => (
+                    <div key={l.id}>
+                      <span className="ci"><Icon name="i-pin" /></span>
+                      <span>{l.short} · {l.area}<small>{hoursLabel(l)}</small></span>
+                    </div>
+                  ))}
                   <div>
                     <span className="ci"><Icon name="i-clock" /></span>
-                    <span>Mon to Fri · 10 am to 12 pm · 4 pm to 6 pm<small>Saturday and Sunday closed</small></span>
+                    <span>Saturday and Sunday<small>Closed at all locations</small></span>
                   </div>
                 </div>
               </div>
@@ -127,27 +145,26 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="sec visit" id="visit">
+      <section className="sec visit" id="locations">
         <div className="wrap">
           <div className="mapc sr">
             <iframe
-              className="map"
+              className="map js-locmap"
               title="Map: Mumbai Gastro-Liver and Gynaec Centre, Borivali West"
-              src={`https://maps.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=17&hl=en&output=embed`}
+              src={MAIN_LOCATION.embedUrl}
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
               style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
             />
-            <div className="entr"><img src="/images/clinic-entrance.jpg" alt="Clinic entrance" loading="lazy" decoding="async" /><small>Look for this entrance</small></div>
+            <div className="entr js-main-only"><img src="/images/clinic-entrance.jpg" alt="Main clinic entrance" loading="lazy" decoding="async" /><small>Main clinic entrance</small></div>
           </div>
           <div className="vcard sr">
-            <span className="kick">Find the clinic</span>
-            <h2>Mumbai Gastro-Liver and <em>Gynaec</em> Centre</h2>
-            <p className="addr">{site.address}</p>
+            <span className="kick">Consultation locations</span>
+            <h2>Find her <em>near you</em></h2>
+            <LocationsSwitcher />
             <div className="week" id="week"></div>
             <div className="vbtn">
-              <a className="btn b-pink" href={site.mapsUrl} target="_blank" rel="noopener">Get directions <span className="ar"><Icon name="i-arrow" width={16} height={16} /></span></a>
               <Link className="btn b-line" href="/your-first-visit/">Your first visit</Link>
             </div>
           </div>

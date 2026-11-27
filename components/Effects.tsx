@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { istParts, liveStatus, sessionsOn, LOCATIONS } from "@/lib/locations";
 
 /**
  * Shared page behaviours — a faithful port of 04-website-design/site.js.
@@ -44,44 +45,68 @@ export default function Effects() {
     window.addEventListener("scroll", onS, { passive: true });
     onS();
 
-    /* live OPD status (IST) */
-    const now = new Date(
-      new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }),
-    );
-    const d = now.getDay();
-    const mi = now.getHours() * 60 + now.getMinutes();
-    const wk = d >= 1 && d <= 5;
-    const open = wk && ((mi >= 600 && mi < 720) || (mi >= 960 && mi < 1080));
-    let t: string;
-    if (open) t = "Open now · walk in or call";
-    else if (wk && mi < 600) t = "Opens today at 10 am";
-    else if (wk && mi >= 720 && mi < 960) t = "Opens again at 4 pm";
-    else
-      t =
-        d === 5 || d === 6
-          ? "Closed today · opens Monday 10 am"
-          : "Closed now · opens tomorrow 10 am";
-    $$(".js-live").forEach((e) => (e.textContent = t));
-    $$(".js-dot").forEach((e) => e.classList.toggle("open", open));
+    /* live status — which location she is at now, or where she consults next.
+       All session data comes from lib/locations.ts (minutes from midnight IST). */
+    const { day: todayDay, minutes: nowMin } = istParts();
+    const status = liveStatus(todayDay, nowMin);
+    $$(".js-live").forEach((e) => (e.textContent = status.text));
+    $$(".js-dot").forEach((e) => e.classList.toggle("open", status.open));
 
-    /* week chart */
+    /* week chart — all three locations per day, colour-coded lanes */
     const wk2 = $("#week");
     if (wk2) {
       const D = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-      const ti = (d + 6) % 7;
+      const ti = (todayDay + 6) % 7;
       const pct = (m: number) => (((m - 480) / 720) * 100).toFixed(2) + "%";
-      wk2.innerHTML =
-        D.map(
-          (n, i) =>
-            `<div class="r ${i === ti ? "today" : ""}"><span>${n}</span><div class="bar">${
-              i < 5
-                ? `<i style="left:${pct(600)};width:calc(${pct(720)} - ${pct(600)})"></i><i style="left:${pct(960)};width:calc(${pct(1080)} - ${pct(960)})"></i>`
-                : "<em>Closed</em>"
-            }</div></div>`,
+      const LANE_H = 6;
+      const LANE_GAP = 3;
+      const laneTop = (laneIdx: number) => 3 + laneIdx * (LANE_H + LANE_GAP);
+      const rows = D.map((n, i) => {
+        const dow = (i + 1) % 7; // Mon=1 … Sun=0
+        const segments = LOCATIONS.map((loc, laneIdx) =>
+          sessionsOn(loc, dow)
+            .map(
+              (s) =>
+                `<i class="lane" style="left:${pct(s.start)};width:calc(${pct(s.end)} - ${pct(s.start)});top:${laneTop(laneIdx)}px;height:${LANE_H}px;background:${loc.color}"></i>`,
+            )
+            .join(""),
+        ).join("");
+        const closed = segments.trim() === "";
+        return `<div class="r ${i === ti ? "today" : ""}"><span>${n}</span><div class="bar">${closed ? "<em>Closed</em>" : segments}</div></div>`;
+      }).join("");
+      const legend =
+        '<div class="wkey">' +
+        LOCATIONS.map(
+          (loc) =>
+            `<span><i style="background:${loc.color}"></i>${loc.short} · ${loc.areaShort}</span>`,
         ).join("") +
-        '<div class="ax"><span>8 am</span><span>12 pm</span><span>4 pm</span><span>8 pm</span></div>';
+        "</div>";
+      wk2.innerHTML =
+        rows +
+        '<div class="ax"><span>8 am</span><span>12 pm</span><span>4 pm</span><span>8 pm</span></div>' +
+        legend;
       wk2.classList.add("io");
     }
+
+    /* location switcher — swap the embedded map and main-clinic entrance photo
+       when a different location tab is picked (progressive enhancement; the
+       panels themselves switch in pure CSS) */
+    const locInputs = $$<HTMLInputElement>(".ltab input[data-loc]");
+    const onLocPick = () => {
+      const picked = locInputs.find((x) => x.checked);
+      if (!picked) return;
+      const panel = $(`.lpanel[data-loc="${picked.dataset.loc}"]`) as HTMLElement | null;
+      const frame = $(".js-locmap") as HTMLIFrameElement | null;
+      if (panel && frame) {
+        const { embed, name } = panel.dataset;
+        if (embed) frame.src = embed;
+        if (name) frame.title = `Map: ${name}`;
+      }
+      $$<HTMLElement>(".js-main-only").forEach(
+        (el) => (el.hidden = picked.dataset.loc !== "main"),
+      );
+    };
+    locInputs.forEach((x) => x.addEventListener("change", onLocPick));
 
     /* reveal: anything with .sr or .io gets .in once visible */
     const io = new IntersectionObserver(
@@ -132,6 +157,7 @@ export default function Effects() {
       $("#sheetX")?.removeEventListener("click", onClose);
       sheetLinks.forEach((a) => a.removeEventListener("click", onClose));
       window.removeEventListener("scroll", onS);
+      locInputs.forEach((x) => x.removeEventListener("change", onLocPick));
       io.disconnect();
       so?.disconnect();
       document.body.classList.remove("on-load");

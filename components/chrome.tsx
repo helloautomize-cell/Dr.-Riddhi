@@ -4,6 +4,7 @@ import { site } from "@/lib/site-config";
 import { NAV, BOOK_HREF } from "@/lib/nav";
 import { TREATMENTS } from "@/lib/treatments";
 import { waLink } from "@/lib/whatsapp";
+import { LOCATIONS, hoursLabel } from "@/lib/locations";
 import Icon from "./Icon";
 import NavLinks from "./NavLinks";
 import CookieSettingsLink from "./CookieSettingsLink";
@@ -32,8 +33,13 @@ export function Top({ active, dark = false }: { active?: string; dark?: boolean 
       <div className="util">
         <div className="wrap">
           <span className="hrs">
-            <Icon id="i-clock" />
-            {site.opd.label}
+            <Link
+              href="/your-first-visit/#locations"
+              style={{ display: "inline-flex", alignItems: "center", gap: 8, textDecoration: "none" }}
+            >
+              <Icon id="i-clock" />
+              Mon to Fri · Borivali W &amp; Kandivali W
+            </Link>
           </span>
           <span className="hs">
             <Icon id="i-phone" />
@@ -166,7 +172,7 @@ export function FinalCTA() {
           <h2 style={{ marginTop: 18 }}>
             Your questions, <em>answered calmly.</em>
           </h2>
-          <p>{site.opd.labelShort} · {site.area}</p>
+          <p>Monday to Friday at three locations — Borivali West and Kandivali West.</p>
           <div className="cta">
             <Link className="btn b-pink" href={BOOK_HREF}>
               Book a consultation
@@ -206,6 +212,20 @@ export function Footer() {
                 YouTube
               </a>
             </div>
+          </div>
+          <div>
+            <h4>Consulting locations</h4>
+            <ul className="floc">
+              {LOCATIONS.map((l) => (
+                <li key={l.id}>
+                  <Link href="/your-first-visit/#locations">
+                    <b>{l.short} · {l.area}</b>
+                    <span>{hoursLabel(l)}</span>
+                  </Link>
+                </li>
+              ))}
+              <li><span className="fclosed">Saturday and Sunday closed</span></li>
+            </ul>
           </div>
           <div>
             <h4>Treatments</h4>

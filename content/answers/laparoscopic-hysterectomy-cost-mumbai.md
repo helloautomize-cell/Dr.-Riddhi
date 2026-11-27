@@ -139,7 +139,7 @@ Usually not in terms of eligibility, as policies generally cover laparoscopic, v
 
 ## Consult Dr. Riddhi
 
-If you are considering a hysterectomy, a consultation confirms whether it is the right treatment and gives you a clear estimate. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. You can [book a consultation for a cost estimate](/contact/#book).
+If you are considering a hysterectomy, a consultation confirms whether it is the right treatment and gives you a clear estimate. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a consultation for a cost estimate](/contact/#book).
 
 ## Related reading
 

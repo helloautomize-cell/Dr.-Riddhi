@@ -167,7 +167,7 @@ They often do in the late thirties and forties, as ovulation becomes less regula
 
 ## Consult Dr. Riddhi
 
-If your periods have become heavier over the last few months, bring your pad count and any old scans to your visit. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. You can [request an appointment online](/contact/#book) or WhatsApp {phone}.
+If your periods have become heavier over the last few months, bring your pad count and any old scans to your visit. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [request an appointment online](/contact/#book) or WhatsApp {phone}.
 
 ## Related reading
 

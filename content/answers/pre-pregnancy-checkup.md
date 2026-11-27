@@ -162,7 +162,7 @@ The consultation itself usually takes 20 to 30 minutes. Blood test results retur
 
 ## Consult Dr. Riddhi
 
-If you are planning a pregnancy in the coming months, a pre-pregnancy visit is a good first step. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West, Monday to Friday. You can [book a pre-pregnancy consultation](/contact/#book).
+If you are planning a pregnancy in the coming months, a pre-pregnancy visit is a good first step. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West, Monday to Friday. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a pre-pregnancy consultation](/contact/#book).
 
 ## Related reading
 

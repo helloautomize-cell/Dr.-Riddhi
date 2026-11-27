@@ -144,7 +144,7 @@ Yes, both can occur in teenagers. Irregular periods are common in the first two 
 
 ## Consult Dr. Riddhi
 
-If your scan mentions cysts or polycystic ovaries and you are unsure what it means, bring the report to your visit. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. You can [book a consultation to clarify your report](/contact/#book).
+If your scan mentions cysts or polycystic ovaries and you are unsure what it means, bring the report to your visit. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a consultation to clarify your report](/contact/#book).
 
 ## Related reading
 

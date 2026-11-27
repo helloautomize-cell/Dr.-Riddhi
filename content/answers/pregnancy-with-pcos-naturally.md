@@ -147,7 +147,7 @@ No. Most women with PCOS conceive with lifestyle change or ovulation tablets. IV
 
 ## Consult Dr. Riddhi
 
-If you have PCOS and plan to start a family, a pre-conception visit helps you begin with the right tests and plan. Dr. Riddhi D. Shah, who holds an Advanced Diploma in ART and Reproductive Medicine from Kiel, Germany, sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. You can [book a pre-conception PCOS visit](/contact/#book).
+If you have PCOS and plan to start a family, a pre-conception visit helps you begin with the right tests and plan. Dr. Riddhi D. Shah, who holds an Advanced Diploma in ART and Reproductive Medicine from Kiel, Germany, sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a pre-conception PCOS visit](/contact/#book).
 
 ## Related reading
 

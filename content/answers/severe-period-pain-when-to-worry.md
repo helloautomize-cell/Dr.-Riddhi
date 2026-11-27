@@ -162,7 +162,7 @@ No. Many women with severe pain have primary dysmenorrhoea with no disease. Endo
 
 ## Consult Dr. Riddhi
 
-If period pain is costing you days every month, a single assessment can change that. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre on S.V. Road, Borivali West. You can [book a period-pain consultation](/contact/#book) or call +91 98339 93119.
+If period pain is costing you days every month, a single assessment can change that. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre on S.V. Road, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a period-pain consultation](/contact/#book) or call +91 98339 93119.
 
 ## Related reading
 

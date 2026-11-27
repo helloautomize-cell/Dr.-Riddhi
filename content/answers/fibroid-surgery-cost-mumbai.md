@@ -159,7 +159,7 @@ Usually not. The consultation, any scans and blood tests done before admission a
 
 ## Consult Dr. Riddhi
 
-If you are planning fibroid surgery, a consultation helps confirm whether you need it and which procedure suits you. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West, and the clinic helps with admission steps at empanelled hospitals. You can [ask for a written estimate at your consultation](/contact/#book).
+If you are planning fibroid surgery, a consultation helps confirm whether you need it and which procedure suits you. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West, and the clinic helps with admission steps at empanelled hospitals. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [ask for a written estimate at your consultation](/contact/#book).
 
 ## Related reading
 

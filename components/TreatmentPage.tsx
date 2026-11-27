@@ -157,10 +157,10 @@ export default function TreatmentPage({
             <div className="bookc">
               <span className="live">
                 <span className="dot js-dot"></span>
-                <span className="js-live">Opens today at 10 am</span>
+                <span className="js-live">Mon to Fri · 3 locations</span>
               </span>
               <b>Book a visit</b>
-              <p>{site.opd.label}</p>
+              <p>Mon to Fri · Borivali West and Kandivali West</p>
               <Link className="btn b-pink" href={BOOK_HREF}>
                 Book now
               </Link>

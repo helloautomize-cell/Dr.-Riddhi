@@ -1,6 +1,8 @@
 /**
  * FAQ content from the approved faqs.html design.
  */
+import { LOCATIONS, hoursLabelLong } from "./locations";
+
 export interface FaqItem {
   q: string;
   a: string;
@@ -12,12 +14,22 @@ export interface FaqGroup {
   items: FaqItem[];
 }
 
+/** "Where can I consult Dr. Riddhi?" — answer generated from lib/locations. */
+export const WHERE_CONSULT_FAQ: FaqItem = {
+  q: "Where can I consult Dr. Riddhi?",
+  a:
+    "At three locations, Monday to Friday. " +
+    LOCATIONS.map((l) => `${l.fullName}, ${l.area} — ${hoursLabelLong(l)}`).join(". ") +
+    ". Choose whichever is nearer when you book; the Your first visit page has maps and directions for each. Saturday and Sunday are closed.",
+};
+
 export const FAQS: FaqGroup[] = [
   {
     key: "visit",
     label: "Your visit",
     icon: "c-ask",
     items: [
+      WHERE_CONSULT_FAQ,
       { q: "Can I talk about something embarrassing?", a: "Yes. Nothing you bring up is unusual for a gynaecologist. The consultation room is private, and you can ask for a female attendant during any examination." },
       { q: "Do I need an appointment?", a: "Booking is best so you are seen on time. Walk-ins are seen when there is a free slot. Call or WhatsApp to check." },
       { q: "What should I bring?", a: "Old reports and scans, a list of medicines you take, and the date your last period started." },
@@ -72,6 +84,7 @@ export const FAQ_TOTAL = FAQS.reduce((a, g) => a + g.items.length, 0);
  * Single source for the accordion markup, FAQPage schema and llms-full.txt.
  */
 export const HOME_FAQS: FaqItem[] = [
+  WHERE_CONSULT_FAQ,
   { q: "Can I talk about something embarrassing?", a: "Yes. Nothing you bring up is unusual for a gynaecologist. The consultation room is private, and you can ask for a female attendant during any examination." },
   { q: "Do I need to come on a certain day of my cycle?", a: "For most visits, no. For some scans or tests a specific day helps. When you book, mention why you are coming and the clinic will tell you the best day." },
   { q: "What should I bring?", a: "Old reports and scans, a list of medicines you take, and the date your last period started." },

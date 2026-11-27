@@ -149,7 +149,7 @@ Some cysts, particularly functional cysts that produce hormones, can delay or ch
 
 ## Consult Dr. Riddhi
 
-If a cyst was found on your scan, bring the report and images to your visit. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, S.V. Road, Borivali West, Monday to Friday. You can [book a consultation with your scan report](/contact/#book).
+If a cyst was found on your scan, bring the report and images to your visit. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, S.V. Road, Borivali West, Monday to Friday. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a consultation with your scan report](/contact/#book).
 
 ## Related reading
 

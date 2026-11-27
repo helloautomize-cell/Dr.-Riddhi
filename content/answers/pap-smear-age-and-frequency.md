@@ -162,7 +162,7 @@ Liquid-based cytology reduces unsatisfactory samples and allows HPV testing from
 
 ## Consult Dr. Riddhi
 
-If you are due for screening or are not sure when you were last tested, a Pap smear takes only a few minutes. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre on S.V. Road, Borivali West, in a private room with a female attendant available. You can [book a Pap smear](/contact/#book).
+If you are due for screening or are not sure when you were last tested, a Pap smear takes only a few minutes. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre on S.V. Road, Borivali West, in a private room with a female attendant available. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a Pap smear](/contact/#book).
 
 ## Related reading
 

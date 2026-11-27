@@ -2,34 +2,76 @@
 import { useEffect } from "react";
 import { validateBooking } from "@/lib/booking";
 import { bookingWhatsappUrl } from "@/lib/whatsapp";
+import {
+  LOCATIONS,
+  MAIN_LOCATION,
+  consultingDays,
+  sessionsOn,
+  fmtRangeLong,
+  type ConsultingLocation,
+} from "@/lib/locations";
 
-/** Contact page — weekday day-picks + booking form → prefilled WhatsApp message. */
+/** Contact page — location-aware day/slot picks + booking form → prefilled WhatsApp message. */
 export default function ContactFx() {
   useEffect(() => {
     const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector(s) as T | null;
 
-    /* next 8 weekdays as day picks */
-    const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
-    const out: Date[] = [];
-    const dt = new Date(now);
-    while (out.length < 8) {
-      const w = dt.getDay();
-      if (w >= 1 && w <= 5) out.push(new Date(dt));
-      dt.setDate(dt.getDate() + 1);
-    }
     const W = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const days = $("#days");
-    if (days) {
-      days.innerHTML = out
+    const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+
+    const daysBox = $("#days");
+    const slotsBox = $("#slots");
+    const locSel = $("#fl") as HTMLSelectElement | null;
+
+    const currentLoc = (): ConsultingLocation =>
+      LOCATIONS.find((l) => l.id === locSel?.value) ?? MAIN_LOCATION;
+
+    /* next 8 dates the chosen location consults on (IST) */
+    const buildDays = () => {
+      if (!daysBox) return;
+      const valid = consultingDays(currentLoc());
+      const out: Date[] = [];
+      const dt = new Date(now);
+      while (out.length < 8) {
+        if (valid.includes(dt.getDay())) out.push(new Date(dt));
+        dt.setDate(dt.getDate() + 1);
+      }
+      daysBox.innerHTML = out
         .map(
           (x, i) =>
             `<label><input type="radio" name="day" value="${x.toDateString()}" ${i === 0 ? "checked" : ""}><span style="flex-direction:column;padding:8px 14px">${
               i === 0 && x.getDate() === now.getDate() ? "Today" : W[x.getDay()]
-            }<small>${x.getDate()} ${M[x.getMonth()]}</small></span></label>`
+            }<small>${x.getDate()} ${M[x.getMonth()]}</small></span></label>`,
         )
         .join("");
-    }
+    };
+
+    /* slots for the chosen location on the currently picked day */
+    const buildSlots = () => {
+      if (!slotsBox) return;
+      const loc = currentLoc();
+      const picked = daysBox?.querySelector<HTMLInputElement>('input[name="day"]:checked');
+      const dow = picked ? new Date(picked.value).getDay() : consultingDays(loc)[0];
+      const part = (start: number) => (start < 720 ? "Morning" : start < 960 ? "Afternoon" : "Evening");
+      slotsBox.innerHTML = sessionsOn(loc, dow)
+        .map(
+          (s, i) =>
+            `<label><input type="radio" name="slot" value="${s.start}-${s.end}" ${i === 0 ? "checked" : ""}><span>${fmtRangeLong(s.start, s.end)}<small>${part(s.start)}</small></span></label>`,
+        )
+        .join("");
+    };
+
+    const rebuild = () => {
+      buildDays();
+      buildSlots();
+    };
+    rebuild();
+    locSel?.addEventListener("change", rebuild);
+    const onDayChange = (e: Event) => {
+      if ((e.target as HTMLInputElement).name === "day") buildSlots();
+    };
+    daysBox?.addEventListener("change", onDayChange);
 
     const bf = $("#bf") as HTMLFormElement | null;
     if (!bf) return;
@@ -50,12 +92,16 @@ export default function ContactFx() {
       const checked = (name: string) =>
         ((bf.querySelector(`input[name="${name}"]:checked`)?.closest("label") as HTMLElement | null)?.innerText ?? "").replace(/\s+/g, " ").trim();
       const consentEl = bf.querySelector<HTMLInputElement>(".consent input");
+      const loc = currentLoc();
       const values = {
         name: str("name"),
         phone: str("phone"),
         reason: str("reason"),
+        location: loc.id,
+        locationLabel: `${loc.short} · ${loc.area}`,
         day: str("day"),
         dayLabel: checked("day"),
+        slot: str("slot"),
         slotLabel: checked("slot"),
         msg: str("msg"),
         consent: !!consentEl?.checked,
@@ -113,6 +159,8 @@ export default function ContactFx() {
     return () => {
       bf.removeEventListener("submit", onSubmit);
       $("#edit-details")?.removeEventListener("click", onEdit);
+      locSel?.removeEventListener("change", rebuild);
+      daysBox?.removeEventListener("change", onDayChange);
     };
   }, []);
   return null;

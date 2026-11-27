@@ -150,7 +150,7 @@ Often yes. After an IVF pregnancy is confirmed and the early weeks are stable, m
 
 ## Consult Dr. Riddhi
 
-If you are unsure where to begin, a first fertility consultation for both partners will give you a clear plan. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. You can [book a first fertility consultation](/contact/#book).
+If you are unsure where to begin, a first fertility consultation for both partners will give you a clear plan. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a first fertility consultation](/contact/#book).
 
 ## Related reading
 

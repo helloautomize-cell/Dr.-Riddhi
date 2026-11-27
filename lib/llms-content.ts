@@ -1,4 +1,5 @@
 import { site } from "./site-config";
+import { LOCATIONS, hoursLabel, hoursLabelLong } from "./locations";
 import { TREATMENTS } from "./treatments";
 import { TREATMENT_PAGES, PCOS_LEAD } from "./treatment-pages";
 import { LEGAL_PAGES } from "./legal-content";
@@ -123,7 +124,16 @@ const faqs = (items: FaqItem[]) =>
 
 const H1 = `# ${site.doctor} — ${site.role}, ${site.area}, ${site.city}`;
 
-const SUMMARY = `> Plain-language women's health from ${site.doctor} (${site.qualifications}), practising at ${site.clinic} (${site.clinicShort}) in ${site.area}, ${site.city}. All medical content is written and reviewed by the doctor; it is educational and does not replace a consultation.`;
+const SUMMARY = `> Plain-language women's health from ${site.doctor} (${site.qualifications}), consulting at three locations in Borivali West and Kandivali West, ${site.city}: ${LOCATIONS.map((l) => `${l.fullName} (${l.area})`).join(", ")}. All medical content is written and reviewed by the doctor; it is educational and does not replace a consultation.`;
+
+/** One markdown list item per consultation location, with hours and map link. */
+const locationLines = (withGeo = false) =>
+  LOCATIONS.map(
+    (l) =>
+      `- ${l.fullName}, ${l.area}${l.id === "main" ? " (main clinic)" : ""} — ${hoursLabelLong(l)} (IST). Map: ${l.mapsUrl}${withGeo ? ` (${l.geo.lat}, ${l.geo.lng})` : ""}`,
+  ).join("\n");
+
+const locationsInline = LOCATIONS.map((l) => `${l.short}, ${l.area} (${hoursLabel(l)})`).join("; ");
 
 /** The llms.txt index — concise link map, per the llms.txt convention. */
 export function llmsIndex(): string {
@@ -131,20 +141,24 @@ export function llmsIndex(): string {
 
 ${SUMMARY}
 
-Practice details: ${site.addressShort}. Open ${site.opd.label} (IST). Call or WhatsApp ${site.phones
+Practice details: consultations at three locations, Monday to Friday — ${locationsInline}. Saturday and Sunday closed. Call or WhatsApp ${site.phones
     .map((p) => p.label)
     .join(" / ")} to book. Full page content in one file: ${url("/llms-full.txt")}
 
 ## Key facts
 
 - Doctor: ${site.doctor}, ${site.role} (${site.qualifications}); Maharashtra Medical Council Reg. No. ${site.registration}
-- Practice: ${site.clinic}, ${site.area}, ${site.city}
+- Practice: three consultation locations in Borivali West and Kandivali West, ${site.city} — main clinic ${site.clinic}, ${site.area}
 - Cares for: period problems, PCOS and PCOD, endometriosis, fibroids and ovarian cysts, planning a pregnancy and fertility checks for couples, Pap smear and HPV vaccination, vaginal infections, menopause, and keyhole surgery (laparoscopy and hysteroscopy)
 - Training: DNB (Obstetrics and Gynaecology), FMAS (minimal access surgery), Advanced Diploma in ART and Reproductive Medicine (Kiel, Germany)
 - Languages: ${(site.languages ?? []).join(", ")}
 - Patients come from: Borivali, Kandivali, Dahisar, Malad, Goregaon, Mira Road and Bhayandar
 - Consultation fee: shared at the time of booking
-- Directions (Google Business Profile): ${site.mapsUrl}
+- Directions (main clinic, Google Business Profile): ${site.mapsUrl}
+
+## Consultation locations
+
+${locationLines()}
 
 ## Words patients use (English, Hindi, Marathi, Gujarati)
 
@@ -198,10 +212,8 @@ ${SUMMARY}
 
 - Doctor: ${site.doctor} — ${site.qualifications} — ${site.role}
 - Registration: Maharashtra Medical Council, Reg. No. ${site.registration}
-- Clinic: ${site.clinic} (${site.clinicShort})
-- Address: ${site.address}
-- Map: ${site.mapsUrl} (${site.geo.lat}, ${site.geo.lng})
-- Hours: ${site.opd.labelShort} (IST)
+- Consultation locations (Monday to Friday; Saturday and Sunday closed):
+${locationLines(true)}
 - Phone: ${site.phones.map((p) => p.label).join(", ")}
 - WhatsApp: https://wa.me/${site.whatsappNumber}
 - Email: ${site.email}
@@ -219,7 +231,7 @@ Questions answered on the page:
 ${faqs(HOME_FAQS)}`,
     `## About — ${url("/about/")}
 
-${site.doctor}, ${site.qualifications}, MMC Reg. No. ${site.registration}. Training: MBBS (Pravara Institute of Medical Sciences, Loni, 2017); DNB residency at Dr Babasaheb Ambedkar Memorial Hospital, Central Railway, Byculla (2018-21); DNB Obstetrics and Gynaecology (National Board of Examinations, New Delhi, 2020); laparoscopic surgery fellowship at Womens Hospital, Khar (2021-22); FMAS (Fellowship in Minimal Access Surgery); Registrar at Dr Babasaheb Ambedkar Municipal General Hospital, Kandivali (2022); operative laparoscopy training at Pandit Hospital (2022); Advanced Diploma in ART and Reproductive Medicine (University Hospital Schleswig-Holstein, Kiel, Germany, 2023); Gynaecologist at Cloudnine Hospital, Malad West, Mumbai (2024-25). First prize for best paper in High Risk Obstetrics, 48th Annual Conference of MOGS (February 2020), and first-author research in the Indian Journal of Obstetrics and Gynecology. She practises at ${site.clinic}, ${site.area}, Monday to Friday.`,
+${site.doctor}, ${site.qualifications}, MMC Reg. No. ${site.registration}. Training: MBBS (Pravara Institute of Medical Sciences, Loni, 2017); DNB residency at Dr Babasaheb Ambedkar Memorial Hospital, Central Railway, Byculla (2018-21); DNB Obstetrics and Gynaecology (National Board of Examinations, New Delhi, 2020); laparoscopic surgery fellowship at Womens Hospital, Khar (2021-22); FMAS (Fellowship in Minimal Access Surgery); Registrar at Dr Babasaheb Ambedkar Municipal General Hospital, Kandivali (2022); operative laparoscopy training at Pandit Hospital (2022); Advanced Diploma in ART and Reproductive Medicine (University Hospital Schleswig-Holstein, Kiel, Germany, 2023); Gynaecologist at Cloudnine Hospital, Malad West, Mumbai (2024-25). First prize for best paper in High Risk Obstetrics, 48th Annual Conference of MOGS (February 2020), and first-author research in the Indian Journal of Obstetrics and Gynecology. She consults at three locations, Monday to Friday: ${locationsInline}.`,
     `## Treatments — ${url("/treatments/")}
 
 Hub page listing all areas of care, grouped as: periods and hormones; lumps and growths; pregnancy plans; screening and everyday care; later life; keyhole surgery.`,
@@ -297,7 +309,7 @@ ${FAQS.map(
 ).join("\n\n")}`,
     `## Contact and booking — ${url("/contact/")}
 
-Booking form (name, mobile number, reason for visit, preferred day and time). The clinic calls or WhatsApps back to confirm — nothing is booked until they do. Also on the page: phone numbers, WhatsApp, email, address, a map and the clinic entrance photo.`,
+Booking form (name, mobile number, reason for visit, preferred location, preferred day and time). The patient picks one of the three consultation locations; the form then offers only the days and times she consults there. The clinic calls or WhatsApps back to confirm — nothing is booked until they do. Also on the page: phone numbers, WhatsApp, email, the location switcher with addresses, hours and directions for all three locations, a map and the clinic entrance photo.`,
     `## Legal and trust
 
 ${LEGAL_LINKS.map((p) => `### ${p.title} — ${url(p.path)}\n\n${p.desc}`).join("\n\n")}`,

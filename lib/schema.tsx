@@ -1,9 +1,18 @@
 import { site } from "./site-config";
 import { videoPoster, videoSrc, type SiteVideo } from "./videos";
+import { LOCATIONS, openingHoursSpec, type ConsultingLocation } from "./locations";
 
 export const CLINIC_ID = `${site.url}/#clinic`;
 export const SITE_ID = `${site.url}/#website`;
 export const DOCTOR_ID = `${site.url}/#physician`;
+
+/** Stable entity ids for each consultation location. The main clinic keeps
+ *  the historical #clinic id so existing references never break. */
+export const CLINIC_IDS: Record<ConsultingLocation["id"], string> = {
+  main: CLINIC_ID,
+  khms: `${site.url}/#clinic-khms`,
+  gsm: `${site.url}/#clinic-gsm`,
+};
 
 /** MMC registration as a schema.org PropertyValue. */
 const mmcIdentifier = {
@@ -12,89 +21,101 @@ const mmcIdentifier = {
   value: site.registration,
 };
 
-/** Physician + MedicalClinic entity: the practice itself. */
-export function physicianClinicLd() {
+/** One MedicalClinic entity per consultation location. */
+function medicalClinicLd(loc: ConsultingLocation) {
+  const isMain = loc.id === "main";
   return {
-    "@context": "https://schema.org",
-    "@type": ["Physician", "MedicalClinic"],
-    "@id": CLINIC_ID,
-    name: `${site.doctor} - ${site.clinic}`,
-    description: `${site.role} at ${site.clinic}, ${site.area}, ${site.city}. Periods, PCOS, pregnancy plans, menopause and keyhole surgery.`,
-    url: `${site.url}/`,
-    image: `${site.url}/images/profile.webp`,
-    identifier: mmcIdentifier,
+    "@type": "MedicalClinic",
+    "@id": CLINIC_IDS[loc.id],
+    name: isMain ? `${site.doctor} - ${loc.fullName}` : loc.fullName,
+    ...(isMain
+      ? {
+          description: `${site.role} at ${loc.fullName}, ${loc.area}, ${site.city}. Periods, PCOS, pregnancy plans, menopause and keyhole surgery.`,
+          url: `${site.url}/`,
+          image: `${site.url}/images/profile.webp`,
+          email: site.email,
+          priceRange: "₹₹",
+          sameAs: [loc.mapsUrl, site.socials.instagram, site.socials.youtube],
+          isAcceptingNewPatients: true,
+          availableLanguage: site.languages ?? ["English", "Hindi"],
+          areaServed: ["Borivali", "Kandivali", "Dahisar", "Malad", "Goregaon", "Mira Road", "Bhayandar", "Mumbai"].map((name) => ({ "@type": "Place", name })),
+          availableService: [
+            "Gynaecology consultation",
+            "Laparoscopic surgery",
+            "Hysteroscopic surgery",
+            "PCOS and period care",
+            "Endometriosis treatment",
+            "Fibroid and ovarian cyst treatment",
+            "Preconception and fertility evaluation",
+            "Pap smear and HPV vaccination",
+            "Menopause care",
+          ].map((name) => ({ "@type": "MedicalProcedure", name })),
+          founder: { "@id": DOCTOR_ID },
+        }
+      : {
+          description: `Consultation location of ${site.doctor}, ${site.role} — ${loc.area}.`,
+          url: `${site.url}/your-first-visit/#locations`,
+        }),
+    identifier: isMain ? mmcIdentifier : undefined,
     telephone: site.phones[0].label,
-    email: site.email,
-    priceRange: "₹₹",
+    medicalSpecialty: ["Gynecologic", "Obstetric"],
     address: {
       "@type": "PostalAddress",
-      streetAddress: "A-wing 301/302, Swastik Building, S.V. Road, Dattani Nagar",
-      addressLocality: "Borivali West",
+      streetAddress: isMain
+        ? "A-wing 301/302, Swastik Building, S.V. Road, Dattani Nagar"
+        : loc.address.replace(/, Mumbai.*$/, ""),
+      addressLocality: loc.area,
       addressRegion: "Maharashtra",
-      postalCode: site.pincode,
+      postalCode: loc.pincode,
       addressCountry: "IN",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: site.geo.lat,
-      longitude: site.geo.lng,
+      latitude: loc.geo.lat,
+      longitude: loc.geo.lng,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "10:00",
-        closes: "12:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "16:00",
-        closes: "18:00",
-      },
-    ],
-    hasMap: site.mapsUrl,
-    sameAs: [site.mapsUrl, site.socials.instagram, site.socials.youtube],
-    medicalSpecialty: ["Gynecologic", "Obstetric"],
-    isAcceptingNewPatients: true,
-    availableLanguage: site.languages ?? ["English", "Hindi"],
-    areaServed: ["Borivali", "Kandivali", "Dahisar", "Malad", "Goregaon", "Mira Road", "Bhayandar", "Mumbai"].map((name) => ({ "@type": "Place", name })),
-    availableService: [
-      "Gynaecology consultation",
-      "Laparoscopic surgery",
-      "Hysteroscopic surgery",
-      "PCOS and period care",
-      "Endometriosis treatment",
-      "Fibroid and ovarian cyst treatment",
-      "Preconception and fertility evaluation",
-      "Pap smear and HPV vaccination",
-      "Menopause care",
-    ].map((name) => ({ "@type": "MedicalProcedure", name })),
-    founder: {
-      "@type": ["Physician", "Person"],
-      "@id": DOCTOR_ID,
-      name: site.doctor,
-      jobTitle: site.role,
-      image: `${site.url}/images/profile.webp`,
-      url: `${site.url}/about/`,
-      identifier: mmcIdentifier,
-      medicalSpecialty: ["Gynecologic", "Obstetric"],
-      knowsLanguage: site.languages ?? ["English", "Hindi"],
-      knowsAbout: ["PCOS", "endometriosis", "uterine fibroids", "ovarian cysts", "laparoscopy", "hysteroscopy", "preconception care", "fertility evaluation", "cervical cancer screening", "HPV vaccination", "menopause"],
-      hasCredential: [
-        { "@type": "EducationalOccupationalCredential", name: "MBBS", credentialCategory: "degree" },
-        { "@type": "EducationalOccupationalCredential", name: "DNB (Obstetrics and Gynaecology)", credentialCategory: "degree", recognizedBy: { "@type": "Organization", name: "National Board of Examinations, New Delhi" } },
-        { "@type": "EducationalOccupationalCredential", name: "FMAS (Fellowship in Minimal Access Surgery)", credentialCategory: "fellowship" },
-        { "@type": "EducationalOccupationalCredential", name: "Advanced Diploma in ART and Reproductive Medicine", credentialCategory: "diploma", recognizedBy: { "@type": "Organization", name: "University Hospital Schleswig-Holstein, Kiel, Germany" } },
-      ],
-      alumniOf: [
-        { "@type": "CollegeOrUniversity", name: "Pravara Institute of Medical Sciences, Loni" },
-        { "@type": "Hospital", name: "Dr Babasaheb Ambedkar Memorial Hospital, Central Railway, Byculla" },
-      ],
-      award: "First prize, best paper in High Risk Obstetrics, 48th Annual Conference of MOGS (2020)",
-      sameAs: [site.socials.instagram, site.socials.youtube],
-    },
+    openingHoursSpecification: openingHoursSpec(loc),
+    hasMap: loc.mapsUrl,
   };
+}
+
+/** The physician herself, linked to every place she consults. */
+function physicianPersonLd() {
+  return {
+    "@type": ["Physician", "Person"],
+    "@id": DOCTOR_ID,
+    name: site.doctor,
+    jobTitle: site.role,
+    image: `${site.url}/images/profile.webp`,
+    url: `${site.url}/about/`,
+    identifier: mmcIdentifier,
+    medicalSpecialty: ["Gynecologic", "Obstetric"],
+    knowsLanguage: site.languages ?? ["English", "Hindi"],
+    knowsAbout: ["PCOS", "endometriosis", "uterine fibroids", "ovarian cysts", "laparoscopy", "hysteroscopy", "preconception care", "fertility evaluation", "cervical cancer screening", "HPV vaccination", "menopause"],
+    hasCredential: [
+      { "@type": "EducationalOccupationalCredential", name: "MBBS", credentialCategory: "degree" },
+      { "@type": "EducationalOccupationalCredential", name: "DNB (Obstetrics and Gynaecology)", credentialCategory: "degree", recognizedBy: { "@type": "Organization", name: "National Board of Examinations, New Delhi" } },
+      { "@type": "EducationalOccupationalCredential", name: "FMAS (Fellowship in Minimal Access Surgery)", credentialCategory: "fellowship" },
+      { "@type": "EducationalOccupationalCredential", name: "Advanced Diploma in ART and Reproductive Medicine", credentialCategory: "diploma", recognizedBy: { "@type": "Organization", name: "University Hospital Schleswig-Holstein, Kiel, Germany" } },
+    ],
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "Pravara Institute of Medical Sciences, Loni" },
+      { "@type": "Hospital", name: "Dr Babasaheb Ambedkar Memorial Hospital, Central Railway, Byculla" },
+    ],
+    award: "First prize, best paper in High Risk Obstetrics, 48th Annual Conference of MOGS (2020)",
+    sameAs: [site.socials.instagram, site.socials.youtube],
+    worksFor: LOCATIONS.map((l) => ({ "@id": CLINIC_IDS[l.id] })),
+  };
+}
+
+/**
+ * Practice graph: one Physician entity linked to three MedicalClinic
+ * entities (main clinic + KHMS + GSM), each with its own address, geo
+ * and openingHoursSpecification. Returned as a flat array — spread it
+ * into the JsonLd data list.
+ */
+export function physicianClinicLd() {
+  return [physicianPersonLd(), ...LOCATIONS.map(medicalClinicLd)];
 }
 
 export function webSiteLd() {

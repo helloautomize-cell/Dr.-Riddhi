@@ -15,3 +15,4 @@ audit/
 image-source/
 image-meta/
 AGENTS.md
+.vercel/

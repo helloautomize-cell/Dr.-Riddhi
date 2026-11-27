@@ -40,6 +40,7 @@ export function bookingWhatsappUrl(v: BookingValues): string {
     `*Your name:* ${clean(v.name)}`,
     `*Mobile number:* ${clean(v.phone)}`,
     `*Reason for visit:* ${clean(v.reason)}`,
+    `*Preferred location:* ${clean(v.locationLabel)}`,
     `*Preferred day:* ${formatDay(v.day)}`,
     `*Preferred time:* ${clean(v.slotLabel)}`,
   ];

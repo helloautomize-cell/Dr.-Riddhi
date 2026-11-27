@@ -162,7 +162,7 @@ Yes, especially if bleeding is heavy or unusual, or symptoms affect your daily l
 
 ## Consult Dr. Riddhi
 
-If your periods have changed in your forties, a single visit can clarify whether it is perimenopause and what can help. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. You can [book a menopause consultation](/contact/#book).
+If your periods have changed in your forties, a single visit can clarify whether it is perimenopause and what can help. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a menopause consultation](/contact/#book).
 
 ## Related reading
 

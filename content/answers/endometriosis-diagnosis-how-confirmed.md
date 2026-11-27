@@ -161,7 +161,7 @@ MRI shows endometriomas, adenomyosis and deep endometriosis involving the bowel,
 
 ## Consult Dr. Riddhi
 
-If you have been told you may have endometriosis, bring your scans and a list of medicines you have tried. Dr. Riddhi D. Shah, a fellowship-trained laparoscopic gynaecologist, sees patients at Mumbai Gastro-Liver and Gynaec Centre in Borivali West. You can [book an endometriosis consultation](/contact/#book) or call {phone}.
+If you have been told you may have endometriosis, bring your scans and a list of medicines you have tried. Dr. Riddhi D. Shah, a fellowship-trained laparoscopic gynaecologist, sees patients at Mumbai Gastro-Liver and Gynaec Centre in Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book an endometriosis consultation](/contact/#book) or call {phone}.
 
 ## Related reading
 

@@ -152,7 +152,7 @@ The cost varies by lab and test. Semen analysis and basic hormone tests are rela
 
 ## Consult Dr. Riddhi
 
-If you are planning to start fertility tests, come together as a couple and bring any reports you already have. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, S.V. Road, Borivali West. You can [book a couple's fertility assessment](/contact/#book).
+If you are planning to start fertility tests, come together as a couple and bring any reports you already have. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, S.V. Road, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a couple's fertility assessment](/contact/#book).
 
 ## Related reading
 

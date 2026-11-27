@@ -150,7 +150,7 @@ Most women return to desk work within 7 to 14 days after laparoscopy for endomet
 
 ## Consult Dr. Riddhi
 
-If you are weighing medicines against surgery for endometriosis, bring your scans, AMH report if you have one, and a list of treatments tried. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West, Monday to Friday. You can [book a consultation to discuss your options](/contact/#book).
+If you are weighing medicines against surgery for endometriosis, bring your scans, AMH report if you have one, and a list of treatments tried. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West, Monday to Friday. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a consultation to discuss your options](/contact/#book).
 
 ## Related reading
 

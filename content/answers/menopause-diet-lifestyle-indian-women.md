@@ -155,7 +155,7 @@ Limit sugar, maida-based foods, fried snacks, excess salt, alcohol and too much 
 
 ## Consult Dr. Riddhi
 
-If you are approaching or past menopause, a health check helps plan diet, exercise, bone and heart care. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. You can [book a menopause health check](/contact/#book).
+If you are approaching or past menopause, a health check helps plan diet, exercise, bone and heart care. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a menopause health check](/contact/#book).
 
 ## Related reading
 

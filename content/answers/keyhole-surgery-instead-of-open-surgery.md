@@ -159,7 +159,7 @@ Most women return to desk work within one to three weeks, depending on the proce
 
 ## Consult Dr. Riddhi
 
-If you have been told you need surgery and want to know whether keyhole surgery is possible, bring your scans and reports. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West, and operates at empanelled hospitals in and around Borivali. You can [book a keyhole surgery consultation](/contact/#book).
+If you have been told you need surgery and want to know whether keyhole surgery is possible, bring your scans and reports. Dr. Riddhi D. Shah sees patients at Mumbai Gastro-Liver and Gynaec Centre, Borivali West, and operates at empanelled hospitals in and around Borivali. She also consults at KHMS, Kandivali West (Monday and Thursday, 5 to 6 pm) and GSM, Borivali West (Tuesday 4 to 5 pm, Thursday 10:30 to 11:30 am). You can [book a keyhole surgery consultation](/contact/#book).
 
 ## Related reading
 

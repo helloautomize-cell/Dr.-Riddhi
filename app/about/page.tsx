@@ -62,13 +62,14 @@ export default function AboutPage() {
               <p className="lead rv" style={d(5)}>
                 I look after women at every stage, from a first period problem to planning a
                 pregnancy, menopause and keyhole surgery. I practise at {site.clinic} in Borivali
-                West, and online I explain women&apos;s health in plain words.
+                West, and consult at KHMS in Kandivali West and GSM in Borivali West. Online,
+                I explain women&apos;s health in plain words.
               </p>
               <div className="facts rv" style={d(6)}>
                 <div><span className="fi"><Icon name="i-cap" /></span><div><small>Qualifications</small><b>{site.qualifications}</b></div></div>
                 <div><span className="fi"><Icon name="i-id" /></span><div><small>Registration</small><b>MMC Reg. No. {site.registration}</b></div></div>
                 <div><span className="fi"><Icon name="i-lang" /></span><div><small>Languages</small><b>{site.languages?.join(", ") ?? "English, Hindi, Gujarati, Marathi"}</b></div></div>
-                <div><span className="fi"><Icon name="i-pin" /></span><div><small>Clinic</small><b>MGLGC, Borivali West</b></div></div>
+                <div><span className="fi"><Icon name="i-pin" /></span><div><small>Consults at</small><b>Borivali West &amp; Kandivali West</b></div></div>
               </div>
               <div className="cta rv" style={d(7)}>
                 <Link className="btn b-pink" href="/contact/#book">Book a consultation <span className="ar"><Icon name="i-arrow" width={16} height={16} /></span></Link>
@@ -123,7 +124,7 @@ export default function AboutPage() {
               <li data-y="2022"><span className="y">2022</span><h3>Operative laparoscopy training</h3><p>Gynaecological laparoscopy and hysteroscopy, Pandit Hospital / Centre for Advanced Gynaecological Endoscopy.</p></li>
               <li data-y="2023"><span className="y">2023</span><h3>Adv. Diploma, ART</h3><p>ART and Reproductive Medicine, University Hospital Schleswig-Holstein, Kiel, Germany.</p></li>
               <li data-y="2024-25"><span className="y">2024-25</span><h3>Gynaecologist</h3><p>Cloudnine Hospital, Malad West, Mumbai.</p></li>
-              <li data-y="Now"><span className="y">Today</span><h3>Borivali West, Mumbai</h3><p>Consultant gynaecologist and laparoscopic surgeon at Mumbai Gastro-Liver and Gynaec Centre, Monday to Friday.</p></li>
+              <li data-y="Now"><span className="y">Today</span><h3>Borivali West, Mumbai</h3><p>Consultant gynaecologist and laparoscopic surgeon — Mumbai Gastro-Liver and Gynaec Centre, Borivali West (main clinic), with consultations at KHMS, Kandivali West and GSM, Borivali West, Monday to Friday.</p></li>
             </ol>
           </div>
         </div>

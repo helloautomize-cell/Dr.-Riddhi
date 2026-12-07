@@ -56,7 +56,7 @@ export default function HomePage() {
                   <div className="ring r0"></div>
                   <div className="halo" id="halo"></div>
                   <div className="bloom" id="bloom"></div>
-                  <img className="pimg" id="pimg" src="/images/dr-riddhi-shah-hero.webp" alt="Dr. Riddhi D. Shah, gynaecologist and laparoscopic surgeon in Borivali West, Mumbai" width={882} height={1259} fetchPriority="high" decoding="async" />
+                  <img className="pimg" id="pimg" src="/images/halo-portrait-orig.webp" alt="Dr. Riddhi D. Shah, gynaecologist and laparoscopic surgeon in Borivali West, Mumbai" width={882} height={1259} fetchPriority="high" decoding="async" />
                   <span className="star" style={{ right: "-2%", top: "22%", width: 34 }}><svg viewBox="0 0 40 40"><path d="M20 2l3.5 13L36 20l-12.5 5L20 38l-3.5-13L4 20l12.5-5z" fill="currentColor" /></svg></span>
                   <span className="star" style={{ left: "4%", top: "34%", width: 18, color: "var(--blush)" }}><svg viewBox="0 0 40 40" style={{ animationDelay: "-1.4s" }}><path d="M20 2l3.5 13L36 20l-12.5 5L20 38l-3.5-13L4 20l12.5-5z" fill="currentColor" /></svg></span>
                   <svg className="sprig" style={{ left: "-16%", bottom: "6%", width: 90 }} viewBox="0 0 110 160" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">

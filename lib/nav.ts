@@ -10,6 +10,7 @@ export const NAV: NavItem[] = [
   { href: "/keyhole-surgery/", label: "Keyhole surgery", key: "surg" },
   { href: "/about/", label: "About", key: "about" },
   { href: "/learn/", label: "Learn", key: "learn" },
+  { href: "/patient-guides/", label: "Patient Guides", key: "guides" },
   { href: "/contact/", label: "Contact", key: "contact" },
 ];
 

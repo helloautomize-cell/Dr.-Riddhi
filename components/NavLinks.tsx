@@ -13,6 +13,7 @@ function activeKey(pathname: string | null): string | undefined {
   if (pathname.startsWith("/keyhole-surgery")) return "surg";
   if (pathname.startsWith("/about")) return "about";
   if (pathname.startsWith("/learn")) return "learn";
+  if (pathname.startsWith("/patient-guides")) return "guides";
   if (pathname.startsWith("/contact") || pathname.startsWith("/thank-you")) return "contact";
   return undefined;
 }

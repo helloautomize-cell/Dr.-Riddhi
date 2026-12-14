@@ -244,6 +244,7 @@ export function Footer() {
               <li><Link href="/your-first-visit/">Your first visit</Link></li>
               <li><Link href={BOOK_HREF}>Book a consultation</Link></li>
               <li><Link href="/learn/">Videos and articles</Link></li>
+              <li><Link href="/patient-guides/">Patient guides</Link></li>
               <li><Link href="/answers/">Answers</Link></li>
               <li><Link href="/faqs/">Questions</Link></li>
               <li><Link href="/about/">About Dr. Riddhi</Link></li>

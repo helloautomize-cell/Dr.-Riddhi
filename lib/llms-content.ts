@@ -4,6 +4,7 @@ import { TREATMENTS } from "./treatments";
 import { TREATMENT_PAGES, PCOS_LEAD } from "./treatment-pages";
 import { LEGAL_PAGES } from "./legal-content";
 import { getAnswers } from "./answers";
+import { getGuides } from "./patient-guides";
 import {
   ARTICLE_FAQS,
   FAQS,
@@ -64,6 +65,11 @@ const CORE_PAGES: LPage[] = [
     desc: "Short videos and plain-language articles on periods, PCOS, pregnancy plans, screening, menopause and surgery.",
   },
   {
+    path: "/patient-guides/",
+    title: "Patient Guides — in-depth guides on periods and PCOS",
+    desc: "Twelve structured patient guides covering menstrual disorders, heavy or prolonged periods, PMS and PMDD, thyroid changes, PCOS diagnosis and long-term management.",
+  },
+  {
     path: "/answers/",
     title: "Answers — common gynaecology questions",
     desc: "Thirty in-depth answers to the questions women ask most: periods, PCOS, fibroids, ovarian cysts, fertility, screening, menopause and keyhole surgery.",
@@ -109,6 +115,9 @@ const ARTICLE_LINKS: LPage[] = [
 
 const answerLinks = (): LPage[] =>
   getAnswers().map((a) => ({ path: a.path, title: a.h1, desc: a.description }));
+
+const guideLinks = (): LPage[] =>
+  getGuides().map((g) => ({ path: g.path, title: g.h1, desc: g.description }));
 
 const LEGAL_LINKS: LPage[] = LEGAL_PAGES.map((p) => ({
   path: `/legal/${p.slug}/`,
@@ -180,6 +189,10 @@ ${links(TREATMENT_LINKS)}
 ## Articles
 
 ${links(ARTICLE_LINKS)}
+
+## Patient Guides
+
+${links(guideLinks())}
 
 ## Answers
 
@@ -277,6 +290,24 @@ Sixteen short self-hosted videos and plain-language articles by ${site.doctor}. 
 ${a.desc}
 
 ${items ? `Questions answered in the article:\n\n${faqs(items)}` : ""}`.trimEnd(),
+    );
+  }
+
+  parts.push(
+    `## Patient Guides — ${url("/patient-guides/")}
+
+In-depth patient guides by ${site.doctor} on menstrual disorders, period changes and PCOS, each with a quick answer, key takeaways, FAQs and medical disclaimer.`,
+  );
+
+  for (const g of getGuides()) {
+    parts.push(
+      `### ${g.h1} — ${url(g.path)}
+
+${g.quick.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")}
+
+Questions answered on the page:
+
+${faqs(g.faqs.map((f) => ({ q: f.q, a: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") })))}`,
     );
   }
 

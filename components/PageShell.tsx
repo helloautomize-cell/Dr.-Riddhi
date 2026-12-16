@@ -8,6 +8,7 @@ import {
   MobileBar,
 } from "./chrome";
 import FinalGate from "./FinalGate";
+import { DesktopQuickActions } from "./DesktopQuickActions";
 
 /**
  * Shared page chrome matching the approved design's wrapper:
@@ -41,6 +42,7 @@ export default function PageShell({
       </main>
       <Footer />
       <MobileBar waTitle={waTitle} />
+      <DesktopQuickActions />
     </>
   );
 }

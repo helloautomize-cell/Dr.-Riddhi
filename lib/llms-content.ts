@@ -66,8 +66,8 @@ const CORE_PAGES: LPage[] = [
   },
   {
     path: "/patient-guides/",
-    title: "Patient Guides — in-depth guides on periods and PCOS",
-    desc: "Twelve structured patient guides covering menstrual disorders, heavy or prolonged periods, PMS and PMDD, thyroid changes, PCOS diagnosis and long-term management.",
+    title: "Patient Guides — in-depth guides on periods, PCOS, endometriosis and fibroids",
+    desc: "Twenty-four structured patient guides covering menstrual disorders, heavy or prolonged periods, PMS and PMDD, thyroid changes, PCOS, endometriosis, adenomyosis, fibroids, myomectomy and fertility.",
   },
   {
     path: "/answers/",
@@ -296,7 +296,7 @@ ${items ? `Questions answered in the article:\n\n${faqs(items)}` : ""}`.trimEnd(
   parts.push(
     `## Patient Guides — ${url("/patient-guides/")}
 
-In-depth patient guides by ${site.doctor} on menstrual disorders, period changes and PCOS, each with a quick answer, key takeaways, FAQs and medical disclaimer.`,
+In-depth patient guides by ${site.doctor} on menstrual disorders, period changes, PCOS, endometriosis and fibroids, each with a quick answer, key takeaways, FAQs and medical disclaimer.`,
   );
 
   for (const g of getGuides()) {
@@ -348,3 +348,4 @@ ${LEGAL_LINKS.map((p) => `### ${p.title} — ${url(p.path)}\n\n${p.desc}`).join(
 
   return `${parts.join("\n\n")}\n`;
 }
+

@@ -40,7 +40,12 @@ export interface Guide extends GuideMeta {
   disclaimer: string;
 }
 
-export const GUIDE_CATEGORIES = ["Period Problems", "PCOS and Hormones"] as const;
+export const GUIDE_CATEGORIES = [
+  "Period Problems",
+  "PCOS and Hormones",
+  "Endometriosis",
+  "Fibroids",
+] as const;
 
 const slugify = (s: string) =>
   s
@@ -279,3 +284,4 @@ export function getGuideList(): GuideMeta[] {
     }),
   );
 }
+

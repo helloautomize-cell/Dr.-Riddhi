@@ -7,6 +7,7 @@ import Icon from "@/components/Icon";
 import ArticleFx from "@/components/ArticleFx";
 import AnswerProse, { Md } from "@/components/AnswerProse";
 import { site } from "@/lib/site-config";
+import { BOOK_HREF } from "@/lib/nav";
 import { JsonLd, breadcrumbLd, faqPageLd, CLINIC_ID, DOCTOR_ID, SITE_ID } from "@/lib/schema";
 import { getAnswer, getAnswerList, categoryLabel, formatDate } from "@/lib/answers";
 import "../../learn/article.css";
@@ -122,6 +123,17 @@ export default async function AnswerRoute({ params }: { params: Promise<{ slug: 
 
           <div className="revbox ans-rev" style={{ marginTop: 36 }}>
             <div><b>Written and reviewed by {site.doctor}</b>{site.qualifications}, MMC Reg. No. {site.registration}. Published {formatDate(a.published)}</div>
+          </div>
+          <div className="cta" style={{ display: "flex", flexWrap: "wrap", gap: 12, margin: "28px 0" }}>
+            <Link className="btn b-pink" href={BOOK_HREF}>
+              Book a consultation{" "}
+              <span className="ar">
+                <Icon name="i-arrow" width={16} height={16} />
+              </span>
+            </Link>
+            <a className="btn b-line" href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(`Hello, I have a question about: ${a.h1}`)}`} target="_blank" rel="noopener">
+              <Icon name="i-wa" /> Ask on WhatsApp
+            </a>
           </div>
           <p className="ans-disc"><b>Medical disclaimer.</b> {a.disclaimer}</p>
           <div className="sources">

@@ -16,7 +16,7 @@ interface PageMetaInput {
 /**
  * Per-page metadata: absolute title, canonical URL, Open Graph and Twitter
  * cards pointing at the shared OG image, all keyed off site.url so the
- * Vercel domain and a future custom domain share one switch (SITE_URL).
+ * custom domain and any override share one switch (SITE_URL).
  */
 export function pageMeta({
   path,

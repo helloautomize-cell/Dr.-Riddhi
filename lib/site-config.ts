@@ -16,9 +16,9 @@ export const site = {
 
   /**
    * Canonical origin used by metadata, sitemap, robots, schema and llms files.
-   * Set SITE_URL on Vercel when the custom domain attaches — no code change.
+   * Production custom domain (www). SITE_URL can override it per environment.
    */
-  url: process.env.SITE_URL ?? "https://dr-riddhi.vercel.app",
+  url: process.env.SITE_URL ?? "https://www.meetdrriddhi.com",
 
   /** Indexable by default; SITE_INDEXABLE=0 keeps a deploy dark (staging). */
   indexable: process.env.SITE_INDEXABLE !== "0",

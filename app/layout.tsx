@@ -4,6 +4,7 @@ import "./globals.css";
 import Sprite from "@/components/Sprite";
 import Effects from "@/components/Effects";
 import CookieBanner from "@/components/CookieBanner";
+import GaLoader from "@/components/GaLoader";
 import PageShell from "@/components/PageShell";
 import { PreviewBadge } from "@/components/chrome";
 import { site } from "@/lib/site-config";
@@ -77,6 +78,7 @@ export default function RootLayout({
         <PreviewBadge />
         <PageShell>{children}</PageShell>
         <CookieBanner />
+        <GaLoader />
         <Effects />
       </body>
     </html>

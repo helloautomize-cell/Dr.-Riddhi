@@ -45,6 +45,8 @@ export const GUIDE_CATEGORIES = [
   "PCOS and Hormones",
   "Endometriosis",
   "Fibroids",
+  "Ovarian Cysts",
+  "Pregnancy and Fertility",
 ] as const;
 
 const slugify = (s: string) =>
@@ -284,4 +286,3 @@ export function getGuideList(): GuideMeta[] {
     }),
   );
 }
-

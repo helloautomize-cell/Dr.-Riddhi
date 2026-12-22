@@ -11,9 +11,9 @@ import { getGuideList, GUIDE_CATEGORIES } from "@/lib/patient-guides";
 import "../answers/answers.css";
 import "./guides.css";
 
-const TITLE = "Patient Guides: Periods, PCOS, Endometriosis and Fibroids | Dr. Riddhi D. Shah";
+const TITLE = "Patient Guides on Women's Health and Fertility | Dr. Riddhi D. Shah";
 const DESCRIPTION =
-  "Plain-language patient guides by Dr. Riddhi D. Shah on menstrual disorders, PCOS, endometriosis, adenomyosis, fibroids, myomectomy and fertility, with symptoms, tests and treatment options.";
+  "Plain-language patient guides by Dr. Riddhi D. Shah on menstrual disorders, PCOS, endometriosis, fibroids, ovarian cysts, pregnancy planning and fertility, with symptoms, tests and treatment options.";
 
 export const metadata: Metadata = pageMeta({
   path: "/patient-guides/",
@@ -69,8 +69,8 @@ export default function PatientGuidesHub() {
               </span>
             </h1>
             <p className="lead rv" style={d(4)}>
-              Clear, structured guides on period problems, PCOS, endometriosis and fibroids: what
-              symptoms mean, which tests a gynaecologist uses, and the treatment options available. Built to help you walk into
+              Clear, structured guides on period problems, PCOS, endometriosis, fibroids, ovarian cysts
+              and fertility: what symptoms mean, which tests a gynaecologist uses, and the treatment options available. Built to help you walk into
               your appointment prepared.
             </p>
           </div>
@@ -169,4 +169,3 @@ export default function PatientGuidesHub() {
     </>
   );
 }
-

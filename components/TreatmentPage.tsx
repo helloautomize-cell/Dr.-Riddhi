@@ -155,6 +155,7 @@ export default function TreatmentPage({
               ))}
             </nav>
             <div className="bookc">
+              <img className="bookc-ph" src="/images/book-desk.webp" alt="Dr. Riddhi D. Shah at her consultation desk" width={1200} height={900} loading="lazy" decoding="async" />
               <span className="live">
                 <span className="dot js-dot"></span>
                 <span className="js-live">Mon to Fri · 3 locations</span>

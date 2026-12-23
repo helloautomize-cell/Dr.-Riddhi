@@ -29,6 +29,7 @@
 .side{position:relative}
 .side .in2{position:sticky;top:100px}
 .bookc{margin-top:26px;border-radius:24px;background:var(--brown);color:var(--cream);padding:22px}
+.bookc-ph{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%;border-radius:16px;margin:0 0 16px;background:var(--halo)}
 .bookc b{display:block;font:400 26px/1.1 var(--serif)}
 .bookc p{font-size:13.5px;color:rgba(251,247,243,.75);margin:8px 0 16px}
 .bookc .live{background:rgba(251,247,243,.1);margin-bottom:14px;font-size:12px;padding:8px 12px}

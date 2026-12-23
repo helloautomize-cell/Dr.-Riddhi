@@ -163,7 +163,7 @@ export function FinalCTA() {
     <section className="final">
       <div className="final-grid">
         <div className="final-img">
-          <Image src="/images/cta-bg.webp" alt="" fill sizes="(max-width: 900px) 100vw, 50vw" unoptimized />
+          <Image src="/images/doctor-cta.webp" alt="Dr. Riddhi D. Shah at her clinic" fill sizes="(max-width: 900px) 100vw, 50vw" unoptimized />
         </div>
         <div className="final-tx">
           <span className="kick" style={{ color: "var(--blush)" }}>

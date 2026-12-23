@@ -23,7 +23,7 @@ const STEPS = [
   { t: "Private room", img: "step-consult", n: "03", h: "Consultation", p: "I hear your whole story. If an examination is needed, a female attendant is present and you can ask to stop at any time." },
   { t: "Only if needed", img: "step-tests", n: "04", h: "Tests if needed", p: "A scan or blood test only when it will change your plan. Many can be done the same day." },
   { t: "Explained clearly", img: "step-plan", n: "05", h: "Your plan", p: "Options are explained in plain words, with models or drawings, before anything starts." },
-  { t: "Stay in touch", img: "step-follow", n: "06", h: "Follow-up", p: "A date to come back, and WhatsApp for reports and small questions in between." },
+  { t: "Stay in touch", img: "step-follow", alt: "Dr. Riddhi writing notes at her consultation desk", n: "06", h: "Follow-up", p: "A date to come back, and WhatsApp for reports and small questions in between." },
 ];
 
 const BAG = [

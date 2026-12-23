@@ -105,6 +105,10 @@ export default function ContactPage() {
               </div>
             </div>
             <div className="side2">
+              <figure className="docph rv" style={{ "--d": 2 } as React.CSSProperties}>
+                <img src="/images/contact-desk.webp" alt="Dr. Riddhi D. Shah writing notes at her consultation desk" width={1200} height={900} loading="lazy" decoding="async" />
+                <figcaption><b>Dr. Riddhi D. Shah</b><small>Gynaecologist and laparoscopic surgeon</small></figcaption>
+              </figure>
               <div className="sc2 rv" style={{ "--d": 3 } as React.CSSProperties}>
                 <span className="live"><span className="dot js-dot"></span><span className="js-live">Mon to Fri · 3 locations</span></span>
                 <h2>Prefer to call?</h2>

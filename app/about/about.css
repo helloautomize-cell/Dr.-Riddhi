@@ -43,7 +43,7 @@ body.on-load .stack .ph img{transform:scale(1)}
 .tl2 .y{font:600 12px/1 var(--sans);letter-spacing:.2em;color:var(--pink)}
 .tl2 h3{font:400 clamp(26px,2.4vw,34px)/1.1 var(--serif);color:var(--brown);margin-top:8px}
 .tl2 p{color:var(--ink-2);margin-top:6px;font-size:15.5px}
-@media(max-width:900px){.path .g{grid-template-columns:minmax(0,1fr)}.path .media{position:relative;top:0}.path .media .fr{aspect-ratio:4/3}}
+@media(max-width:900px){.path .g{grid-template-columns:minmax(0,1fr)}.path .media{position:relative;top:0}.path .media .fr{aspect-ratio:4/3}.path .media .fr img:not(.alt){object-position:50% 24%}}
 /* principles */
 .how{background:var(--brown-deep);color:var(--cream)}
 .how .h2{color:var(--cream)}.how .h2 em{color:var(--blush)}

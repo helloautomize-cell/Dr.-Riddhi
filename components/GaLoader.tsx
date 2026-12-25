@@ -48,5 +48,26 @@ export default function GaLoader() {
     document.head.appendChild(s);
   }, [allowed]);
 
+  // Lead events (same names as our other sites): phone taps, WhatsApp taps,
+  // and the booking form's "Send on WhatsApp" button. Mark them as key events in GA4.
+  useEffect(() => {
+    if (!allowed) return;
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || !window.gtag) return;
+      const href = a.getAttribute("href") ?? "";
+      const page_path = window.location.pathname;
+      if (href.startsWith("tel:")) {
+        window.gtag("event", "call_click", { page_path });
+      } else if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\/\d/.test(href)) {
+        const booking = a.classList.contains("send") && page_path.startsWith("/contact");
+        window.gtag("event", "whatsapp_click", { page_path, placement: booking ? "booking_form" : "link" });
+        if (booking) window.gtag("event", "generate_lead", { form_type: "booking_whatsapp" });
+      }
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [allowed]);
+
   return null;
 }

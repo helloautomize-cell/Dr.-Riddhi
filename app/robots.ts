@@ -35,7 +35,8 @@ const AI_CRAWLERS = [
   "Bytespider",
 ];
 
-const PRIVATE_PATHS = ["/thank-you", "/api/"];
+// /*?_rsc= : Next.js page-data payloads fetched when links prefetch; not pages, they only used up crawl.
+const PRIVATE_PATHS = ["/thank-you", "/api/", "/*?_rsc="];
 
 export default function robots(): MetadataRoute.Robots {
   if (!site.indexable) {

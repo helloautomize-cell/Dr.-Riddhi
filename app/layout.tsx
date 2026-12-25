@@ -8,6 +8,7 @@ import GaLoader from "@/components/GaLoader";
 import PageShell from "@/components/PageShell";
 import { PreviewBadge } from "@/components/chrome";
 import { site } from "@/lib/site-config";
+import { OG_IMAGE } from "@/lib/meta";
 
 const sans = Figtree({
   subsets: ["latin"],
@@ -46,12 +47,14 @@ export const metadata: Metadata = {
     title: `${site.doctor} · ${site.role} in ${site.area}, ${site.city}`,
     description:
       "Periods, PCOS, pregnancy plans, menopause and keyhole surgery, explained calmly at Mumbai Gastro-Liver and Gynaec Centre.",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.doctor} · ${site.role}`,
     description:
       "Women's health, understood. Gynaecologist and laparoscopic surgeon in Borivali West, Mumbai.",
+    images: [OG_IMAGE.url],
   },
 };
 

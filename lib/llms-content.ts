@@ -66,8 +66,8 @@ const CORE_PAGES: LPage[] = [
   },
   {
     path: "/patient-guides/",
-    title: "Patient Guides — in-depth guides on periods, PCOS, endometriosis, fibroids, ovarian cysts and fertility",
-    desc: "Thirty-six structured patient guides covering menstrual disorders, heavy or prolonged periods, PMS and PMDD, thyroid changes, PCOS, endometriosis, adenomyosis, fibroids, myomectomy, ovarian cysts, pregnancy planning and fertility.",
+    title: "Patient Guides — in-depth guides on periods, PCOS, endometriosis, fibroids, ovarian cysts, fertility, screening and vaginal health",
+    desc: "Forty-eight structured patient guides covering menstrual disorders, heavy or prolonged periods, PMS and PMDD, thyroid changes, PCOS, endometriosis, adenomyosis, fibroids, myomectomy, ovarian cysts, pregnancy planning, fertility, cervical screening and HPV, warning signs of gynaecological cancers, vaginal and urinary infections, and contraception.",
   },
   {
     path: "/answers/",
@@ -296,7 +296,7 @@ ${items ? `Questions answered in the article:\n\n${faqs(items)}` : ""}`.trimEnd(
   parts.push(
     `## Patient Guides — ${url("/patient-guides/")}
 
-In-depth patient guides by ${site.doctor} on menstrual disorders, period changes, PCOS, endometriosis, fibroids, ovarian cysts and fertility, each with a quick answer, key takeaways, FAQs and medical disclaimer.`,
+In-depth patient guides by ${site.doctor} on menstrual disorders, period changes, PCOS, endometriosis, fibroids, ovarian cysts, fertility, health screening, vaginal health and contraception, each with a quick answer, key takeaways, FAQs and medical disclaimer.`,
   );
 
   for (const g of getGuides()) {

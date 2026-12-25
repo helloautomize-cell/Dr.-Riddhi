@@ -47,6 +47,8 @@ export const GUIDE_CATEGORIES = [
   "Fibroids",
   "Ovarian Cysts",
   "Pregnancy and Fertility",
+  "Health Screening",
+  "Vaginal Health and Contraception",
 ] as const;
 
 const slugify = (s: string) =>

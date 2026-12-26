@@ -46,7 +46,7 @@ export const LEGAL_PAGES: LegalPage[] = [
           <tbody>
             <tr><td>Name and mobile number</td><td>Booking form, call or WhatsApp</td><td>To confirm your appointment</td></tr>
             <tr><td>Reason for visit</td><td>Booking form</td><td>To give you the right time slot</td></tr>
-            <tr><td>Website usage</td><td>Analytics, only after you agree</td><td>To improve the website</td></tr>
+            <tr><td>Website usage</td><td>Analytics cookies, only after you agree. If you decline, Google Analytics still receives anonymous, cookie-free signals that a page was visited, with no ID linked to you.</td><td>To improve the website</td></tr>
           </tbody>
         </table>
         <p style={{ marginTop: 16 }}>Please do not send detailed medical history through the website form. Medical records are created and kept at the clinic.</p>

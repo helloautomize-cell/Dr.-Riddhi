@@ -40,7 +40,7 @@ export default function CookieBanner() {
       <b>Cookies on this site</b>
       <p>
         We use essential storage to make the site work. Analytics cookies are
-        only set if you accept them.
+        only set if you accept them. If you decline, Google Analytics still receives anonymous, cookie-free signals that a page was visited, with no ID linked to you.
       </p>
       {settings && (
         <div className="ckb-opts">

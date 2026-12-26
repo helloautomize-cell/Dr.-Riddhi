@@ -1,7 +1,8 @@
 "use client";
 
-// Loads GA4 only when the visitor has accepted all cookies (getConsent() === "all").
-// Ad signals stay denied (Consent Mode v2). Nothing loads before consent.
+// GA4 with Consent Mode v2 (advanced): the tag loads on every visit with
+// analytics_storage denied until the visitor accepts all cookies, so anyone who
+// has not accepted sends only anonymous, cookie-free pings. Ad signals stay denied.
 import { useEffect, useState } from "react";
 import { analyticsAllowed } from "@/lib/consent";
 
@@ -25,7 +26,10 @@ export default function GaLoader() {
   }, []);
 
   useEffect(() => {
-    if (!allowed || document.getElementById("ga4")) return;
+    if (document.getElementById("ga4")) {
+      window.gtag?.("consent", "update", { analytics_storage: allowed ? "granted" : "denied" });
+      return;
+    }
     window.dataLayer = window.dataLayer || [];
     window.gtag =
       window.gtag ||
@@ -34,10 +38,11 @@ export default function GaLoader() {
         window.dataLayer!.push(arguments);
       };
     window.gtag("consent", "default", {
-      analytics_storage: "granted",
+      analytics_storage: allowed ? "granted" : "denied",
       ad_storage: "denied",
       ad_user_data: "denied",
       ad_personalization: "denied",
+      wait_for_update: 500,
     });
     window.gtag("js", new Date());
     window.gtag("config", GA_ID, { anonymize_ip: true });
@@ -50,8 +55,8 @@ export default function GaLoader() {
 
   // Lead events (same names as our other sites): phone taps, WhatsApp taps,
   // and the booking form's "Send on WhatsApp" button. Mark them as key events in GA4.
+  // Cookie-free until the visitor accepts.
   useEffect(() => {
-    if (!allowed) return;
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a || !window.gtag) return;
@@ -67,7 +72,7 @@ export default function GaLoader() {
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [allowed]);
+  }, []);
 
   return null;
 }

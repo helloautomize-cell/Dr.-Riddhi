@@ -106,7 +106,7 @@ Read more: [Male Infertility: Understanding a Semen Analysis Report](/patient-gu
 
 There is no single "better" treatment. The right option depends on your tests, your age and what you have already tried. Understanding both choices helps you have a clearer conversation with your doctor. If you would like a fertility assessment in Borivali or Kandivali before deciding on treatment, you can book with Dr. Riddhi D. Shah through the [contact page](/contact/#book).
 
-You may also find these pages helpful: [fertility check for couples](/treatments/fertility-check/); [fertility specialist or gynaecologist](/answers/).
+You may also find these pages helpful: [fertility check for couples](/treatments/fertility-check/); [fertility specialist or gynaecologist](/answers/); [hysteroscopy before IUI or IVF](/patient-guides/hysteroscopy-before-iui-ivf/).
 
 *This article is for general information. It does not replace advice from your own doctor. Every couple is different, and no test or treatment can guarantee a pregnancy.*
 

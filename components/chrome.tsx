@@ -319,12 +319,16 @@ export function Crumbs({
   const ld = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((c, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: c.label,
-      ...(c.href ? { item: `${site.url}${c.href}` } : {}),
-    })),
+    // Google needs `item` on every entry but the last, so unlinked middle
+    // labels stay in the visible trail but out of the schema.
+    itemListElement: items
+      .filter((c, i) => i === items.length - 1 || Boolean(c.href))
+      .map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: c.label,
+        ...(c.href ? { item: `${site.url}${c.href}` } : {}),
+      })),
   };
   return (
     <>

@@ -130,12 +130,19 @@ export function webSiteLd() {
   };
 }
 
-/** BreadcrumbList — items: [{ label, path? }] last item has no path (current page). */
+/**
+ * BreadcrumbList — items: [{ label, path? }]; the last item is the current page
+ * and may have no path. Google requires `item` (a URL) on every other item, so a
+ * middle item without a page (e.g. the "Legal" label) is left out of the schema
+ * and the positions are renumbered. The visible trail can still show it.
+ */
 export function breadcrumbLd(items: { label: string; path?: string }[]) {
+  const last = items.length - 1;
+  const kept = items.filter((c, i) => i === last || Boolean(c.path));
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((c, i) => ({
+    itemListElement: kept.map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: c.label,

@@ -56,7 +56,7 @@ export default function HomePage() {
                   <div className="ring r0"></div>
                   <div className="halo" id="halo"></div>
                   <div className="bloom" id="bloom"></div>
-                  <img className="pimg" id="pimg" src="/images/halo-portrait-orig.webp" alt="Dr. Riddhi D. Shah, gynaecologist and laparoscopic surgeon in Borivali West, Mumbai" width={882} height={1259} fetchPriority="high" decoding="async" />
+                  <img className="pimg" id="pimg" src="/images/halo-portrait-orig.webp" srcSet="/images/halo-portrait-480.webp 480w, /images/halo-portrait-660.webp 660w, /images/halo-portrait-orig.webp 882w" sizes="(max-width: 1100px) min(320px, 62vw), min(440px, 31vw)" alt="Dr. Riddhi D. Shah, gynaecologist and laparoscopic surgeon in Borivali West, Mumbai" width={882} height={1259} fetchPriority="high" decoding="async" />
                   <span className="star" style={{ right: "-2%", top: "22%", width: 34 }}><svg viewBox="0 0 40 40"><path d="M20 2l3.5 13L36 20l-12.5 5L20 38l-3.5-13L4 20l12.5-5z" fill="currentColor" /></svg></span>
                   <span className="star" style={{ left: "4%", top: "34%", width: 18, color: "var(--blush)" }}><svg viewBox="0 0 40 40" style={{ animationDelay: "-1.4s" }}><path d="M20 2l3.5 13L36 20l-12.5 5L20 38l-3.5-13L4 20l12.5-5z" fill="currentColor" /></svg></span>
                   <svg className="sprig" style={{ left: "-16%", bottom: "6%", width: 90 }} viewBox="0 0 110 160" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
@@ -96,7 +96,7 @@ export default function HomePage() {
           <div className="st-side"><span className="kick">A note from the doctor</span><div className="chips"><span>Periods</span><span>PCOS</span><span>Cysts</span><span>Pap smear</span><span>Menopause</span></div></div>
           <div>
             <p className="st-text" id="stText">{"Heavy periods, PCOS, a cyst on a scan, a missed cycle. Most gynae problems are".split(" ").map((w, i) => <span className="w" key={i}>{w} </span>)}<span className="w"><em>common</em>, </span>{"treatable and nothing to feel shy about. You deserve a doctor who listens first, explains everything clearly and never rushes you.".split(" ").map((w, i) => <span className="w" key={i}>{w} </span>)}</p>
-            <div className="sig"><img src="/images/doctor-avatar.webp" alt="" /><span><b>Dr. Riddhi D. Shah</b><small>Gynaecologist and laparoscopic surgeon</small></span></div>
+            <div className="sig"><img src="/images/doctor-avatar.webp" alt="" loading="lazy" decoding="async" /><span><b>Dr. Riddhi D. Shah</b><small>Gynaecologist and laparoscopic surgeon</small></span></div>
           </div>
         </div>
       </section>
@@ -203,7 +203,7 @@ export default function HomePage() {
       <section className="sec explain" id="explain" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="ex-media">
-            <div className="ex-frame" id="exFrame"><img src="/images/explain.webp" alt="Dr. Riddhi explaining a uterus model to a patient" /></div>
+            <div className="ex-frame" id="exFrame"><img src="/images/explain.webp" srcSet="/images/explain-800.webp 800w, /images/explain.webp 1400w" sizes="(max-width: 900px) calc(100vw - 32px), 50vw" alt="Dr. Riddhi explaining a uterus model to a patient" loading="lazy" decoding="async" /></div>
             <div className="ex-chip"><b>Shown, not just told</b><span>Models and simple diagrams make every option easy to follow.</span></div>
             <div className="ex-stamp" aria-hidden="true"><svg className="r" viewBox="0 0 120 120"><defs><path id="exp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs><text><textPath href="#exp">LISTEN · EXAMINE · EXPLAIN · </textPath></text></svg><Icon name="i-chat" width={30} height={30} /></div>
           </div>

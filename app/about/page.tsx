@@ -78,7 +78,7 @@ export default function AboutPage() {
             </div>
             <div className="stack" id="stack">
               <span className="blk"></span><span className="blk blk2"></span>
-              <div className="ph"><img src="/images/profile.webp" alt="Dr. Riddhi D. Shah in a white coat with a stethoscope" /></div>
+              <div className="ph"><img src="/images/profile.webp" srcSet="/images/profile-640.webp 640w, /images/profile-900.webp 900w, /images/profile.webp 1200w" sizes="(max-width: 960px) min(420px, 88vw), 470px" alt="Dr. Riddhi D. Shah in a white coat with a stethoscope" fetchPriority="high" /></div>
               <div className="tag"><b>Fellowship-trained</b><small>Laparoscopy · Hysteroscopy</small></div>
               <div className="seal" aria-hidden="true">
                 <svg className="t" viewBox="0 0 200 200">

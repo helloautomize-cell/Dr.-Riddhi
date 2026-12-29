@@ -60,7 +60,7 @@ export default function KeyholePage() {
               </div>
             </div>
             <div className="scopebox rv" style={d(3)} id="scope">
-              <img src="/images/surgery-wide.webp" alt="Dr. Riddhi in surgical scrubs with a laparoscopy monitor behind her" />
+              <img src="/images/surgery-wide.webp" srcSet="/images/surgery-wide-800.webp 800w, /images/surgery-wide-1100.webp 1100w, /images/surgery-wide.webp 1536w" sizes="(max-width: 900px) calc(100vw - 32px), 50vw" alt="Dr. Riddhi in surgical scrubs with a laparoscopy monitor behind her" fetchPriority="high" />
               <span className="lens" id="lens"></span>
               <span className="hint"><i></i>Move to look closer</span>
             </div>

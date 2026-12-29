@@ -111,7 +111,7 @@ export default function FirstVisitPage() {
           <div className="g">
             <div className="vw" id="vw">
               {STEPS.map((s, i) => (
-                <img key={s.img} className={i === 0 ? "on" : undefined} src={`/images/${s.img}.webp`} alt={"alt" in s ? s.alt : ""} />
+                <img key={s.img} className={i === 0 ? "on" : undefined} src={`/images/${s.img}.webp`} alt={"alt" in s ? s.alt : ""} loading="lazy" decoding="async" />
               ))}
               <span className="n" id="vn">01</span>
               <span className="tg" id="vt">2 minutes</span>

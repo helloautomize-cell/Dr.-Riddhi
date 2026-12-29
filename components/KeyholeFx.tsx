@@ -18,7 +18,7 @@ export default function KeyholeFx() {
       const y = e.clientY - r.top;
       lens.style.left = x + "px";
       lens.style.top = y + "px";
-      lens.style.backgroundImage = `url(${img.currentSrc || img.src})`;
+      lens.style.backgroundImage = `url(${img.src})`; // full-size file for the magnifier
       const iw = img.naturalWidth, ih = img.naturalHeight;
       const s = Math.max(r.width / iw, r.height / ih);
       const dw = iw * s, dh = ih * s;

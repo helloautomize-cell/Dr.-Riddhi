@@ -64,7 +64,7 @@ export default function LearnPage() {
               </div>
             </div>
             <VideoFeature video={FEATURED} className="feat rv" style={d(3)} label={`Play video: ${FEATURED.title}`}>
-              <img src="/images/videos-wide.webp" alt="Dr. Riddhi explaining a topic to camera" />
+              <img src="/images/videos-wide.webp" srcSet="/images/videos-wide-800.webp 800w, /images/videos-wide-1100.webp 1100w, /images/videos-wide.webp 1600w" sizes="(max-width: 900px) calc(100vw - 32px), 50vw" alt="Dr. Riddhi explaining a topic to camera" fetchPriority="high" />
               <span className="len">{FEATURED.length}</span>
               <span className="pl"><span className="c"><Icon name="i-play" width={28} height={28} /></span><span><small>Watch</small><b>{FEATURED.title}</b></span></span>
             </VideoFeature>

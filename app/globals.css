@@ -490,3 +490,13 @@ body .btn:hover .ar{transform:rotate(-45deg) scale(1.08)}
 body .btn:hover .ar svg{animation:rd-launch .6s cubic-bezier(.65,0,.35,1)}
 body .btn:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){body .b-pink:hover,body .btn:hover .ar svg{animation:none}}
+
+/* In-content CTA */
+.prose .icta,.icta{margin:34px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 26px;padding:22px 24px;border-radius:22px;background:linear-gradient(135deg,var(--pink-100),#fff 72%);border:1px solid color-mix(in oklab,var(--pink) 22%,transparent)}
+.icta .icta-c{flex:1 1 260px;min-width:0}
+.icta .icta-c b{display:block;font:500 clamp(20px,1.9vw,24px)/1.25 var(--serif,var(--sans));color:var(--ink)}
+.icta .icta-c p{margin:6px 0 0;color:var(--ink-2);font-size:16px;line-height:1.55}
+.icta .icta-a{display:flex;flex-wrap:wrap;gap:10px}
+.prose .icta .btn{text-decoration:none}
+.prose .icta .btn.b-pink{color:#fff}
+@media (max-width:600px){.icta .icta-a{width:100%}.icta .icta-a .btn{flex:1 1 100%;justify-content:center}}

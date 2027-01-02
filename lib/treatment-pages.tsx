@@ -1,3 +1,4 @@
+import InlineCta from "@/components/InlineCta";
 import type { ReactNode } from "react";
 import Icon from "@/components/Icon";
 import VideoGallery from "@/components/VideoGallery";
@@ -104,6 +105,11 @@ export function TreatmentBody({ d, slug }: { d: TreatmentDef; slug?: string }) {
           </div>
         ))}
       </div>
+      <InlineCta
+        title="Does this sound like you?"
+        text="You don't need to be sure before you come in. Dr. Riddhi will examine you, explain what is going on and suggest only the tests you need."
+        topic={d.meta?.title?.split(" | ")[0]}
+      />
 
       <h2 id="visit">What happens at the clinic</h2>
       <ol className="stp sr">

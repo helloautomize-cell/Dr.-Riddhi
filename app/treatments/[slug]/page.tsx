@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import TreatmentPage from "@/components/TreatmentPage";
+import InlineCta from "@/components/InlineCta";
 import { GROUPS, TREATMENTS } from "@/lib/treatments";
 import { TREATMENT_PAGES, TreatmentBody, TreatmentVideos, REVIEWED_BYLINE, PCOS_LEAD } from "@/lib/treatment-pages";
 import { PCOS_FAQS } from "@/lib/faqs";
@@ -82,6 +83,11 @@ function PcosBody() {
         <div className="s sr"><svg viewBox="0 0 48 48"><path d="M10 34h28" /><path d="M14 34V20M24 34V14M34 34V24" /></svg><b>Weight changes</b><small>Weight gain, or finding it hard to lose weight.</small></div>
         <div className="s sr"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="26" rx="11" ry="13" /><circle cx="24" cy="26" r="4" /><path d="M36 10l1 2.6 2.6 1-2.6 1L36 17l-1-2.4-2.6-1 2.6-1z" /></svg><b>Trouble conceiving</b><small>When eggs are not released regularly.</small></div>
       </div>
+      <InlineCta
+        title="Several of these sound familiar?"
+        text="An examination and a few simple tests usually tell whether it is PCOS. Come on day 2 to 5 of your period if you can."
+        topic="PCOS"
+      />
 
       <h2 id="visit">What happens at the clinic</h2>
       <ol className="stp sr">

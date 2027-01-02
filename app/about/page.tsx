@@ -1,3 +1,4 @@
+import InlineCta from "@/components/InlineCta";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
 import { JsonLd, medicalWebPageLd, breadcrumbLd } from "@/lib/schema";
@@ -181,6 +182,15 @@ export default function AboutPage() {
             <div className="card c2 sr"><div className="im"><img src="/images/mogs-2020-presentation.jpg" alt="Presenting research at a conference" loading="lazy" decoding="async" /></div><div className="tx"><b>Published research, first author</b><small>Indian Journal of Obstetrics and Gynecology</small></div></div>
             <div className="card c3 sr"><span className="big">4</span><div><b>Degrees and fellowships</b><small style={{ color: "rgba(255,255,255,.85)" }}>MBBS, DNB, FMAS and the ART diploma, earned between 2017 and 2023.</small></div></div>
           </div>
+        </div>
+      </section>
+
+      <section className="sec" style={{ paddingTop: 0, paddingBottom: 0 }}>
+        <div className="wrap">
+          <InlineCta
+            title="Would you like to meet Dr. Riddhi?"
+            text="She sees patients Monday to Friday in Borivali West and Kandivali West, and online."
+          />
         </div>
       </section>
 

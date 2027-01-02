@@ -1,3 +1,4 @@
+import InlineCta from "@/components/InlineCta";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
@@ -109,7 +110,25 @@ export default async function AnswerRoute({ params }: { params: Promise<{ slug: 
             </div>
           )}
 
-          <AnswerProse blocks={a.body} />
+          {(() => {
+            // Booking prompt after the "when to see a doctor" section, else mid-article.
+            const hs = a.body.map((b, i) => (b.t === "h2" ? i : -1)).filter((i) => i >= 0);
+            if (hs.length < 4) return <AnswerProse blocks={a.body} />;
+            const hit = hs.findIndex((i) => /when (to|should)|see a doctor|red flag|warning|urgent/i.test((a.body[i] as { text: string }).text));
+            const k = hit >= 0 && hit + 1 < hs.length ? hit + 1 : Math.ceil(hs.length / 2);
+            const cut = hs[Math.max(2, k)] ?? hs[hs.length - 1];
+            return (
+              <>
+                <AnswerProse blocks={a.body.slice(0, cut)} />
+                <InlineCta
+                  title="Want to talk this through with Dr. Riddhi?"
+                  text="Every body is different. A visit lets her examine you and answer this for your own situation."
+                  topic={a.h1}
+                />
+                <AnswerProse blocks={a.body.slice(cut)} />
+              </>
+            );
+          })()}
 
           <h2 id="faq">Frequently asked questions</h2>
           <div className="qa">
